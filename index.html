@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sebastian Newby — Before You Commit Capital to a BRR Deal, Watch This First</title>
+<meta name="description" content="Sebastian Newby has arranged over half a billion pounds in UK property lending. In 22 minutes he breaks down a real BRR deal from assessment to completed refinance. Watch the free training and take the quiz.">
+<meta name="theme-color" content="#16294A">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Before you commit capital to a BRR deal — watch this first">
+<meta property="og:description" content="A real deal broken down from assessment to completed refinance. 22 minutes. Free training.">
+<meta property="og:image" content="assets/og-image.jpg">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root{
+  --navy:            #16294A;
+  --navy-deep:       #112039;
+  --navy-soft:       #1E3358;
+  --yellow:          #F5DB4C;
+  --yellow-hover:    #EBD03A;
+  --cream:           #FAF6F0;
+  --cream-alt:       #F5F0E8;
+  --white:           #FFFFFF;
+  --ink:             #16294A;
+  --ink-muted:       #6E7A90;
+  --ink-faint:       #9AA4B5;
+  --amber:           #C79A16;
+  --line:            #E6DFD3;
+  --line-navy:       rgba(255,255,255,.14);
+
+  --font-display: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --max:      1180px;
+  --max-narrow: 900px;
+  --radius:   14px;
+  --radius-lg:20px;
+  --shadow-sm: 0 2px 8px rgba(22,41,74,.06);
+  --shadow:    0 10px 30px rgba(22,41,74,.10);
+  --shadow-lg: 0 24px 60px rgba(22,41,74,.16);
+  --nav-h:    72px;
+}
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--ink);
+  background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+}
+img,svg,video{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:4px}
+
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:24px}
+.wrap--narrow{max-width:var(--max-narrow)}
+.section{padding:96px 0}
+.section--tight{padding:72px 0}
+.bg-navy{background:var(--navy);color:#fff}
+.bg-cream{background:var(--cream)}
+.bg-cream-alt{background:var(--cream-alt)}
+.center{text-align:center}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+/* ============================================================
+   3. TYPE SCALE
+   ============================================================ */
+.h1{font-size:clamp(2.1rem,5.4vw,3.9rem)}
+.h2{font-size:clamp(1.8rem,4vw,2.9rem)}
+.h3{font-size:clamp(1.5rem,3vw,2.3rem)}
+.h4{font-size:1.0625rem;letter-spacing:-.01em}
+.lead{font-size:1rem;line-height:1.75;color:var(--ink-muted);max-width:60ch}
+.bg-navy .lead{color:rgba(255,255,255,.74)}
+.eyebrow{
+  font-family:var(--font-body);
+  font-size:.6875rem;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-faint);
+}
+.bg-navy .eyebrow{color:var(--yellow)}
+.hl{color:var(--yellow)}
+/* Controlled line break — only on wide screens, so small screens reflow naturally */
+.lg-break{display:none}
+@media (min-width:900px){.lg-break{display:block}}
+
+/* ============================================================
+   4. BUTTONS & PILLS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  font-family:var(--font-body);
+  font-size:.75rem;font-weight:700;
+  letter-spacing:.11em;text-transform:uppercase;
+  padding:15px 26px;border-radius:8px;
+  transition:transform .18s ease, background-color .18s ease, box-shadow .18s ease, color .18s ease;
+  will-change:transform;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn--yellow{background:var(--yellow);color:var(--navy);box-shadow:0 6px 18px rgba(245,219,76,.28)}
+.btn--yellow:hover{background:var(--yellow-hover);box-shadow:0 10px 26px rgba(245,219,76,.36)}
+.btn--navy{background:var(--navy);color:#fff;box-shadow:var(--shadow-sm)}
+.btn--navy:hover{background:var(--navy-soft);box-shadow:var(--shadow)}
+.btn--ghost{border:1.5px solid var(--line-navy);color:#fff}
+.btn--ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+.btn--sm{padding:11px 18px;font-size:.6875rem}
+.btn--lg{padding:18px 34px;font-size:.8125rem}
+
+.pill{
+  display:inline-flex;align-items:center;
+  font-size:.6875rem;font-weight:600;
+  letter-spacing:.11em;text-transform:uppercase;
+  padding:9px 18px;border-radius:999px;
+}
+.pill--navy{background:var(--navy);color:#fff}
+.pill--outline{border:1px solid var(--line-navy);color:rgba(255,255,255,.82)}
+.pill--hero{
+  border:1px solid rgba(255,255,255,.22);
+  color:rgba(255,255,255,.86);
+  background:rgba(255,255,255,.04);
+  border-radius:6px;
+  letter-spacing:.09em;
+  font-size:.625rem;
+  padding:8px 16px;
+}
+.pill-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+/* ============================================================
+   5. NAVBAR
+   ============================================================ */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:var(--navy);
+  border-bottom:1px solid transparent;
+  transition:box-shadow .25s ease, border-color .25s ease;
+}
+.nav.is-stuck{box-shadow:0 6px 24px rgba(0,0,0,.22);border-bottom-color:var(--line-navy)}
+.nav__inner{
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.nav__logo{display:flex;align-items:center;gap:10px;color:var(--yellow)}
+.nav__logo svg{width:26px;height:26px}
+/* Mark only in the header, per the design — the wordmark lives in the footer.
+   Delete this rule to show "Sebastian Newby" alongside the mark. */
+.nav__logo span{
+  position:absolute;width:1px;height:1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;
+}
+.nav__links{display:flex;align-items:center;gap:34px}
+.nav__links a{
+  font-size:.6875rem;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;
+  color:rgba(255,255,255,.78);
+  transition:color .16s ease;
+}
+.nav__links a:hover{color:#fff}
+.nav__toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;color:#fff}
+.nav__toggle svg{width:22px;height:22px}
+.nav__drawer{display:none}
+
+/* ============================================================
+   6. HERO
+   ============================================================ */
+.hero{
+  background:var(--navy);
+  padding:64px 0 88px;
+  position:relative;overflow:hidden;
+}
+.hero::after{ /* soft glow behind headline */
+  content:'';position:absolute;left:50%;top:-140px;
+  width:760px;height:520px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center, rgba(245,219,76,.07), transparent 68%);
+  pointer-events:none;
+}
+.hero__inner{position:relative;z-index:1;text-align:center}
+.hero h1{
+  color:#fff;margin:26px auto 0;max-width:29ch;
+  line-height:1.12;
+}
+.hero__sub{position:relative;max-width:56ch;margin:26px auto 0}
+.hero__sub p{font-size:.9375rem;line-height:1.8;color:rgba(255,255,255,.7)}
+.hero__arrow{
+  position:absolute;right:-96px;top:6px;
+  width:78px;color:var(--yellow);opacity:.9;
+  pointer-events:none;
+}
+.hero__arrow svg{width:100%;height:auto}
+
+/* Video player */
+.player{
+  position:relative;max-width:920px;margin:44px auto 0;
+  aspect-ratio:16/9;
+  border-radius:12px;overflow:hidden;
+  background:#0D1A30;
+  box-shadow:0 30px 70px rgba(0,0,0,.42);
+  border:1px solid rgba(255,255,255,.1);
+}
+.player iframe{
+  position:absolute;inset:0;
+  display:block;width:100%;height:100%;border:0;
+}
+
+/* ============================================================
+   7. CREDENTIALS + CASE STUDIES
+   ============================================================ */
+.creds{text-align:center}
+.creds .pill-row{margin-top:16px}
+.cases{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:26px;margin-top:44px;
+}
+.case{
+  background:var(--white);
+  border-radius:var(--radius);
+  padding:10px;
+  box-shadow:var(--shadow-sm);
+  border:1px solid rgba(230,223,211,.7);
+  display:flex;flex-direction:column;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.case:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.case__media{
+  aspect-ratio:16/11;border-radius:8px;overflow:hidden;background:var(--cream-alt);
+}
+.case__media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.case__body{padding:20px 16px 18px;display:flex;flex-direction:column;gap:14px;flex:1}
+.case__tag{
+  font-size:.625rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--amber);
+}
+.case__title{font-size:1.0625rem;font-weight:700;font-family:var(--font-display);letter-spacing:-.01em}
+.case__stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;padding:14px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.case__stat dt{
+  font-size:.5625rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-faint);margin-bottom:5px;
+}
+.case__stat dd{margin:0;font-size:.9375rem;font-weight:700;font-family:var(--font-display)}
+.case__stat dd.is-amber{color:var(--amber)}
+.case__quote{font-size:.8125rem;line-height:1.75;font-style:italic;color:var(--ink-muted)}
+.case__by{
+  font-size:.625rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-faint);margin-top:auto;
+}
+
+.disclaimer{margin-top:44px;text-align:center}
+.disclaimer p{
+  font-size:.75rem;line-height:1.85;color:var(--ink-faint);
+  max-width:52ch;margin:10px auto 0;
+}
+.disclaimer .btn{margin-top:26px}
+
+/* ============================================================
+   8. SPLIT SECTIONS
+   ============================================================ */
+.split{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:72px;align-items:center;
+}
+.split--flip .split__text{order:2}
+.split--flip .split__media{order:1}
+.split__media{
+  background:var(--white);padding:10px;border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);border:1px solid rgba(230,223,211,.7);
+  width:100%;max-width:440px;margin-inline:auto;
+}
+.split__media .frame{aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:var(--cream-alt)}
+.split__media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.split__text h2{margin-bottom:26px}
+
+/* Check lists */
+.checks{display:flex;flex-direction:column;gap:16px}
+.checks li{display:flex;gap:14px;align-items:flex-start}
+.checks .tick{
+  flex:0 0 auto;width:20px;height:20px;border-radius:50%;
+  background:var(--navy);display:grid;place-items:center;margin-top:2px;
+}
+.checks .tick svg{width:11px;height:11px;color:var(--yellow)}
+.checks span{font-size:.875rem;line-height:1.65;color:var(--ink-muted)}
+.checks--lg li{gap:16px}
+.checks--lg .tick{width:26px;height:26px}
+.checks--lg .tick svg{width:13px;height:13px}
+.checks--lg span{font-size:.9375rem;color:var(--ink)}
+.split__text .btn{margin-top:34px}
+
+/* ============================================================
+   9. QUIZ / SOLUTION SECTION
+   ============================================================ */
+.solution{
+  display:grid;grid-template-columns:.9fr 1.1fr;
+  gap:64px;align-items:center;
+}
+.solution h2{margin:18px 0 22px;color:#fff}
+.solution .lead{font-size:.9375rem;max-width:44ch}
+.solution .pill-row{justify-content:flex-start;margin:28px 0 26px;gap:8px}
+.solution .pill{font-size:.625rem;padding:8px 14px;letter-spacing:.09em}
+.solution__note{
+  font-size:.6875rem;color:rgba(255,255,255,.5);margin-top:12px;
+  letter-spacing:.02em;
+}
+
+/* Floating mockup collage */
+.collage{position:relative;aspect-ratio:1/.88;min-height:360px}
+.card{
+  position:absolute;background:#fff;border-radius:10px;
+  box-shadow:0 18px 44px rgba(5,14,30,.34);
+  padding:13px 15px;color:var(--navy);
+}
+.card__kicker{font-size:.5rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.card__title{font-family:var(--font-display);font-weight:700;font-size:.8125rem;margin-top:5px}
+.card__line{height:1px;background:var(--line);margin:11px 0}
+.card__field{
+  border:1px solid var(--line);border-radius:5px;height:22px;margin-top:9px;
+  background:var(--cream);
+}
+.card__q{font-size:.5rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-faint);margin-top:11px}
+.card__btn{
+  margin-top:11px;border-radius:5px;padding:7px 0;text-align:center;
+  font-size:.5rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+}
+.card__btn--yellow{background:var(--yellow);color:var(--navy)}
+.card__btn--outline{border:1px solid var(--navy);color:var(--navy)}
+.card__row{display:flex;align-items:center;gap:9px;font-size:.6875rem;font-weight:600}
+.card__check{
+  flex:0 0 auto;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--navy);
+  display:grid;place-items:center;
+}
+.card__check svg{width:8px;height:8px;color:var(--navy)}
+.card--navy{background:var(--navy-soft);color:#fff;border:1px solid rgba(255,255,255,.1)}
+.card--navy .card__kicker{color:rgba(255,255,255,.5)}
+.card--dots{display:flex;gap:6px;padding:11px 13px;align-items:center}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot--y{background:var(--yellow)}
+.dot--n{background:var(--navy)}
+
+/* Collage positions (percentages so it scales) */
+.card-a{left:0;   top:17%; width:46%}
+.card-b{right:1%; top:0;   width:32%}
+.card-c{left:36%; top:39%; width:50%}
+.card-d{left:2%;  top:62%; width:36%}
+.card-e{right:0;  top:66%; width:38%}
+.card-f{left:42%; top:88%}
+
+/* ============================================================
+   10. FINAL CTA + FOOTER
+   ============================================================ */
+.final{padding:104px 0;text-align:center}
+.final h2{color:#fff;max-width:42ch;margin-inline:auto}
+.final .btn{margin-top:34px}
+
+.foot-top{background:var(--cream);padding:44px 0}
+.foot-top__inner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.foot-brand{
+  font-family:var(--font-display);font-weight:700;font-size:1.375rem;
+  letter-spacing:.02em;color:var(--navy);
+}
+.foot-links{display:flex;gap:30px;flex-wrap:wrap}
+.foot-links a{
+  font-size:.625rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-faint);transition:color .16s ease;
+}
+.foot-links a:hover{color:var(--navy)}
+
+.foot-legal{background:var(--navy-deep);color:rgba(255,255,255,.42);padding:34px 0 30px}
+.foot-legal p{font-size:.625rem;line-height:1.95;max-width:96ch}
+.foot-legal__bottom{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);
+  font-size:.5625rem;letter-spacing:.1em;text-transform:uppercase;
+}
+
+/* ============================================================
+   11. MISSING-IMAGE PLACEHOLDER
+   Applied automatically when an asset file isn't present yet.
+   Drop the real .jpg into /assets and it disappears — no code edits.
+   ============================================================ */
+.ph{
+  position:relative;
+  background:repeating-linear-gradient(45deg,#F1EBE1,#F1EBE1 11px,#E9E1D4 11px,#E9E1D4 22px);
+}
+.ph > img{display:none}
+.ph::after{
+  content:attr(data-ph);
+  position:absolute;inset:0;
+  display:grid;place-items:center;text-align:center;padding:22px;
+  font-family:var(--font-body);
+  font-size:.5625rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  color:#A79E8B;line-height:1.9;
+}
+
+/* ============================================================
+   12. SCROLL REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s cubic-bezier(.22,.8,.3,1)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* ============================================================
+   13. RESPONSIVE
+   ============================================================ */
+@media (max-width:980px){
+  .section{padding:76px 0}
+  .split,.solution{grid-template-columns:1fr;gap:44px}
+  .split--flip .split__text,.split--flip .split__media{order:initial}
+  .split__media .frame{aspect-ratio:3/2}
+  .solution .pill-row{justify-content:flex-start}
+  .collage{min-height:300px;max-width:520px}
+  .hero__arrow{display:none}
+}
+@media (max-width:760px){
+  .nav__links{display:none}
+  .nav__cta{display:none}
+  .nav__toggle{display:flex}
+  .nav__drawer{
+    display:block;position:absolute;left:0;right:0;top:var(--nav-h);
+    background:var(--navy-deep);border-top:1px solid var(--line-navy);
+    padding:8px 24px 22px;
+    max-height:0;overflow:hidden;visibility:hidden;
+    transition:max-height .32s ease, visibility .32s;
+  }
+  .nav__drawer.is-open{max-height:340px;visibility:visible}
+  .nav__drawer a{
+    display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);
+    font-size:.75rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+    color:rgba(255,255,255,.82);
+  }
+  .nav__drawer .btn{width:100%;margin-top:18px}
+
+  .hero{padding:44px 0 68px}
+  .hero h1{max-width:22ch}
+  .cases{grid-template-columns:1fr;gap:20px}
+  .section{padding:60px 0}
+  .final{padding:76px 0}
+  .foot-top__inner{flex-direction:column;align-items:flex-start;gap:20px}
+  .collage{aspect-ratio:1/1.02}
+  .card__kicker,.card__q,.card__btn{font-size:.4375rem}
+}
+@media (max-width:560px){
+  /* Overlapping absolute cards don't survive this width — lay them out as a
+     tidy grid instead, keeping the same elevation and styling. */
+  .collage{
+    aspect-ratio:auto;min-height:0;
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;
+  }
+  .card{position:static;width:auto;padding:14px 16px}
+  .card-c,.card-f{display:none}
+  .card-a,.card-e{grid-column:1 / -1}
+  .card__kicker,.card__q,.card__btn{font-size:.5rem}
+  .card__title{font-size:.8125rem}
+  .card__field{height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__logo" href="#top" aria-label="Sebastian Newby — home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M25 5H10.5C7.46 5 5 7.46 5 10.5S7.46 16 10.5 16H21.5C24.54 16 27 18.46 27 21.5S24.54 27 21.5 27H7"
+              stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+      </svg>
+      <span>Sebastian Newby</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#training">The Training</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#quiz">Take the Quiz</a>
+    </nav>
+
+    <a class="btn btn--yellow btn--sm nav__cta" href="#watch">Watch Now</a>
+
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="nav__drawer" id="navDrawer">
+    <a href="#training">The Training</a>
+    <a href="#cases">Case Studies</a>
+    <a href="#quiz">Take the Quiz</a>
+    <a class="btn btn--yellow" href="#watch">Watch Now</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" id="watch">
+    <div class="wrap hero__inner">
+      <span class="pill pill--hero">For property investors with capital and a deal to figure out</span>
+
+      <h1 class="h1">
+        Before you <span class="hl">commit capital</span> to a<br class="lg-break">
+        <span class="hl">BRR deal</span> watch this first.
+      </h1>
+
+      <div class="hero__sub">
+        <p>
+          Sebastian has arranged over half a billion pounds in UK property lending.
+          In 22 minutes he breaks down a real deal from assessment to completed refinance.
+          Watch it. Take the quiz. Find out if working together makes sense.
+        </p>
+        <div class="hero__arrow" aria-hidden="true">
+          <svg viewBox="0 0 100 120" fill="none">
+            <path d="M4 6C46 2 88 20 90 62c1 18-6 32-12 42"
+                  stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M66 92l12 16 16-10"
+                  stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- VSL. To swap the video later, change the iframe src only. -->
+      <div class="player">
+        <iframe
+          src="https://livid.com/embed/c-ZS2FRM2j_q"
+          title="Free training: a real BRR deal from assessment to completed refinance"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          frameborder="0"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CREDENTIALS + CASE STUDIES ==================== -->
+  <section class="section bg-cream" id="cases">
+    <div class="wrap">
+      <div class="creds reveal">
+        <p class="eyebrow">Credentials</p>
+        <div class="pill-row">
+          <span class="pill pill--navy">22 Years</span>
+          <span class="pill pill--navy">FCA Authorised</span>
+          <span class="pill pill--navy">25+ Families Helped</span>
+          <span class="pill pill--navy">£500m+ in Lending Arranged</span>
+        </div>
+        <h2 class="h2" style="margin-top:46px">Real deals. Real investors.</h2>
+      </div>
+
+      <div class="cases">
+        <!-- Case 1 -->
+        <article class="case reveal">
+          <div class="case__media">
+            <img src="assets/case-liam.jpg" data-ph="assets/case-liam.jpg — 800×550"
+                 loading="lazy" alt="Liam, client — first property purchased at 18">
+          </div>
+          <div class="case__body">
+            <p class="case__tag">1-bed to 2-bed conversion</p>
+            <h3 class="case__title">Liam · First property at 18</h3>
+            <dl class="case__stats">
+              <div class="case__stat"><dt>Purchase</dt><dd>£365,000</dd></div>
+              <div class="case__stat"><dt>Value</dt><dd>£505,000</dd></div>
+              <div class="case__stat"><dt>Status</dt><dd class="is-amber">Recycled</dd></div>
+            </dl>
+            <p class="case__quote">
+              “One conversation with Sebastian showed me how the finance actually worked
+              — and we got it done.”
+            </p>
+            <p class="case__by">— Liam, client</p>
+          </div>
+        </article>
+
+        <!-- Case 2 -->
+        <article class="case reveal">
+          <div class="case__media">
+            <img src="assets/case-abi.jpg" data-ph="assets/case-abi.jpg — 800×550"
+                 loading="lazy" alt="Abi, client — six-bed HMO conversion">
+          </div>
+          <div class="case__body">
+            <p class="case__tag">6-bed HMO conversion</p>
+            <h3 class="case__title">Abi · Told she was crazy for wanting 10 properties</h3>
+            <dl class="case__stats">
+              <div class="case__stat"><dt>Purchase</dt><dd>£275,000</dd></div>
+              <div class="case__stat"><dt>Value</dt><dd>£650,000</dd></div>
+              <div class="case__stat"><dt>Income</dt><dd class="is-amber">£6k/mo</dd></div>
+            </dl>
+            <p class="case__quote">
+              “People thought I was crazy. Sebastian didn’t. He just asked me what I wanted
+              and helped me figure out how to finance it.”
+            </p>
+            <p class="case__by">— Abi, client</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="disclaimer reveal">
+        <p class="eyebrow">Disclaimer</p>
+        <p>
+          Deals shown for educational purposes only. Property investment involves risk.
+          Past results are not indicative of future performance.
+        </p>
+        <a class="btn btn--navy" href="#watch">
+          See the full breakdown in the training
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ==================== IN 22 MINUTES ==================== -->
+  <section class="section bg-cream" id="training">
+    <div class="wrap split">
+      <div class="split__text reveal">
+        <h2 class="h3">In 22 minutes<br>you will know.</h2>
+        <ul class="checks">
+          <li>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg></span>
+            <span>The one question that determines whether the capital actually comes back</span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg></span>
+            <span>How Sebastian models the BTL exit before the bridging is even arranged</span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg></span>
+            <span>What this deal flagged that a spreadsheet would never show</span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg></span>
+            <span>What it looks like when one firm handles assessment, bridging, and refinance end to end</span>
+          </li>
+        </ul>
+        <a class="btn btn--navy" href="#watch">Watch the free training</a>
+      </div>
+
+      <div class="split__media reveal">
+        <div class="frame">
+          <img src="assets/sebastian-seated.jpg" data-ph="assets/sebastian-seated.jpg — 800×1000"
+               loading="lazy" alt="Sebastian Newby, property finance broker">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ==================== THIS IS FOR YOU IF ==================== -->
+  <section class="section bg-cream">
+    <div class="wrap split split--flip">
+      <div class="split__media reveal">
+        <div class="frame">
+          <img src="assets/sebastian-standing.jpg" data-ph="assets/sebastian-standing.jpg — 800×1000"
+               loading="lazy" alt="Sebastian Newby outdoors">
+        </div>
+      </div>
+
+      <div class="split__text reveal">
+        <h2 class="h3">This is for you if.</h2>
+        <ul class="checks checks--lg">
+          <li>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg></span>
+            <span>You have capital and want to know a deal works before you commit it</span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg></span>
+            <span>You have a deal and are not certain a lender will refinance it at the value you need</span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg></span>
+            <span>You want one person who handles assessment, finance, and the team — not something you piece together yourself</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SOLUTION / QUIZ ==================== -->
+  <section class="section bg-navy" id="quiz">
+    <div class="wrap solution">
+      <div class="reveal">
+        <p class="eyebrow">Exclusive training access</p>
+        <h2 class="h3">Solution<br>for every type<br>of investor</h2>
+        <p class="lead">
+          It tells Sebastian’s team where you are in your property journey. Based on your answers,
+          either the team gets in touch about working together or you receive the best next step
+          based on your situation.
+        </p>
+        <div class="pill-row">
+          <span class="pill pill--outline">Find your next step</span>
+          <span class="pill pill--outline">Save time</span>
+          <span class="pill pill--outline">Personalised advice</span>
+        </div>
+        <a class="btn btn--yellow btn--lg" href="#watch">Watch the training and take the quiz</a>
+        <p class="solution__note">Takes less than 60 seconds</p>
+      </div>
+
+      <!-- Decorative product mockups -->
+      <div class="collage reveal" aria-hidden="true">
+        <div class="card card-a">
+          <p class="card__kicker">Step 1 of 4</p>
+          <p class="card__title">Investor Qualification</p>
+          <div class="card__field"></div>
+          <p class="card__q">What is your primary property goal?</p>
+          <div class="card__line"></div>
+          <div class="card__field"></div>
+        </div>
+
+        <div class="card card-b">
+          <p class="card__kicker">Result</p>
+          <p class="card__title">Deal Done</p>
+          <div class="card__line"></div>
+          <div class="card__btn card__btn--yellow">Apply now</div>
+        </div>
+
+        <div class="card card-c">
+          <div class="card__row">
+            <span class="card__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg></span>
+            <span>Recycle capital via BRR</span>
+          </div>
+          <div class="card__line"></div>
+          <p class="card__kicker">Also considering</p>
+          <div class="card__field"></div>
+        </div>
+
+        <div class="card card-d">
+          <p class="card__kicker">Next up</p>
+          <p class="card__title">The Pipeline</p>
+          <div class="card__line"></div>
+          <div class="card__btn card__btn--outline">Find out more</div>
+        </div>
+
+        <div class="card card--navy card-e">
+          <p class="card__kicker">Step 4 of 4</p>
+          <p class="card__title">The Deal Review</p>
+          <div class="card__line" style="background:rgba(255,255,255,.14)"></div>
+          <div class="card__btn card__btn--yellow">Book a call</div>
+        </div>
+
+        <div class="card card--dots card-f">
+          <span class="dot dot--y"></span>
+          <span class="dot dot--n"></span>
+          <span class="dot dot--y"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FINAL CTA ==================== -->
+  <section class="final bg-navy">
+    <div class="wrap reveal">
+      <h2 class="h2">Watch the training. Take the quiz. Find out if working together makes sense</h2>
+      <a class="btn btn--yellow btn--lg" href="#watch">Watch the free training</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+  <div class="foot-top">
+    <div class="wrap foot-top__inner">
+      <p class="foot-brand">Sebastian Newby</p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms-of-service">Terms of Service</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="foot-legal">
+    <div class="wrap">
+      <p>
+        New Property Finance (NPF) is FCA authorised. NPF arranges bridging and BTL finance as a regulated
+        activity. Deal analysis and strategy services are separate from NPF’s regulated finance activities.
+        Deals shown on this page are real client examples used for educational purposes only. Property
+        investment involves risk. Past results are not indicative of future performance. Individual
+        circumstances vary. Your property may be repossessed if you do not keep up repayments on a mortgage
+        or any other debt secured on it.
+      </p>
+      <div class="foot-legal__bottom">
+        <span>© 2026 Sebastian Newby &amp; NPF. All rights reserved.</span>
+        <span>UK</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---- Placeholder for assets that aren't in /assets yet ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('img[data-ph]'), function(img){
+    var mark = function(){
+      var host = img.parentElement;
+      if (!host || host.classList.contains('ph')) return;
+      host.classList.add('ph');
+      host.setAttribute('data-ph', img.getAttribute('data-ph'));
+    };
+    img.addEventListener('error', mark);
+    if (img.complete && img.naturalWidth === 0) mark();
+  });
+
+  /* ---- Mobile drawer ---- */
+  var toggle = document.getElementById('navToggle');
+  var drawer = document.getElementById('navDrawer');
+  if (toggle && drawer) {
+    toggle.addEventListener('click', function(){
+      var open = drawer.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    drawer.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') {
+        drawer.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* ---- Nav shadow on scroll ---- */
+  var nav = document.getElementById('nav');
+  var onScroll = function(){
+    if (nav) nav.classList.toggle('is-stuck', window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---- Scroll reveal ---- */
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {rootMargin:'0px 0px -12% 0px', threshold:0.08});
+  items.forEach(function(el, i){
+    el.style.transitionDelay = (Math.min(i % 3, 2) * 90) + 'ms';
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
