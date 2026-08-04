@@ -7,3 +7,4 @@
 # Editor / OS noise
 Thumbs.db
 *.swp
+.env*
