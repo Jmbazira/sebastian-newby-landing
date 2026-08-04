@@ -1,8 +1,34 @@
 # Sebastian Newby — BRR Training Landing Page
 
+**Live:** https://sebastian-newby-landing.vercel.app
+**Repo:** https://github.com/Jmbazira/sebastian-newby-landing (private)
+
 A single-file, dependency-free landing page. Open `index.html` in a browser or upload the
 whole folder to any host (Netlify, Vercel, cPanel, S3, a WordPress subdirectory — anything
 that serves static files). No build step.
+
+## Deploying changes
+
+The Vercel project is connected to the GitHub repo, so **pushing to `main` deploys to
+production automatically** — usually live within ~10 seconds:
+
+```bash
+git add -A
+git commit -m "your message"
+git push
+```
+
+To deploy without going through git, run `npx vercel deploy --prod` from this directory.
+
+Two URL shapes exist and they behave differently:
+
+- `sebastian-newby-landing.vercel.app` — the **production alias**, publicly viewable.
+  This is the one to share.
+- `sebastian-newby-landing-<hash>...vercel.app` — per-deployment URLs, which sit behind
+  Vercel's deployment protection and return a `302` to a login wall for anyone not on the
+  Vercel account. Don't share these; they'll look broken to outsiders.
+
+For a custom domain, add it under the project's Settings → Domains in the Vercel dashboard.
 
 ```
 NPF/
