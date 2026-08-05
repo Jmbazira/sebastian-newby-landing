@@ -32,10 +32,15 @@ For a custom domain, add it under the project's Settings → Domains in the Verc
 
 ```
 NPF/
-├── index.html     ← the entire page (HTML + CSS + JS inline)
+├── index.html     ← landing page
+├── quiz.html      ← 8-question investor assessment
 ├── README.md
 └── assets/
+    ├── styles.css ← all shared styles (design tokens at the top)
+    ├── site.js    ← nav, scroll reveal, placeholders, post-video CTA
+    ├── quiz.js    ← quiz questions, options, scoring, submission stub
     ├── favicon.svg
+    ├── quiz/      ← 32 option images (add)
     ├── case-liam.jpg           (add)
     ├── case-abi.jpg            (add)
     ├── sebastian-seated.jpg    (add)
@@ -89,15 +94,9 @@ GDPR, that's the thing to revisit.
 
 ## 3. Point the CTAs at the funnel
 
-Every call to action currently scrolls to the video (`href="#watch"`). Swap the ones that
-should go to the quiz/funnel for real URLs:
-
-- Nav "Watch Now"
-- Hero video
-- "See the full breakdown in the training"
-- "Watch the free training" (× 2)
-- **"Watch the training and take the quiz"** — this is the one that most likely needs the
-  external quiz/Typeform URL
+Quiz CTAs are wired to `quiz.html` (nav, mobile drawer, the solution-section button, and
+the button that appears after the video). The remaining `href="#watch"` links scroll to the
+video, which is intended.
 
 Footer links point to `/privacy-policy`, `/terms-of-service`, `/contact` — update to match
 the client's site structure.
@@ -113,15 +112,16 @@ the client's site structure.
 
 ## Design tokens
 
-All colours, fonts, spacing and radii live in the `:root` block at the top of the `<style>`
-tag — change a brand colour in one place and it propagates:
+All colours, fonts, spacing and radii live in the `:root` block at the top of
+[`assets/styles.css`](assets/styles.css) — change a brand colour in one place and it
+propagates across every page:
 
 | Token | Value | Use |
 |---|---|---|
-| `--navy` | `#16294A` | Primary brand / dark sections |
-| `--navy-deep` | `#112039` | Footer legal bar |
-| `--yellow` | `#F5DB4C` | Accent, primary buttons, highlights |
-| `--cream` | `#FAF6F0` | Light section background |
+| `--navy` | `#193153` | Primary brand / dark sections |
+| `--navy-deep` | `#12253F` | Footer legal bar |
+| `--yellow` | `#DCD232` | Accent, primary buttons, highlights |
+| `--cream` | `#FAF6F3` | Light section background |
 | `--amber` | `#C79A16` | Stat highlights ("Recycled", "£6k/mo") |
 
 Type: Poppins (headings) + Inter (body), loaded from Google Fonts. To self-host for
@@ -130,7 +130,72 @@ GDPR/performance, download both and swap the `<link>` for an `@font-face` block.
 ## Technical
 
 - Responsive at 980px and 760px breakpoints; mobile nav drawer below 760px.
-- Sticky header, scroll-reveal animations via `IntersectionObserver`, click-to-load video.
+- Sticky header, scroll-reveal animations via `IntersectionObserver`.
+- The quiz CTA under the video is revealed by real playback events (Player.js), not a timer.
 - Accessibility: semantic landmarks, alt text, `aria-expanded` on the menu toggle, visible
   focus rings, and full `prefers-reduced-motion` support.
 - No frameworks, no build tooling, no external requests except Google Fonts.
+
+
+---
+
+## The quiz (`quiz.html`)
+
+Eight questions with image-card answers, built natively to match the approved design.
+Questions, options, scoring and the submission hook all live in one file:
+[`assets/quiz.js`](assets/quiz.js).
+
+### Option images — 32 needed
+
+Drop them into `assets/quiz/` using the filenames in the `QUIZ` array (`q1-…` through
+`q8-…`). Recommended size **640 × 400** (cards render at 16:10). Until a file exists the
+card shows a striped placeholder printing the expected filename, so nothing looks broken.
+
+### Scoring
+
+Each option has `pts` (1–4) and each question a `weight`. The Investment Readiness Score is
+the weighted total as a percentage of the maximum. Questions with `weight: 0` (goal,
+outcome) are profiling only and don't move the score.
+
+Current weights — capital 3, situation 3, experience 2, timeline 2, model 1, challenge 1.
+**These are a sensible starting model, not client-supplied.** Change the numbers in
+`assets/quiz.js` to retune; nothing else needs touching.
+
+### Submission
+
+`submitQuiz(data)` in `assets/quiz.js` currently logs the payload and stashes it in
+`sessionStorage` for the result page. It receives the complete answers plus the score.
+Replace its body with a `fetch()` to your endpoint (email service, CRM, Typeform API)
+when the destination is decided.
+
+### Two gaps in the approved design
+
+1. **Question 6, third option has no label** in the mockup. I've used
+   *"Understanding the numbers"*, inferred from its image (spreadsheets/analysis).
+   Confirm the intended wording.
+2. **Question 8's button reads "Next question"** in the mockup, but it's the last question.
+   I've used *"See my result"*, since it leads to the Result page.
+
+### Palette corrected to the design
+
+Colours were sampled from the approved design and the tokens updated. The previous values
+were noticeably off:
+
+| Token | Was | Now (from design) |
+|---|---|---|
+| `--navy` | `#16294A` | `#193153` |
+| `--yellow` | `#F5DB4C` | `#DCD232` |
+| `--cream` | `#FAF6F0` | `#FAF6F3` |
+
+This affects both pages, since they share `assets/styles.css`. Revert the three values in
+`:root` to undo.
+
+### Logo
+
+The nav mark is my trace of the design's glyph. Replace the `<svg>` path in both pages with
+the real logo file when you have it.
+
+## Still to build
+
+Result page, Booking page, Waitlist page, Thank you page — all in the approved design.
+On completion the quiz currently shows the score inline and saves answers for these.
