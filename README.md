@@ -234,7 +234,58 @@ This affects both pages, since they share `assets/styles.css`. Revert the three 
 The nav mark is my trace of the design's glyph. Replace the `<svg>` path in both pages with
 the real logo file when you have it.
 
+---
+
+## The funnel (result / booking / waitlist / thank-you)
+
+All four post-quiz pages are built from the approved design. Behaviour lives in
+[`assets/pages.js`](assets/pages.js); each block no-ops unless its page is loaded, so one
+file serves all four.
+
+### Flow
+
+```
+quiz.html ──► result.html ──► booking.html ──► thank-you.html
+                   │
+                   └────────► waitlist.html      (readiness < 70)
+```
+
+State is passed in `sessionStorage`: `npf_quiz` (score + answers) and `npf_booking`
+(chosen date/time + details). Opening `result.html` cold shows a "no assessment found"
+state pointing at the quiz rather than a broken dial.
+
+**`QUALIFY = 70`** in `assets/pages.js` is the readiness threshold that decides booking vs
+waitlist. It's my assumption, not client-supplied — change the one constant to retune.
+The score bands (`Investment Ready` / `Nearly There` / `Early Stage`) sit beside it.
+
+### Booking page
+
+The calendar is **live, not hardcoded** — it opens on the current month, offers weekdays
+only, blocks past dates, marks today, and won't page back before this month. The design
+mockup showed August 2026 with a hardcoded selection; that's now generated.
+
+Time slots are the six in the design (`SLOTS` in `pages.js`). Both forms validate on submit
+with inline errors, and nothing is posted anywhere yet — see `send()`.
+
+### Thank-you page
+
+Shows the date and time actually chosen on the booking page. **"Add to calendar" genuinely
+works** — it builds an `.ics` file inline as a data URI, so no third-party service is
+needed. Opened directly without a booking, it falls back to "Date to be confirmed".
+
+The design's mockup showed a fixed "Thursday, 24 July 2025"; that's now dynamic.
+
+### A second yellow
+
+The design uses two accent yellows, both sampled from it:
+
+| Token | Value | Use |
+|---|---|---|
+| `--yellow` | `#DCD232` | Buttons, highlights, ticks |
+| `--gold` | `#E8C840` | The full-bleed "Be First In Line" block only |
+
 ## Still to build
 
-Result page, Booking page, Waitlist page, Thank you page — all in the approved design.
-On completion the quiz currently shows the score inline and saves answers for these.
+Nothing from the approved design. Remaining work is content and integrations:
+`og-image.jpg`, the 32 quiz option photos, the real logo SVG, and wiring `send()` /
+`submitQuiz()` to a destination.

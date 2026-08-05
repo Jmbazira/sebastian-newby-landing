@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're Booked — Sebastian Newby</title>
+<meta name="description" content="Your strategy session is confirmed. Here's how to prepare and what happens next.">
+<meta name="theme-color" content="#193153">
+<meta name="robots" content="noindex">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/styles.css?v=3">
+</head>
+<body class="quiz-page">
+
+<!-- ============================== NAV ============================== -->
+<header class="nav nav--light" id="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__logo" href="index.html" aria-label="Sebastian Newby — home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M27 4H13.5C10.4 4 8 6.2 8 9s2.4 5 5.5 5H19L5 28h13.5c3.1 0 5.5-2.2 5.5-5s-2.4-5-5.5-5H13L27 4z"
+              fill="currentColor"/>
+      </svg>
+      <span>Sebastian Newby</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html#training">The Training</a>
+      <a href="index.html#cases">Case Studies</a>
+      <a href="quiz.html">Take the Quiz</a>
+    </nav>
+    <a class="btn btn--yellow btn--sm nav__cta" href="index.html#watch">Watch Now</a>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nav__drawer" id="navDrawer">
+    <a href="index.html#training">The Training</a>
+    <a href="index.html#cases">Case Studies</a>
+    <a href="quiz.html">Take the Quiz</a>
+    <a class="btn btn--yellow" href="index.html#watch">Watch Now</a>
+  </div>
+</header>
+
+<main>
+  <section class="phero">
+    <div class="wrap">
+      <span class="hero-tick">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 7"/></svg>
+      </span>
+      <h1 class="h2">You're Booked.</h1>
+      <p class="phero__sub">
+        Your strategy session has been confirmed. Check your inbox for a calendar invite
+        and preparation details.
+      </p>
+
+      <!-- Details come from the booking just made; falls back if opened directly -->
+      <div class="confirm-card">
+        <h2>Strategy Session with Sebastian's Team</h2>
+        <div class="confirm-card__rows">
+          <div>
+            <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <span id="bkDate">Date to be confirmed</span>
+          </div>
+          <div>
+            <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span id="bkTime">Time to be confirmed</span>
+          </div>
+          <div>
+            <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12M8 2v4l4 4 4-4V2M8 22v-4l4-4 4 4v4"/></svg></span>
+            <span>30 Minutes</span>
+          </div>
+          <div>
+            <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>
+            <span>Video Call</span>
+          </div>
+        </div>
+        <a class="btn btn--yellow btn--block" id="icsBtn" href="#" download="strategy-session.ics">Add to calendar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- how to prepare -->
+  <section class="band" style="background:var(--cream)">
+    <div class="wrap">
+      <div class="band__head band__head--left">
+        <p class="eyebrow" style="color:var(--navy)">Before your call</p>
+        <h2 class="h3">How To Prepare</h2>
+      </div>
+      <div class="cards cards--3">
+        <article class="fcard">
+          <span class="isq isq--soft isq--num">1</span>
+          <h3>Review Your Goals</h3>
+          <p>Think about your investment objectives, target returns, and preferred property types.</p>
+        </article>
+        <article class="fcard">
+          <span class="isq isq--soft isq--num">2</span>
+          <h3>Gather Your Numbers</h3>
+          <p>Have your available capital, current portfolio details, and any deal specifics ready.</p>
+        </article>
+        <article class="fcard">
+          <span class="isq isq--soft isq--num">3</span>
+          <h3>Prepare Questions</h3>
+          <p>Write down any questions about financing, deal structure, or next steps.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- what happens next -->
+  <section class="band band-white">
+    <div class="wrap duo">
+      <div>
+        <h2 class="h3">What Happens Next</h2>
+        <p>
+          We want to ensure you get the absolute most out of your 30-minute session. Here is
+          what to expect in the coming hours as we lead up to our call.
+        </p>
+      </div>
+      <ol class="numbered">
+        <li><b>1</b><span>Check your email for the calendar invite and questionnaire link</span></li>
+        <li><b>2</b><span>Complete the short pre-call questionnaire so we can prepare</span></li>
+        <li><b>3</b><span>Join the video call at your scheduled time</span></li>
+        <li><b>4</b><span>Receive your personalised strategy and action plan</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- explore while you wait -->
+  <section class="band band-navy-soft">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--yellow)">Make the most of your time</p>
+      <h2 class="h3" style="color:#fff;margin:14px 0 38px">Explore While You Wait</h2>
+      <div class="cards cards--3">
+        <article class="ecard">
+          <h3>Watch the Free Training</h3>
+          <p>Learn how BRR deals are structured and financed.</p>
+          <a class="btn btn--yellow btn--sm" href="index.html#watch">Watch now</a>
+        </article>
+        <article class="ecard">
+          <h3>Read Case Studies</h3>
+          <p>See real investor success stories and completed deals.</p>
+          <a class="btn btn--yellow btn--sm" href="index.html#cases">View cases</a>
+        </article>
+        <article class="ecard">
+          <h3>Take the Quiz</h3>
+          <p>Discover your investor profile and recommended strategy.</p>
+          <a class="btn btn--yellow btn--sm" href="quiz.html">Start quiz</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="foot-legal">
+  <div class="wrap">
+    <p class="foot-legal__brand">Sebastian Newby</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-of-service">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <p>
+      New Property Finance (NPF) is FCA-authorised. NPF arranges bridging and BTL finance as a
+      regulated activity. Sebastian’s deal analysis and strategy services are separate from NPF’s
+      regulated finance activities. Deals shown are real client examples used for educational
+      purposes only. Property investment involves risk. Past results are not indicative of future
+      performance. Individual circumstances vary. Your property may be repossessed if you do not
+      keep up repayments on a mortgage or any other debt secured on it.
+    </p>
+    <div class="foot-legal__bottom">
+      <span>© 2026 Sebastian Newby / NPF. All rights reserved.</span>
+      <a href="index.html">Back to home</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=3"></script>
+<script src="assets/pages.js?v=3"></script>
+</body>
+</html>

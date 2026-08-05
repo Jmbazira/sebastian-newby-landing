@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Your Strategy Call Time — Sebastian Newby</title>
+<meta name="description" content="Choose a date and time for your 30-minute strategy session with one of Sebastian's senior investment strategists.">
+<meta name="theme-color" content="#193153">
+<meta name="robots" content="noindex">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/styles.css?v=3">
+</head>
+<body class="quiz-page">
+
+<!-- ============================== NAV ============================== -->
+<header class="nav nav--light" id="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__logo" href="index.html" aria-label="Sebastian Newby — home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M27 4H13.5C10.4 4 8 6.2 8 9s2.4 5 5.5 5H19L5 28h13.5c3.1 0 5.5-2.2 5.5-5s-2.4-5-5.5-5H13L27 4z"
+              fill="currentColor"/>
+      </svg>
+      <span>Sebastian Newby</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html#training">The Training</a>
+      <a href="index.html#cases">Case Studies</a>
+      <a href="quiz.html">Take the Quiz</a>
+    </nav>
+    <a class="btn btn--yellow btn--sm nav__cta" href="index.html#watch">Watch Now</a>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nav__drawer" id="navDrawer">
+    <a href="index.html#training">The Training</a>
+    <a href="index.html#cases">Case Studies</a>
+    <a href="quiz.html">Take the Quiz</a>
+    <a class="btn btn--yellow" href="index.html#watch">Watch Now</a>
+  </div>
+</header>
+
+<main>
+  <section class="phero">
+    <div class="wrap">
+      <span class="pill pill--gold">Book your session</span>
+      <h1 class="h2">Select Your Strategy Call Time</h1>
+      <p class="phero__sub">
+        Choose a date and time that works for you. Your 30-minute session will be with one
+        of Sebastian’s senior investment strategists.
+      </p>
+    </div>
+  </section>
+
+  <section class="band" style="background:var(--cream)">
+    <div class="wrap">
+      <form class="booking-card" id="bookingForm" novalidate>
+        <!-- calendar + slots, rendered by assets/pages.js -->
+        <div class="booking-card__cal">
+          <div class="cal__head">
+            <button type="button" class="cal__nav" id="calPrev" aria-label="Previous month">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <p class="cal__title" id="calTitle" aria-live="polite">—</p>
+            <button type="button" class="cal__nav" id="calNext" aria-label="Next month">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="cal__grid" id="calGrid" role="grid" aria-label="Choose a date"></div>
+
+          <div class="slots">
+            <h3>Available Time Slots</h3>
+            <div class="slots__grid" id="slotGrid"></div>
+            <p class="field__err field__err--live" id="whenErr" hidden>Please choose a date and a time.</p>
+          </div>
+        </div>
+
+        <!-- details -->
+        <div class="booking-card__form">
+          <div class="form-head">
+            <h2>Your Details</h2>
+            <p>Please provide your information so we can prepare for your call.</p>
+          </div>
+
+          <div class="field" id="f-first">
+            <label for="firstName">First Name</label>
+            <input id="firstName" name="firstName" type="text" placeholder="John" autocomplete="given-name" required>
+            <p class="field__err">Please enter your first name.</p>
+          </div>
+          <div class="field" id="f-last">
+            <label for="lastName">Last Name</label>
+            <input id="lastName" name="lastName" type="text" placeholder="Smith" autocomplete="family-name" required>
+            <p class="field__err">Please enter your last name.</p>
+          </div>
+          <div class="field" id="f-email">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" placeholder="john@example.com" autocomplete="email" required>
+            <p class="field__err">Please enter a valid email address.</p>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+44 7700 900000" autocomplete="tel" required>
+            <p class="field__err">Please enter your phone number.</p>
+          </div>
+          <div class="field" id="f-exp">
+            <label for="experience">Current Investment Experience</label>
+            <select id="experience" name="experience" required>
+              <option value="">Select your experience level</option>
+              <option>This will be my first</option>
+              <option>1-3 completed projects</option>
+              <option>4-10 projects</option>
+              <option>10+ projects</option>
+            </select>
+            <p class="field__err">Please select your experience level.</p>
+          </div>
+          <div class="field">
+            <label for="goal">What’s your primary investment goal?</label>
+            <textarea id="goal" name="goal" placeholder="Tell us briefly about your property investment goals..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--yellow btn--block" id="bookBtn">
+            Confirm booking
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form-note">
+            By booking, you agree to our <a href="/terms-of-service">Terms of Service</a>
+            and <a href="/privacy-policy">Privacy Policy</a>.
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- what happens after you book -->
+  <section class="band band--tight" style="background:var(--cream)">
+    <div class="wrap">
+      <div class="band__head">
+        <span class="pill pill--soft">Process</span>
+        <h2 class="h3">What Happens After You Book</h2>
+      </div>
+      <div class="cards cards--3">
+        <article class="fcard">
+          <span class="isq isq--yellow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+          </span>
+          <h3>Confirmation Email</h3>
+          <p>You'll receive an email with your call details and calendar invite within minutes.</p>
+        </article>
+        <article class="fcard">
+          <span class="isq isq--yellow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6a1 1 0 011 1v1H8V4a1 1 0 011-1z"/><path d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-2"/></svg>
+          </span>
+          <h3>Pre-Call Brief</h3>
+          <p>We'll send a short questionnaire to help us prepare your personalised strategy.</p>
+        </article>
+        <article class="fcard">
+          <span class="isq isq--yellow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </span>
+          <h3>Your Strategy Call</h3>
+          <p>Join your 30-minute video call at your chosen time and let's build your plan.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- privacy reassurance -->
+  <section class="band band--tight band-white">
+    <div class="wrap">
+      <div class="trust">
+        <span class="isq isq--green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+        </span>
+        <h3>Your Information Is Safe</h3>
+        <p>We take your privacy seriously. Your details are encrypted and will only be used to arrange your strategy session.</p>
+        <div class="trust__row">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            256-bit Encryption
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
+            GDPR Compliant
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg>
+            No Spam Guarantee
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-strip">
+    <div class="wrap">
+      <h2 class="h3">Questions Before Booking?</h2>
+      <p>
+        Email us at <a href="mailto:hello@sebastiannewby.com">hello@sebastiannewby.com</a>
+        or call <a href="tel:+442079460958">+44 (0) 20 7946 0958</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="foot-legal">
+  <div class="wrap">
+    <p class="foot-legal__brand">Sebastian Newby</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-of-service">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <p>
+      New Property Finance (NPF) is FCA-authorised. NPF arranges bridging and BTL finance as a
+      regulated activity. Sebastian’s deal analysis and strategy services are separate from NPF’s
+      regulated finance activities. Deals shown are real client examples used for educational
+      purposes only. Property investment involves risk. Past results are not indicative of future
+      performance. Individual circumstances vary. Your property may be repossessed if you do not
+      keep up repayments on a mortgage or any other debt secured on it.
+    </p>
+    <div class="foot-legal__bottom">
+      <span>© 2026 Sebastian Newby / NPF. All rights reserved.</span>
+      <a href="index.html">Back to home</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=3"></script>
+<script src="assets/pages.js?v=3"></script>
+</body>
+</html>

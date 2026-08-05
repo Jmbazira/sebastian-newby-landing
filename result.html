@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Investment Readiness Score — Sebastian Newby</title>
+<meta name="description" content="Your personalised investment readiness score, based on your answers to the investor assessment.">
+<meta name="theme-color" content="#193153">
+<meta name="robots" content="noindex">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/styles.css?v=3">
+</head>
+<body class="quiz-page">
+
+<!-- ============================== NAV ============================== -->
+<header class="nav nav--light" id="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__logo" href="index.html" aria-label="Sebastian Newby — home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M27 4H13.5C10.4 4 8 6.2 8 9s2.4 5 5.5 5H19L5 28h13.5c3.1 0 5.5-2.2 5.5-5s-2.4-5-5.5-5H13L27 4z"
+              fill="currentColor"/>
+      </svg>
+      <span>Sebastian Newby</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html#training">The Training</a>
+      <a href="index.html#cases">Case Studies</a>
+      <a href="quiz.html">Take the Quiz</a>
+    </nav>
+    <a class="btn btn--yellow btn--sm nav__cta" href="index.html#watch">Watch Now</a>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nav__drawer" id="navDrawer">
+    <a href="index.html#training">The Training</a>
+    <a href="index.html#cases">Case Studies</a>
+    <a href="quiz.html">Take the Quiz</a>
+    <a class="btn btn--yellow" href="index.html#watch">Watch Now</a>
+  </div>
+</header>
+
+<main>
+  <section class="phero">
+    <div class="wrap">
+      <span class="pill pill--gold">Assessment complete</span>
+      <h1 class="h2">Your Investment Readiness Score</h1>
+      <p class="phero__sub">
+        Based on your responses, we’ve analysed your goals, investment readiness and
+        strategy alignment. Review your personalised summary report below.
+      </p>
+
+      <!-- Filled in by assets/pages.js from the quiz answers -->
+      <div class="score-card" id="scoreCard">
+        <div class="dial">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="dial__track" cx="100" cy="100" r="84"/>
+            <circle class="dial__arc" id="dialArc" cx="100" cy="100" r="84"
+                    stroke-dasharray="527.8" stroke-dashoffset="527.8"/>
+          </svg>
+          <div class="dial__num"><b id="scorePct">—</b><span>Readiness</span></div>
+        </div>
+        <p class="score-card__label" id="scoreLabel">Calculating…</p>
+        <p class="score-card__badge" id="scoreBadge" hidden></p>
+        <p class="score-card__copy" id="scoreCopy"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="background:var(--cream)">
+    <div class="wrap band__head" style="margin-bottom:0">
+      <h2 class="h2" id="ctaHead">You're Ready To Build Your Property Strategy</h2>
+      <p id="ctaCopy">
+        Based on your assessment, you're a strong fit for Sebastian's investment strategy
+        session. Let's map out your path to your first (or next) investment property.
+      </p>
+      <p style="margin-top:30px">
+        <a class="btn btn--yellow btn--lg" id="ctaBtn" href="booking.html">Book your free strategy call</a>
+      </p>
+      <p style="margin-top:18px">
+        <a href="quiz.html" style="font-size:.8125rem;color:var(--ink-muted);text-decoration:underline">
+          Retake the assessment
+        </a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="foot-legal">
+  <div class="wrap">
+    <p class="foot-legal__brand">Sebastian Newby</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-of-service">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <p>
+      New Property Finance (NPF) is FCA-authorised. NPF arranges bridging and BTL finance as a
+      regulated activity. Sebastian’s deal analysis and strategy services are separate from NPF’s
+      regulated finance activities. Deals shown are real client examples used for educational
+      purposes only. Property investment involves risk. Past results are not indicative of future
+      performance. Individual circumstances vary. Your property may be repossessed if you do not
+      keep up repayments on a mortgage or any other debt secured on it.
+    </p>
+    <div class="foot-legal__bottom">
+      <span>© 2026 Sebastian Newby / NPF. All rights reserved.</span>
+      <a href="index.html">Back to home</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=3"></script>
+<script src="assets/pages.js?v=3"></script>
+</body>
+</html>

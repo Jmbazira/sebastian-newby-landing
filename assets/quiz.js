@@ -279,8 +279,8 @@
     if (answers[step] === null) return;
     if (step === TOTAL - 1) {
       var data = payload();
-      submitQuiz(data);
-      renderResult(data);
+      submitQuiz(data);          // persists to sessionStorage for result.html
+      window.location.href = 'result.html';
     } else {
       step++;
       renderQuestion();
