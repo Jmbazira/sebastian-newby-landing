@@ -162,6 +162,19 @@ Drop them into `assets/quiz/` using the filenames in the `QUIZ` array (`q1-…` 
 `q8-…`). Recommended size **640 × 400** (cards render at 16:10). Until a file exists the
 card shows a striped placeholder printing the expected filename, so nothing looks broken.
 
+### Advancing
+
+Clicking an answer moves to the next question on its own after a 320ms pause — long enough
+for the selected state to register so the click doesn't feel swallowed. Change
+`ADVANCE_DELAY` in `assets/quiz.js` to retime it.
+
+Auto-advance fires only on real pointer clicks (`event.detail > 0`), which matters: keyboard
+users move through radio options with the arrow keys, and those also emit a click. Without
+the guard, arrow-key browsing would skip the question before they'd read the other options.
+So keyboard users select with the arrows and confirm with **Next question** — which is why
+that button stays in place rather than being removed. It's also the reason re-clicking an
+already-selected answer still advances (a plain `change` listener wouldn't fire at all).
+
 ### Scoring
 
 Each option has `pts` (1–4) and each question a `weight`. The Investment Readiness Score is

@@ -125,6 +125,16 @@
   var answers = new Array(TOTAL).fill(null);
   var step    = 0;
 
+  /* Choosing an answer advances on its own. The short pause lets the selected
+     state (yellow border, filled tick) register before the card changes, so it
+     doesn't feel like the click was swallowed. */
+  var ADVANCE_DELAY = 320;
+  var pending = null;
+
+  function cancelPending() {
+    if (pending) { clearTimeout(pending); pending = null; }
+  }
+
   /* ---------- helpers ---------- */
 
   function esc(s) {
@@ -243,6 +253,21 @@
     wireQuestion();
   }
 
+  /* Advance to the next question, or to the result after the last one. */
+  function advance() {
+    cancelPending();
+    if (answers[step] === null) return;
+    if (step === TOTAL - 1) {
+      var data = payload();
+      submitQuiz(data);
+      renderResult(data);
+    } else {
+      step++;
+      renderQuestion();
+      focusCard();
+    }
+  }
+
   function wireQuestion() {
     var next = document.getElementById('quizNext');
     var back = document.getElementById('quizBack');
@@ -250,30 +275,39 @@
     Array.prototype.forEach.call(
       mount.querySelectorAll('input[type=radio]'),
       function (input) {
-        input.addEventListener('change', function () {
+        var box = input.nextElementSibling;      // the .opt__box label
+
+        function select() {
           answers[step] = Number(input.value);
+          input.checked = true;
           if (next) next.disabled = false;
-        });
+        }
+
+        // Covers keyboard selection (arrow keys) as well as pointer clicks.
+        input.addEventListener('change', select);
+
+        // Auto-advance. The handler sits on the label rather than the input,
+        // and requires detail > 0 (a real pointer click), so that arrow-key
+        // navigation through the options doesn't skip the question before
+        // the person has read the rest of them. Keyboard users select with
+        // the arrows and confirm with the Next button.
+        if (box) {
+          box.addEventListener('click', function (e) {
+            select();
+            if (e.detail > 0) {
+              cancelPending();
+              pending = setTimeout(advance, ADVANCE_DELAY);
+            }
+          });
+        }
       }
     );
 
-    if (next) {
-      next.addEventListener('click', function () {
-        if (answers[step] === null) return;
-        if (step === TOTAL - 1) {
-          var data = payload();
-          submitQuiz(data);
-          renderResult(data);
-        } else {
-          step++;
-          renderQuestion();
-          focusCard();
-        }
-      });
-    }
+    if (next) next.addEventListener('click', advance);
 
     if (back) {
       back.addEventListener('click', function () {
+        cancelPending();
         if (step === 0) return;
         step--;
         renderQuestion();
@@ -293,6 +327,7 @@
   }
 
   function renderResult(data) {
+    cancelPending();
     var pct = data.readiness;
     var R = 84, C = 2 * Math.PI * R;
 
@@ -336,6 +371,7 @@
     var restart = document.getElementById('quizRestart');
     if (restart) {
       restart.addEventListener('click', function () {
+        cancelPending();
         step = 0;
         renderQuestion();
         focusCard();
