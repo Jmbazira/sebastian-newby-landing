@@ -48,19 +48,30 @@ NPF/
     └── og-image.jpg            (add)
 ```
 
-## 1. Add the images
+## 1. Images
 
-Drop the files into `assets/` using the exact filenames above — no code changes needed.
-Until a file exists, that slot renders a striped placeholder printing the filename and
-recommended size, so nothing looks broken.
+The four landing-page photos are in place (supplied 2026-08-05, converted from PNG to JPEG).
+Only the social share image is still outstanding.
 
-| File | Where it appears | Suggested size |
-|---|---|---|
-| `case-liam.jpg` | Case study card 1 | 800 × 550 |
-| `case-abi.jpg` | Case study card 2 | 800 × 550 |
-| `sebastian-seated.jpg` | "In 22 minutes" section | 800 × 1000 |
-| `sebastian-standing.jpg` | "This is for you if" section | 800 × 1000 |
-| `og-image.jpg` | Social share preview | 1200 × 630 |
+| File | Where it appears | Supplied | Rendered slot |
+|---|---|---|---|
+| `case-liam.jpg` | Case study card 1 | 550 × 731 | 563 × 281 (2:1 crop) |
+| `case-abi.jpg` | Case study card 2 | 662 × 877 | 563 × 281 (2:1 crop) |
+| `sebastian-seated.jpg` | "In 22 minutes" | 1400 × 1369 | 520 square |
+| `sebastian-standing.jpg` | "This is for you if" | 512 × 763 | 520 × 780 portrait |
+| `og-image.jpg` | Social share preview | **still needed** | 1200 × 630 |
+
+**Resolution note.** The two case photos and `sebastian-standing.jpg` are roughly 1× for
+their slots (550–662 px wide filling ~520–563 px), so they'll look slightly soft on retina
+screens. If higher-resolution originals exist, drop them in over the top — same filenames,
+no code change. `sebastian-seated.jpg` has plenty of resolution.
+
+**Crops.** The case sources are portrait but the design crops them to a flush 2:1 band, so
+`object-position: 50% 38%` biases the window upward to keep faces in frame. The two split
+sections deliberately use different ratios — square for "In 22 minutes", portrait for
+"This is for you if" — matching the design.
+
+Any image that goes missing still falls back to a striped placeholder printing its filename.
 
 The portrait and case-study images are desaturated in CSS (`filter:grayscale(1)`) to match
 the design — supply colour originals and the page handles it. Remove that filter in the

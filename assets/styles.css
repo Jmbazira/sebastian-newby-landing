@@ -242,18 +242,24 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .case{
   background:var(--white);
   border-radius:var(--radius);
-  padding:10px;
   box-shadow:var(--shadow-sm);
   border:1px solid rgba(230,223,211,.7);
   display:flex;flex-direction:column;
+  overflow:hidden;                 /* image sits flush, per the design */
   transition:transform .25s ease, box-shadow .25s ease;
 }
 .case:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .case__media{
-  aspect-ratio:16/11;border-radius:8px;overflow:hidden;background:var(--cream-alt);
+  aspect-ratio:2/1;overflow:hidden;background:var(--cream-alt);
 }
-.case__media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
-.case__body{padding:20px 16px 18px;display:flex;flex-direction:column;gap:14px;flex:1}
+/* Sources are portrait, cropped to a 2:1 band — bias the window upward so
+   faces stay in frame instead of being cut off by a centred crop. */
+.case__media img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:50% 38%;
+  filter:grayscale(1);
+}
+.case__body{padding:22px 24px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
 .case__tag{
   font-size:.625rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
   color:var(--amber);
@@ -295,9 +301,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .split__media{
   background:var(--white);padding:10px;border-radius:var(--radius);
   box-shadow:var(--shadow-sm);border:1px solid rgba(230,223,211,.7);
-  width:100%;max-width:440px;margin-inline:auto;
+  width:100%;max-width:540px;
+  margin-left:auto;margin-right:0;        /* image hugs the outer edge */
 }
+.split--flip .split__media{margin-left:0;margin-right:auto}
+/* Two different crops in the design: "In 22 minutes" is square,
+   "This is for you if" is portrait. */
 .split__media .frame{aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:var(--cream-alt)}
+.split--flip .split__media .frame{aspect-ratio:2/3}
 .split__media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
 .split__text h2{margin-bottom:26px}
 
@@ -308,7 +319,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   flex:0 0 auto;width:20px;height:20px;border-radius:50%;
   background:var(--navy);display:grid;place-items:center;margin-top:2px;
 }
-.checks .tick svg{width:11px;height:11px;color:var(--yellow)}
+.checks .tick svg{width:11px;height:11px;color:#fff}   /* white on navy, per the design */
 .checks span{font-size:.875rem;line-height:1.65;color:var(--ink-muted)}
 .checks--lg li{gap:16px}
 .checks--lg .tick{width:26px;height:26px}
@@ -635,7 +646,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .section{padding:76px 0}
   .split,.solution{grid-template-columns:1fr;gap:44px}
   .split--flip .split__text,.split--flip .split__media{order:initial}
-  .split__media .frame{aspect-ratio:3/2}
+  /* Single column — centre the media and keep each section's own crop. */
+  .split__media,.split--flip .split__media{margin-inline:auto}
+  .split__media .frame{aspect-ratio:1/1}
+  .split--flip .split__media .frame{aspect-ratio:3/4}
   .solution .pill-row{justify-content:flex-start}
   .collage{min-height:300px;max-width:520px}
   .hero__arrow{display:none}
