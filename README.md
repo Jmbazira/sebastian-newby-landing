@@ -168,12 +168,27 @@ Clicking an answer moves to the next question on its own after a 320ms pause —
 for the selected state to register so the click doesn't feel swallowed. Change
 `ADVANCE_DELAY` in `assets/quiz.js` to retime it.
 
-Auto-advance fires only on real pointer clicks (`event.detail > 0`), which matters: keyboard
-users move through radio options with the arrow keys, and those also emit a click. Without
-the guard, arrow-key browsing would skip the question before they'd read the other options.
-So keyboard users select with the arrows and confirm with **Next question** — which is why
-that button stays in place rather than being removed. It's also the reason re-clicking an
-already-selected answer still advances (a plain `change` listener wouldn't fire at all).
+Advancing is suppressed for one case only: arrow-key navigation. Keyboard users move through
+radio options with the arrows, and advancing there would skip the question before they'd read
+the rest. They select with the arrows and confirm with **Next question** — which is why that
+button stays rather than being removed.
+
+`lastInteraction` tracks how the selection was made (`pointerdown`/`touchstart` vs `keydown`).
+It deliberately does **not** test `event.detail`: touch taps and some trackpad clicks report
+`detail === 0`, so a detail-based guard silently never advances on those devices.
+
+Both `click` (on the label) and `change` (on the input) are wired, so it works however the
+option was activated, and re-clicking an already-selected answer after going Back still
+advances — a plain `change` listener wouldn't fire there at all.
+
+Verified against real browser input via the DevTools protocol: mouse click advances, touch tap
+advances, arrow keys don't.
+
+### Cache busting
+
+Asset links carry a version query (`styles.css?v=3`, `quiz.js?v=3`). **Bump the number in
+both HTML files whenever you edit a CSS/JS file**, otherwise browsers — and Vercel's CDN —
+will keep serving the old copy and your change won't appear.
 
 ### Scoring
 

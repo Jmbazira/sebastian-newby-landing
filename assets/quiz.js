@@ -135,6 +135,26 @@
     if (pending) { clearTimeout(pending); pending = null; }
   }
 
+  /* How the last selection was made. Arrow keys only move focus between the
+     options, so advancing on those would skip the question before the person
+     had read the rest. Everything else — mouse, trackpad, touch, pen, or
+     Space/Enter to confirm — should advance.
+
+     This deliberately does NOT sniff event.detail: touch and some trackpad
+     clicks report detail === 0, which would silently never advance. */
+  var lastInteraction = 'pointer';
+
+  document.addEventListener('pointerdown', function () {
+    lastInteraction = 'pointer';
+  }, true);
+  document.addEventListener('touchstart', function () {
+    lastInteraction = 'pointer';
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key && e.key.indexOf('Arrow') === 0) lastInteraction = 'arrow';
+    else if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter') lastInteraction = 'confirm';
+  }, true);
+
   /* ---------- helpers ---------- */
 
   function esc(s) {
@@ -283,23 +303,18 @@
           if (next) next.disabled = false;
         }
 
-        // Covers keyboard selection (arrow keys) as well as pointer clicks.
-        input.addEventListener('change', select);
-
-        // Auto-advance. The handler sits on the label rather than the input,
-        // and requires detail > 0 (a real pointer click), so that arrow-key
-        // navigation through the options doesn't skip the question before
-        // the person has read the rest of them. Keyboard users select with
-        // the arrows and confirm with the Next button.
-        if (box) {
-          box.addEventListener('click', function (e) {
-            select();
-            if (e.detail > 0) {
-              cancelPending();
-              pending = setTimeout(advance, ADVANCE_DELAY);
-            }
-          });
+        function selectAndMaybeAdvance() {
+          select();
+          if (lastInteraction === 'arrow') return;   // browsing, not choosing
+          cancelPending();
+          pending = setTimeout(advance, ADVANCE_DELAY);
         }
+
+        // Both are wired so it works however the option was activated. A mouse
+        // click fires the label's click and the input's change; cancelPending()
+        // collapses those into a single advance.
+        input.addEventListener('change', selectAndMaybeAdvance);
+        if (box) box.addEventListener('click', selectAndMaybeAdvance);
       }
     );
 
