@@ -13,7 +13,8 @@ import type {
   QuizAnswers,
   CapitalValue,
   DealValue,
-  EligibilityValue
+  EligibilityValue,
+  IncomeValue
 } from './questions.ts';
 
 /* ------------------------------------------------------------- thresholds */
@@ -40,7 +41,11 @@ export interface RoutingResult {
   outcome: Outcome;
   /** e.g. 'R6' — logged with the submission */
   ruleFired: string;
-  /** true only when R6 fires; page C swaps one paragraph */
+  /**
+   * true only when R6 fires; page C swaps one paragraph.
+   * Note R6b also lands on C but leaves this false — its blocker is income,
+   * not credit, so the credit paragraph would be wrong.
+   */
   creditVariant: boolean;
   /** true for A and B only */
   qualified: boolean;
@@ -67,6 +72,8 @@ const ELIG_DOUBT: readonly EligibilityValue[] = ['ELIG_FLAG', 'ELIG_UNKNOWN'];
 const DEAL_FOUND: readonly DealValue[] = ['DEAL_LIVE', 'DEAL_SOFT'];
 const DEAL_NONE: readonly DealValue[] = ['DEAL_NONE_DIFY', 'DEAL_NONE_DIWY'];
 const CAPITAL_THIN: readonly CapitalValue[] = ['LOW', 'NONE'];
+/** Income that won't carry a BTL refinance on paper. */
+const INCOME_THIN: readonly IncomeValue[] = ['INCOME_LOW', 'INCOME_FLAG'];
 
 /**
  * Ordered. First match wins. Insert or reorder freely — nothing outside this
@@ -114,6 +121,23 @@ export const RULES: readonly Rule[] = [
     id: 'R6',
     outcome: 'C',
     test: (a) => a.capital === 'HIGH' && oneOf(a.eligibility, ELIG_DOUBT)
+  },
+
+  // Funded, clean credit, but the declared income won't carry the BTL
+  // refinance on paper. Cash-rich and deal-ready, so this is a conversation
+  // rather than a rejection — whether the refinance works for someone with
+  // £50,000+ (CAPITAL_BANDS.HIGH) and an income under £25,000 is a human call.
+  //
+  // Before this existed these people escaped R3 (which exempts HIGH capital)
+  // and then fell through every remaining rule to the R13 fallback, landing on
+  // F anyway — the exact outcome R3's exemption was written to avoid.
+  //
+  // Sits after R6 on purpose: adverse or unknown credit is the bigger blocker
+  // and keeps its own outcome, along with the creditVariant paragraph.
+  {
+    id: 'R6b',
+    outcome: 'C',
+    test: (a) => a.capital === 'HIGH' && oneOf(a.income, INCOME_THIN)
   },
 
   // Funded but wants to learn sourcing — still worth a pipeline conversation.

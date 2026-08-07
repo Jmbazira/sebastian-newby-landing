@@ -215,6 +215,71 @@ test('qualified is true for A and B only', () => {
   }
 });
 
+/* ------------------------------------------------------------------ R6b: C */
+
+test('R6b — Sarah: HIGH capital, clean credit, live deal, ready now, income under £25k routes to C', () => {
+  const r = resolveOutcome(a({
+    capital: 'HIGH',
+    income: 'INCOME_LOW',
+    eligibility: 'ELIG_STRONG',
+    deal: 'DEAL_LIVE',
+    timeline: 'T_NOW',
+    want: 'WANT_EXEC'
+  }));
+  assert.equal(r.outcome, 'C');
+  assert.equal(r.ruleFired, 'R6b');
+  assert.equal(r.qualified, false);
+  assert.equal(r.sourcingWaitlistOptin, false);
+  // R6b's blocker is income, not credit — the credit paragraph would be wrong.
+  assert.equal(r.creditVariant, false);
+});
+
+test('R6b — self-employed under 2 years with HIGH capital also routes to C', () => {
+  const r = resolveOutcome(a({
+    capital: 'HIGH', income: 'INCOME_FLAG', eligibility: 'ELIG_OK', deal: 'DEAL_SOFT'
+  }));
+  assert.equal(r.outcome, 'C');
+  assert.equal(r.ruleFired, 'R6b');
+  assert.equal(r.creditVariant, false);
+});
+
+test('R6b — R6 still wins when credit is also adverse, keeping creditVariant', () => {
+  const r = resolveOutcome(a({
+    capital: 'HIGH', income: 'INCOME_LOW', eligibility: 'ELIG_FLAG', deal: 'DEAL_LIVE'
+  }));
+  assert.equal(r.ruleFired, 'R6', 'credit is the bigger blocker and is decided first');
+  assert.equal(r.creditVariant, true);
+});
+
+test('R6b — does not disturb the income-OK paths', () => {
+  assert.equal(resolveOutcome(a({ income: 'INCOME_OK', deal: 'DEAL_LIVE' })).ruleFired, 'R4');
+  assert.equal(resolveOutcome(a({ income: 'INCOME_OK', deal: 'DEAL_NONE_DIFY' })).ruleFired, 'R5');
+});
+
+test('R6b — closes the gap: no HIGH-capital run reaches the R13 fallback', () => {
+  const personas: PersonaValue[] = ['INVESTOR_FUNDED', 'INVESTOR_UNFUNDED', 'LEARNER'];
+  const deals: DealValue[] = ['DEAL_LIVE', 'DEAL_SOFT', 'DEAL_NONE_DIFY', 'DEAL_NONE_DIWY'];
+  const incomes: IncomeValue[] = ['INCOME_OK', 'INCOME_LOW', 'INCOME_FLAG'];
+  const eligs: EligibilityValue[] = ['ELIG_STRONG', 'ELIG_OK', 'ELIG_FLAG', 'ELIG_UNKNOWN'];
+  const timelines: TimelineValue[] = ['T_NOW', 'T_SOON', 'T_LATER', 'T_COLD'];
+  const wants: WantValue[] = ['WANT_EXEC', 'WANT_PIPELINE', 'WANT_REVIEW', 'WANT_SOURCING'];
+
+  for (const persona of personas)
+    for (const deal of deals)
+      for (const income of incomes)
+        for (const eligibility of eligs)
+          for (const timeline of timelines)
+            for (const want of wants) {
+              const r = resolveOutcome({
+                persona, capital: 'HIGH', deal, income, eligibility, timeline, want
+              });
+              assert.notEqual(
+                r.ruleFired, 'R13',
+                `HIGH capital fell through: ${JSON.stringify({ persona, deal, income, eligibility, timeline, want })}`
+              );
+            }
+});
+
 /* -------------------------------------------------------- exhaustive sweep */
 
 test('exhaustive sweep — every valid combination resolves to exactly one outcome', () => {
