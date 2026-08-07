@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=9">
+<link rel="stylesheet" href="assets/styles.css?v=11">
 </head>
 <body class="quiz-page">
 
@@ -31,37 +31,81 @@
 </header>
 
 <main>
-  <section class="phero">
-    <div class="wrap">
-      <span class="pill pill--gold">Book your session</span>
-      <h1 class="h2">Congratulations, you qualify — let’s book a call.</h1>
-      <p class="phero__sub">
-        Pick a slot below — it takes about thirty seconds.
-      </p>
+  <!--
+    Booking layout.
+
+    Mobile (<=979px): a compact banner then the calendar, so the first thing
+    on screen is the thing they have to do. The full reassurance panel is
+    ordered BELOW the calendar for anyone who hesitates and scrolls.
+
+    Desktop (>=980px): 4fr/6fr split — reassurance sticky on the left, the
+    calendar in its own column on the right. Nothing is demoted where there
+    is room for both.
+  -->
+  <div class="booking-layout wrap">
+
+    <!-- MOBILE ONLY — dynamic qualification banner (~88px) -->
+    <div class="booking-mobile-banner">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 7"/></svg>
+        You qualify &mdash; pick a time below
+      </h2>
+      <!-- Badges injected by assets/pages.js from the same answers that drive
+           the full tick list. Empty for direct booking links. -->
+      <div class="booking-pills" id="mobileQualificationPills"></div>
     </div>
-  </section>
 
-  <section class="band band--book" style="background:var(--cream)">
-    <div class="wrap">
-      <!-- Qualification moment. Populated by assets/pages.js from the quiz
-           answers — outcome-aware, and each tick only appears when the
-           underlying answer supports it. Empty for direct booking links. -->
-      <div id="qualPanel"></div>
-
-      <!--
-        Calendly inline embed. Put the scheduling link in data-calendly-url below,
-        e.g. https://calendly.com/sebastian-newby/strategy-call
-        Until it is set, a setup notice renders instead of an empty frame.
-        assets/pages.js loads Calendly's script only once a URL is present, and
-        appends name/email prefill params when the funnel has them.
-      -->
+    <!-- CALENDAR COLUMN -->
+    <section class="booking-calendar-section" aria-label="Choose a time">
       <div class="calendly-wrap">
+        <!-- Skeleton stands in until Calendly reports it has rendered, so the
+             page never shows a blank white box. -->
+        <div class="calendly-skeleton" id="calendlyLoader" aria-hidden="true">
+          <span class="calendly-skeleton__bar"></span>
+          <div class="calendly-skeleton__grid">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <!--
+          Put the scheduling link in data-calendly-url,
+          e.g. https://calendly.com/sebastian-newby/strategy-call
+          Until it is set, a setup notice renders instead of an empty frame.
+          pages.js appends chrome-stripping and brand params, and prefill when
+          the funnel has a name/email.
+        -->
         <div id="calendlyMount"
              data-calendly-url=""
              data-calendly-height="720"></div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- DESKTOP LEFT / MOBILE BELOW THE CALENDAR — full reassurance -->
+    <aside class="booking-reassurance-panel">
+      <div class="booking-reassurance-panel__inner">
+        <span class="pill pill--gold">Book your session</span>
+        <h1 class="h3">Congratulations, you qualify &mdash; let&rsquo;s book a call.</h1>
+        <p class="booking-reassurance-panel__sub">
+          Pick a slot &mdash; it takes about thirty seconds.
+        </p>
+
+        <!-- Qualification moment. Populated by assets/pages.js from the quiz
+             answers — outcome-aware, and each tick only appears when the
+             underlying answer supports it. -->
+        <div id="qualPanel"></div>
+
+        <p class="booking-credentials">
+          <span>22 years in property finance</span>
+          <span>FCA authorised</span>
+          <span>&pound;500m+ arranged</span>
+        </p>
+      </div>
+    </aside>
+
+  </div>
 
   <!-- what happens after you book -->
   <section class="band band--tight" style="background:var(--cream)">
@@ -158,7 +202,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=9"></script>
-<script src="assets/pages.js?v=9"></script>
+<script src="assets/site.js?v=11"></script>
+<script src="assets/pages.js?v=11"></script>
 </body>
 </html>

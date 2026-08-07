@@ -1209,3 +1209,133 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media (max-width:760px){
   .band--book{padding-top:22px}
 }
+
+/* ============================================================
+   17. BOOKING LAYOUT — zero-scroll time selection
+   Mobile: banner, then calendar, then reassurance below.
+   Desktop: 4fr/6fr split, reassurance sticky on the left.
+   ============================================================ */
+.booking-layout{
+  display:flex;flex-direction:column;
+  padding-top:0;padding-bottom:52px;
+}
+
+/* --- mobile qualification banner (~88px) --- */
+.booking-mobile-banner{
+  order:1;
+  background:var(--navy);color:#fff;
+  border-radius:0 0 var(--radius) var(--radius);
+  padding:11px 14px 12px;margin:0 -24px 10px;   /* full-bleed: buys back the wrap gutter */
+}
+.booking-mobile-banner h2{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-display);font-weight:700;
+  font-size:.9375rem;line-height:1.2;letter-spacing:-.01em;color:#fff;
+  white-space:nowrap;                            /* must stay one line to hold the budget */
+}
+.booking-mobile-banner h2 svg{
+  width:14px;height:14px;flex:0 0 auto;color:var(--yellow);
+}
+.booking-pills{display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px;overflow:hidden}
+.booking-pills:empty{display:none}
+.booking-pills span{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(220,210,50,.14);
+  border:1px solid rgba(220,210,50,.42);
+  color:var(--yellow);
+  font-size:.625rem;font-weight:700;
+  letter-spacing:.05em;
+  padding:4px 9px;border-radius:999px;white-space:nowrap;
+}
+.booking-pills span::before{content:'✓';font-size:.625rem;line-height:1}
+
+/* --- calendar column --- */
+.booking-calendar-section{order:2;min-width:0}
+.booking-calendar-section .calendly-wrap{
+  position:relative;margin:0;max-width:none;
+}
+
+/* --- reassurance: below the calendar on mobile --- */
+.booking-reassurance-panel{order:3;margin-top:26px}
+.booking-reassurance-panel__inner{
+  background:var(--navy);color:#fff;
+  border-radius:var(--radius-lg);
+  padding:28px 26px 26px;
+}
+.booking-reassurance-panel h1{color:#fff;margin:14px 0 12px}
+.booking-reassurance-panel__sub{
+  font-size:.9375rem;line-height:1.7;color:rgba(255,255,255,.72);
+}
+/* The qualification panel sits on navy here, so invert it. */
+.booking-reassurance-panel .qual-panel{
+  background:rgba(255,255,255,.05);
+  border-color:rgba(255,255,255,.14);
+  border-top-color:var(--yellow);
+  box-shadow:none;
+  margin:22px 0 0;padding:20px 20px 18px;
+}
+.booking-reassurance-panel .qual-panel__head{color:#fff;font-size:1rem}
+.booking-reassurance-panel .qual-panel__list{grid-template-columns:1fr;gap:9px}
+.booking-reassurance-panel .qual-panel__list span{color:rgba(255,255,255,.9)}
+.booking-reassurance-panel .qual-panel__list svg{color:var(--yellow)}
+.booking-reassurance-panel .qual-panel__note{
+  color:rgba(255,255,255,.6);border-top-color:rgba(255,255,255,.12);
+}
+.booking-credentials{
+  display:flex;flex-wrap:wrap;gap:8px 18px;
+  margin-top:22px;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+.booking-credentials span{
+  font-size:.625rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+}
+
+/* --- skeleton loader: stands in until Calendly reports it rendered --- */
+.calendly-skeleton{
+  position:absolute;inset:0;z-index:2;
+  background:var(--white);
+  padding:22px 20px;
+  display:flex;flex-direction:column;gap:16px;
+  transition:opacity .35s ease;
+}
+.calendly-skeleton.is-gone{opacity:0;pointer-events:none}
+.calendly-skeleton__bar{
+  height:16px;width:42%;border-radius:6px;background:#EFEBE4;
+  animation:npf-pulse 1.5s ease-in-out infinite;
+}
+.calendly-skeleton__grid{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:8px;
+}
+.calendly-skeleton__grid i{
+  display:block;aspect-ratio:1;border-radius:8px;background:#F2EFE9;
+  animation:npf-pulse 1.5s ease-in-out infinite;
+}
+.calendly-skeleton__grid i:nth-child(2n){animation-delay:.12s}
+.calendly-skeleton__grid i:nth-child(3n){animation-delay:.24s}
+@keyframes npf-pulse{
+  0%,100%{opacity:1}
+  50%{opacity:.45}
+}
+@media (prefers-reduced-motion:reduce){
+  .calendly-skeleton__bar,.calendly-skeleton__grid i{animation:none}
+}
+
+/* --- desktop: asymmetric split, reassurance sticky --- */
+@media (min-width:980px){
+  .booking-layout{
+    display:grid;grid-template-columns:4fr 6fr;
+    gap:32px;align-items:start;
+    padding-top:44px;padding-bottom:72px;
+  }
+  .booking-mobile-banner{display:none}
+  .booking-reassurance-panel{order:1;margin-top:0;position:sticky;top:2rem}
+  .booking-calendar-section{order:2}
+  .booking-reassurance-panel .qual-panel__list{grid-template-columns:1fr}
+}
+
+/* --- mobile widget height: fits the space the banner leaves behind --- */
+@media (max-width:979px){
+  .calendly-inline-widget{height:520px !important}
+  .booking-reassurance-panel__inner{padding:22px 18px 20px}
+}

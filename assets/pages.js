@@ -253,6 +253,37 @@
     return ticks;
   }
 
+  /* Two short badges for the mobile banner. Priority order, capped at two so
+     the banner stays ~88px — capital first because it is the gate, then
+     whichever deal/finance fact is strongest. Each only appears when the
+     answer supports it, same rule as the full tick list. */
+  function qualificationBadges(quiz) {
+    var a = quiz.answers || {};
+    var out = [];
+
+    if (a.capital === 'HIGH') out.push('£50k+ verified');
+
+    if (a.deal === 'DEAL_LIVE')            out.push('Live deal');
+    else if (a.deal === 'DEAL_SOFT')       out.push('Deal found');
+    else if (a.deal === 'DEAL_NONE_DIFY')  out.push('Deal sourcing');
+
+    if (a.income === 'INCOME_OK')          out.push('Finance ready');
+    if (a.timeline === 'T_NOW')            out.push('Ready now');
+    else if (a.timeline === 'T_SOON')      out.push('Moving soon');
+
+    return out.slice(0, 2);
+  }
+
+  (function mobileBadges() {
+    var host = document.getElementById('mobileQualificationPills');
+    if (!host) return;
+    var quiz = read('npf_quiz');
+    if (!quiz || !quiz.qualified) return;      // direct booking link — no badges
+    host.innerHTML = qualificationBadges(quiz).map(function (b) {
+      return '<span>' + b.replace(/[<>&]/g, '') + '</span>';
+    }).join('');
+  })();
+
   (function qualPanel() {
     var host = document.getElementById('qualPanel');
     if (!host) return;
@@ -292,6 +323,8 @@
     var url = (mount.getAttribute('data-calendly-url') || '').trim();
 
     if (!url) {
+      var l = document.getElementById('calendlyLoader');
+      if (l) l.style.display = 'none';       // nothing is loading; don't pulse
       mount.innerHTML =
         '<div class="calendly-setup">' +
           '<p class="calendly-setup__title">Calendly not connected yet</p>' +
@@ -319,7 +352,16 @@
     if (name)  params.push('name=' + encodeURIComponent(name));
     if (email) params.push('email=' + encodeURIComponent(email));
     if (outcome) params.push('utm_content=' + encodeURIComponent('outcome-' + outcome));
+
+    /* Strip Calendly's own header so the date grid is the first thing inside
+       the frame, and blend it into the NPF palette so it doesn't read as a
+       third-party widget. Colours are the CSS tokens without the leading #. */
+    params.push('hide_event_type_details=1');
+    params.push('hide_landing_page_details=1');
     params.push('hide_gdpr_banner=1');
+    params.push('primary_color=193153');
+    params.push('text_color=12253F');
+    params.push('background_color=FAF6F3');
 
     var full = url + (url.indexOf('?') > -1 ? '&' : '?') + params.join('&');
 
@@ -328,6 +370,31 @@
     widget.setAttribute('data-url', full);
     widget.style.height = (mount.getAttribute('data-calendly-height') || '720') + 'px';
     mount.appendChild(widget);
+
+    /* Skeleton stays until the widget is genuinely up. Calendly injects its
+       own iframe, so there is no element of ours to hang onload on — watch for
+       the iframe appearing, listen for Calendly's ready message, and keep a
+       timeout so a failure can never leave a pulsing box on screen forever. */
+    var loader = document.getElementById('calendlyLoader');
+    var settled = false;
+    function hideLoader() {
+      if (settled || !loader) return;
+      settled = true;
+      loader.classList.add('is-gone');
+      window.setTimeout(function () { loader.style.display = 'none'; }, 400);
+    }
+    if (loader) {
+      var mo = new MutationObserver(function () {
+        var frame = widget.querySelector('iframe');
+        if (!frame) return;
+        mo.disconnect();
+        frame.addEventListener('load', hideLoader);
+        // Some browsers fire load before the listener attaches.
+        if (frame.contentWindow) window.setTimeout(hideLoader, 1200);
+      });
+      mo.observe(widget, { childList: true, subtree: true });
+      window.setTimeout(hideLoader, 8000);   // hard fallback
+    }
 
     /* Calendly's script is only fetched once a URL exists — nothing
        third-party loads on a page that isn't configured. */
@@ -338,7 +405,9 @@
 
     /* Calendly posts a message when a booking completes. */
     window.addEventListener('message', function (e) {
-      if (!e.data || e.data.event !== 'calendly.event_scheduled') return;
+      if (!e.data) return;
+      if (e.data.event === 'calendly.event_type_viewed') hideLoader();
+      if (e.data.event !== 'calendly.event_scheduled') return;
       var payload = {
         name: name, email: email,
         outcome: outcome,
