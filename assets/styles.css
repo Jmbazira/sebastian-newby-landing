@@ -487,6 +487,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   height:5px;border-radius:999px;background:#EDEAE4;
   margin:12px 0 30px;overflow:hidden;
 }
+.quiz-progress{background:var(--white)}
 .quiz-track__fill{
   height:100%;border-radius:999px;background:var(--yellow);
   width:0;transition:width .45s cubic-bezier(.22,.8,.3,1);
@@ -509,35 +510,30 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   pointer-events:none;
 }
 .opt__box{
-  display:block;cursor:pointer;height:100%;
+  display:flex;align-items:center;gap:14px;
+  width:100%;min-height:56px;            /* >=48px touch target (WCAG 2.5.5) */
+  cursor:pointer;
   background:var(--white);
   border:1.5px solid var(--line-soft);
   border-radius:var(--radius);
-  padding:12px 12px 4px;
+  padding:14px 18px;
   transition:border-color .18s ease, background-color .18s ease,
              box-shadow .18s ease, transform .18s ease;
 }
 .opt__box:hover{border-color:#D6CFC3;box-shadow:0 8px 22px rgba(25,49,83,.07);transform:translateY(-2px)}
-.opt__media{
-  display:block;                 /* it's a <span> — needed for aspect-ratio */
-  position:relative;
-  aspect-ratio:16/10;border-radius:9px;overflow:hidden;
-  background:var(--cream-alt);
-}
-.opt__media img{width:100%;height:100%;object-fit:cover;display:block}
+/* Tick sits inline at the head of the row. */
 .opt__tick{
-  position:absolute;top:10px;right:10px;
-  width:22px;height:22px;border-radius:50%;
-  background:rgba(255,255,255,.92);
+  width:24px;height:24px;flex:0 0 auto;border-radius:50%;
+  background:var(--white);
   border:1.5px solid rgba(25,49,83,.18);
   display:grid;place-items:center;
   transition:background-color .18s ease, border-color .18s ease;
 }
-.opt__tick svg{width:11px;height:11px;color:var(--navy);opacity:0}
+.opt__tick svg{width:12px;height:12px;color:var(--navy);opacity:0}
 .opt__label{
-  display:block;
-  font-size:.9375rem;font-weight:500;color:var(--navy);
-  padding:14px 4px 14px;
+  flex:1 1 auto;
+  font-size:.9375rem;font-weight:500;line-height:1.45;color:var(--navy);
+  padding:0;
 }
 
 /* Selected state — yellow border, tinted card, filled tick */
@@ -604,12 +600,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
 }
 
-/* Option placeholders: keep the tick above the striped fallback.
-   The display:none needs to out-specify `.opt__media img` below. */
-.opt__media.ph > img{display:none}
-.opt__media .opt__tick{z-index:2}
-.opt__media.ph::after{z-index:1;font-size:.5rem;letter-spacing:.1em;padding:12px}
-
 /* Quiz/result footer — single navy block with the wordmark inside it,
    which is how the approved design lays out the inner pages. */
 .foot-legal__brand{
@@ -629,13 +619,31 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .quiz-hero,.phero{padding:40px 0 54px}
   .quiz-body{padding:56px 0 60px}
   .quiz-card{padding:28px 20px 24px;border-radius:var(--radius)}
-  .quiz-options{gap:14px}
+  .quiz-options{gap:12px}
+
+  /* Hero compressed so the first question is reachable without a full scroll. */
+  .quiz-hero,.phero{padding:32px 0 36px}
+  .quiz-hero h1,.phero h1{margin:18px auto 0}
+  .quiz-hero__sub,.phero__sub{margin:14px auto 0}
+
+  /* Progress stays visible while the options scroll under it. */
+  .quiz-progress{
+    position:sticky;top:0;z-index:10;
+    padding-top:16px;margin-top:-16px;
+  }
+  .quiz-track{margin-bottom:22px}
+
+  /* Full-width actions, primary CTA last so it sits nearest the thumb. */
+  .quiz-foot{flex-direction:column;align-items:stretch;gap:14px}
+  .quiz-foot__actions{flex-direction:column-reverse;width:100%;gap:8px}
+  .quiz-foot__actions .btn{width:100%;min-height:48px;justify-content:center}
+  .quiz-back{width:100%;min-height:44px}
   .opt__label{font-size:.875rem;padding:11px 2px}
   .quiz-foot{flex-direction:column;align-items:stretch;gap:16px}
   .quiz-foot__actions{justify-content:space-between}
   .quiz-foot__help{order:2;font-size:.75rem}
 }
-@media (max-width:460px){
+@media (max-width:720px){
   .quiz-options{grid-template-columns:1fr}
 }
 

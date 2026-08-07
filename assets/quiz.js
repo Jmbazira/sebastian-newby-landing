@@ -1,6 +1,6 @@
 /* ============================================================
    Sebastian Newby — Investor qualification quiz
-   Eight questions, image-card answers, an Investment Readiness Score.
+   Eight questions, text-row answers, an Investment Readiness Score.
    Copy and options transcribed from the approved design (For Review.png).
 
    SCORING — see readiness() at the bottom.
@@ -18,8 +18,6 @@
   var mount = document.getElementById('quizApp');
   if (!mount) return;
 
-  var IMG = 'assets/quiz/';
-
   var QUIZ = [
     {
       id: 'goal',
@@ -27,10 +25,10 @@
       question: 'What is your primary investment goal?',
       help: 'You can change your answers later',
       options: [
-        { label: 'Passive rental income',    img: 'q1-passive-rental-income.jpg', pts: 0 },
-        { label: 'Long-term capital growth', img: 'q1-capital-growth.jpg',        pts: 0 },
-        { label: 'Portfolio diversification',img: 'q1-diversification.jpg',       pts: 0 },
-        { label: 'Financial independence',   img: 'q1-financial-independence.jpg',pts: 0 }
+        { label: 'Passive rental income', pts: 0 },
+        { label: 'Long-term capital growth', pts: 0 },
+        { label: 'Portfolio diversification', pts: 0 },
+        { label: 'Financial independence', pts: 0 }
       ]
     },
     {
@@ -39,10 +37,10 @@
       question: 'How much capital are you planning to invest?',
       help: 'This helps us recommend the most suitable finance strategy.',
       options: [
-        { label: 'Under £50,000',      img: 'q2-under-50k.jpg',   pts: 1 },
-        { label: '£50,000-£150,000',   img: 'q2-50-150k.jpg',     pts: 2 },
-        { label: '£150,000-£500,000',  img: 'q2-150-500k.jpg',    pts: 3 },
-        { label: '£500,000+',          img: 'q2-500k-plus.jpg',   pts: 4 }
+        { label: 'Under £50,000', pts: 1 },
+        { label: '£50,000-£150,000', pts: 2 },
+        { label: '£150,000-£500,000', pts: 3 },
+        { label: '£500,000+', pts: 4 }
       ]
     },
     {
@@ -51,10 +49,10 @@
       question: 'Have you completed a property investment before?',
       help: 'Your experience level influences the strategy we recommend.',
       options: [
-        { label: 'This will be my first',  img: 'q3-first.jpg',    pts: 1 },
-        { label: '1-3 completed projects', img: 'q3-1-3.jpg',      pts: 2 },
-        { label: '4-10 projects',          img: 'q3-4-10.jpg',     pts: 3 },
-        { label: '10+ projects',           img: 'q3-10-plus.jpg',  pts: 4 }
+        { label: 'This will be my first', pts: 1 },
+        { label: '1-3 completed projects', pts: 2 },
+        { label: '4-10 projects', pts: 3 },
+        { label: '10+ projects', pts: 4 }
       ]
     },
     {
@@ -63,10 +61,10 @@
       question: 'What type of opportunity interests you most?',
       help: "Select the investment model you're most interested in.",
       options: [
-        { label: 'BRR (Buy, Refurbish, Refinance)', img: 'q4-brr.jpg',        pts: 4 },
-        { label: 'Buy-to-Let',                      img: 'q4-btl.jpg',        pts: 3 },
-        { label: 'HMO Conversion',                  img: 'q4-hmo.jpg',        pts: 3 },
-        { label: 'Commercial Property',             img: 'q4-commercial.jpg', pts: 2 }
+        { label: 'BRR (Buy, Refurbish, Refinance)', pts: 4 },
+        { label: 'Buy-to-Let', pts: 3 },
+        { label: 'HMO Conversion', pts: 3 },
+        { label: 'Commercial Property', pts: 2 }
       ]
     },
     {
@@ -75,10 +73,10 @@
       question: 'How quickly are you looking to invest?',
       help: 'This helps us understand your timeline.',
       options: [
-        { label: 'Immediately',      img: 'q5-immediately.jpg',  pts: 4 },
-        { label: 'Within 3 months',  img: 'q5-3-months.jpg',     pts: 3 },
-        { label: 'Within 6 months',  img: 'q5-6-months.jpg',     pts: 2 },
-        { label: 'Just researching', img: 'q5-researching.jpg',  pts: 1 }
+        { label: 'Immediately', pts: 4 },
+        { label: 'Within 3 months', pts: 3 },
+        { label: 'Within 6 months', pts: 2 },
+        { label: 'Just researching', pts: 1 }
       ]
     },
     {
@@ -87,12 +85,12 @@
       question: 'What is your biggest challenge right now?',
       help: "We'll tailor recommendations around your biggest obstacle.",
       options: [
-        { label: 'Finding good deals',        img: 'q6-finding-deals.jpg',   pts: 2 },
-        { label: 'Getting finance approved',  img: 'q6-finance-approved.jpg',pts: 3 },
-        // NOTE: this option's label is blank in the approved design — inferred
-        // from its image (spreadsheets/analysis). Confirm the intended wording.
-        { label: 'Understanding the numbers', img: 'q6-the-numbers.jpg',     pts: 2 },
-        { label: 'Scaling my portfolio',      img: 'q6-scaling.jpg',         pts: 4 }
+        { label: 'Finding good deals', pts: 2 },
+        { label: 'Getting finance approved', pts: 3 },
+        // NOTE: this option's label is blank in the approved design; wording
+        // inferred from its (now removed) image. Confirm the intended copy.
+        { label: 'Understanding the numbers', pts: 2 },
+        { label: 'Scaling my portfolio', pts: 4 }
       ]
     },
     {
@@ -101,10 +99,10 @@
       question: 'Which best describes your current situation?',
       help: 'This helps determine the best next step.',
       options: [
-        { label: 'I have capital but no deal',    img: 'q7-capital-no-deal.jpg', pts: 3 },
-        { label: 'I have a deal but need finance',img: 'q7-deal-no-finance.jpg', pts: 3 },
-        { label: 'I have both capital and a deal',img: 'q7-both.jpg',            pts: 4 },
-        { label: "I'm exploring my options",      img: 'q7-exploring.jpg',       pts: 1 }
+        { label: 'I have capital but no deal', pts: 3 },
+        { label: 'I have a deal but need finance', pts: 3 },
+        { label: 'I have both capital and a deal', pts: 4 },
+        { label: "I'm exploring my options", pts: 1 }
       ]
     },
     {
@@ -113,10 +111,10 @@
       question: 'What outcome are you hoping to achieve?',
       help: 'Almost finished. Your answers will be used to generate your investor profile.',
       options: [
-        { label: 'Build long-term wealth',       img: 'q8-wealth.jpg',    pts: 0 },
-        { label: 'Generate passive income',      img: 'q8-passive.jpg',   pts: 0 },
-        { label: 'Replace my salary',            img: 'q8-salary.jpg',    pts: 0 },
-        { label: 'Grow a large property portfolio', img: 'q8-portfolio.jpg', pts: 0 }
+        { label: 'Build long-term wealth', pts: 0 },
+        { label: 'Generate passive income', pts: 0 },
+        { label: 'Replace my salary', pts: 0 },
+        { label: 'Grow a large property portfolio', pts: 0 }
       ]
     }
   ];
@@ -227,11 +225,7 @@
         '<input type="radio" name="q' + step + '" id="' + id + '" value="' + i + '"' +
           (picked === i ? ' checked' : '') + '>' +
         '<label class="opt__box" for="' + id + '">' +
-          '<span class="opt__media">' +
-            '<img src="' + IMG + o.img + '" alt="" loading="lazy" ' +
-                 'data-ph="' + esc(o.img) + '">' +
-            '<span class="opt__tick">' + TICK + '</span>' +
-          '</span>' +
+          '<span class="opt__tick">' + TICK + '</span>' +
           '<span class="opt__label">' + esc(o.label) + '</span>' +
         '</label>' +
       '</div>';
@@ -240,11 +234,13 @@
     var isLast = step === TOTAL - 1;
 
     mount.innerHTML = '' +
-      '<div class="quiz-meta">' +
-        '<span class="quiz-meta__step">Question ' + (step + 1) + ' of ' + TOTAL + '</span>' +
-        '<span class="quiz-meta__pct">' + pct + '% complete</span>' +
+      '<div class="quiz-progress">' +
+        '<div class="quiz-meta">' +
+          '<span class="quiz-meta__step">Question ' + (step + 1) + ' of ' + TOTAL + '</span>' +
+          '<span class="quiz-meta__pct">' + pct + '% complete</span>' +
+        '</div>' +
+        '<div class="quiz-track"><div class="quiz-track__fill" id="quizFill"></div></div>' +
       '</div>' +
-      '<div class="quiz-track"><div class="quiz-track__fill" id="quizFill"></div></div>' +
       '<h2 class="quiz-question">' + esc(q.question) + '</h2>' +
       '<fieldset class="quiz-options">' +
         '<legend class="sr-only">' + esc(q.question) + '</legend>' +
@@ -261,8 +257,6 @@
         '</div>' +
       '</div>';
 
-    // Freshly-rendered images need the missing-asset placeholder wired up.
-    if (window.NPF && window.NPF.scanPlaceholders) window.NPF.scanPlaceholders(mount);
 
     // Animate the bar from its previous width to this one.
     requestAnimationFrame(function () {
@@ -336,7 +330,7 @@
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     var card = document.getElementById('quizCard');
     if (card) {
-      var top = card.getBoundingClientRect().top + window.scrollY - 90;
+      var top = card.getBoundingClientRect().top + window.scrollY - 30;
       window.scrollTo({ top: top, behavior: 'smooth' });
     }
   }
