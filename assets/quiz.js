@@ -14,10 +14,28 @@
   var mount = document.getElementById('quizApp');
   if (!mount) return;
 
-  var config = window.NPF_QUIZ_CONFIG || {};
-  var QUESTIONS = config.QUESTIONS || [];
-  var visibleQuestions = config.visibleQuestions || function () { return QUESTIONS; };
-  var resolveOutcome = config.resolveOutcome || function () { return { outcome: 'F' }; };
+  /* The compiled config (assets/quiz-config.js, built from lib/quiz by esbuild)
+     must load before this file. A missing or half-loaded config is a deploy
+     fault, not a runtime condition to paper over: a silent fallback would route
+     every lead as non-qualified while looking like it worked. So bail visibly. */
+  var config = window.NPF_QUIZ_CONFIG;
+  if (!config || !Array.isArray(config.QUESTIONS) || !config.QUESTIONS.length ||
+      typeof config.resolveOutcome !== 'function' ||
+      typeof config.visibleQuestions !== 'function') {
+    mount.innerHTML =
+      '<h2 class="quiz-question">This assessment couldn’t load</h2>' +
+      '<p class="quiz-foot__help">Please refresh the page. If it keeps happening, ' +
+      '<a href="index.html#watch" style="text-decoration:underline">watch the free training</a> ' +
+      'and we’ll pick this up another way.</p>';
+    if (window.console) {
+      console.error('[NPF] assets/quiz-config.js did not load — run `npm run build`.');
+    }
+    return;
+  }
+
+  var QUESTIONS = config.QUESTIONS;
+  var visibleQuestions = config.visibleQuestions;
+  var resolveOutcome = config.resolveOutcome;
 
   /* ---------- state ---------- */
 
@@ -174,22 +192,33 @@
     );
 
     if (fieldset) {
+      /* Keyboard confirmation. There is no Next button, so this is the ONLY way
+         a keyboard user can move on — arrow keys deliberately only browse.
+
+         Space matters as much as Enter: it is the conventional key for
+         activating a radio, so it is what a keyboard user tries first. It
+         cannot be left to the input's own events, because pressing Space on an
+         already-selected radio fires no change event, and the click it does
+         fire lands on the <input> while lastInteraction is still 'arrow'. */
       fieldset.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-          var checkedInput = fieldset.querySelector('input[type=radio]:checked') ||
-                             fieldset.querySelector('input[type=radio]:focus');
-          if (checkedInput) {
-            e.preventDefault();
-            lastInteraction = 'confirm';
-            var i = Number(checkedInput.value);
-            picked[q.id]  = i;
-            answers[q.id] = q.options[i].value;
-            checkedInput.checked = true;
-            pruneHidden();
-            cancelPending();
-            pending = setTimeout(advance, ADVANCE_DELAY);
-          }
-        }
+        var isConfirm = e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar';
+        if (!isConfirm) return;
+
+        var input = fieldset.querySelector('input[type=radio]:focus') ||
+                    fieldset.querySelector('input[type=radio]:checked');
+        if (!input) return;
+
+        e.preventDefault();          // stop Space also scrolling the page
+        lastInteraction = 'confirm';
+
+        var i = Number(input.value);
+        picked[q.id]  = i;
+        answers[q.id] = q.options[i].value;
+        input.checked = true;
+        pruneHidden();
+
+        cancelPending();
+        pending = setTimeout(advance, ADVANCE_DELAY);
       });
     }
 
@@ -260,11 +289,5 @@
 
   /* ---------- go ---------- */
 
-  if (!QUESTIONS || !QUESTIONS.length) {
-    mount.innerHTML = '<h2 class="quiz-question">This assessment is unavailable</h2>' +
-      '<p class="quiz-foot__help">Please refresh, or ' +
-      '<a href="index.html#watch" style="text-decoration:underline">watch the free training</a>.</p>';
-    return;
-  }
   renderQuestion();
 })();

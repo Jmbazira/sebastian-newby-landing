@@ -1,13 +1,16 @@
 {
+  "// note": "Type-checking only. Bundling is done by esbuild (see package.json).",
+  "// warning": "Do NOT add outFile/module here — tsc emit would overwrite the esbuild bundle.",
   "compilerOptions": {
     "target": "ES2020",
-    "module": "amd",
-    "outFile": "assets/quiz-config.js",
-    "rootDir": "lib/quiz",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
     "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "types": ["node"],
+    "lib": ["ES2020", "DOM"]
   },
-  "include": ["lib/quiz/**/*.ts"],
-  "exclude": ["lib/quiz/**/*.test.ts"]
+  "include": ["lib/quiz/**/*.ts"]
 }

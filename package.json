@@ -5,10 +5,12 @@
   "private": true,
   "scripts": {
     "build": "npx esbuild lib/quiz/index.ts --bundle --outfile=assets/quiz-config.js --format=iife --target=es2020",
-    "test": "node --experimental-strip-types --test lib/quiz/routing.test.ts"
+    "test": "node --experimental-strip-types --test lib/quiz/routing.test.ts",
+    "typecheck": "tsc"
   },
   "devDependencies": {
     "esbuild": "^0.28.1",
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "@types/node": "^22.10.2"
   }
 }
