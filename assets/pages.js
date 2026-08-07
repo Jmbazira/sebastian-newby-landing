@@ -1,25 +1,25 @@
 /* ============================================================
-   Sebastian Newby — post-quiz pages
+   Sebastian Newby — funnel pages
    result.html · booking.html · waitlist.html · thank-you.html
 
-   Each block is a no-op unless its page's markup is present, so this one
-   file can be loaded by all four.
+   Each block no-ops unless its page's markup is present, so one file serves
+   all four. The quiz decides routing (see assets/quiz.js + lib/quiz/); this
+   file only renders what the quiz decided and captures leads.
 
    FLOW
-     quiz.html  -> result.html   (score in sessionStorage 'npf_quiz')
-     result.html -> booking.html  when readiness >= QUALIFY
-                 -> waitlist.html when readiness <  QUALIFY
-     booking.html -> thank-you.html (booking in sessionStorage 'npf_booking')
+     quiz -> booking.html    when routing says qualified (A/B)
+     quiz -> result.html     otherwise; score + inline nurture capture
+     booking -> thank-you.html
 
-   SUBMISSION is still stubbed — see send() below. It's the single place to
-   wire an endpoint for the booking and waitlist forms.
+   SUBMISSION: everything funnels through NPF.sendLead(). That is the single
+   place to wire a CRM or email platform.
    ============================================================ */
 (function () {
   'use strict';
 
-  var QUALIFY = 70;   // readiness % needed to be offered a strategy call
+  window.NPF = window.NPF || {};
 
-  /* ---------------- shared helpers ---------------- */
+  /* ---------------- storage ---------------- */
 
   function read(key) {
     try { return JSON.parse(sessionStorage.getItem(key) || 'null'); }
@@ -29,82 +29,137 @@
     try { sessionStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
   }
 
-  /* The one place to wire real submission. Receives a plain object.
-     Returns a promise so callers can await it. */
-  function send(kind, data) {
+  /* ---------------- the one submission hook ----------------
+     Every capture in the funnel calls this — quiz completion, the inline
+     nurture form, and the booking confirmation. Nothing is filtered by
+     outcome: segmentation happens downstream on the tags, so a complete
+     payload is sent every time.
+
+     Wire a real destination by replacing the body. It must return a promise. */
+  function sendLead(kind, data) {
     /* eslint-disable no-console */
-    console.log('[' + kind + '] submitted — wire send() to a destination:', data);
+    console.log('[NPF lead: ' + kind + ']', data);
     return Promise.resolve();
 
     // Example:
-    // return fetch('/api/' + kind, {
+    // return fetch('/api/lead', {
     //   method: 'POST',
-    //   headers: {'Content-Type': 'application/json'},
-    //   body: JSON.stringify(data)
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify({ kind: kind, ...data })
     // });
   }
+  window.NPF.sendLead = sendLead;
 
-  /* Mark / clear a field's error state. Returns whether it's valid. */
+  /* ---------------- form helpers ---------------- */
+
   function check(wrapId, ok) {
     var el = document.getElementById(wrapId);
     if (el) el.classList.toggle('field--err', !ok);
     return ok;
   }
   function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-
-  function focusFirstError(form) {
-    var bad = form.querySelector('.field--err input, .field--err select');
-    if (bad) bad.focus();
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? (el.value || '').trim() : '';
   }
 
+  var TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" ' +
+             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+             '<path d="M4 12.5l5.2 5.2L20 7"/></svg>';
+
   /* ============================================================
-     RESULT PAGE
+     RESULT — score on the left, inline capture on the right.
+     Only non-qualifiers land here; the quiz sends A/B straight to booking.
      ============================================================ */
   (function result() {
-    var card = document.getElementById('scoreCard');
-    if (!card) return;
+    var form = document.getElementById('nurtureForm');
+    if (!form) return;
 
     var quiz = read('npf_quiz');
-    var pct  = quiz && typeof quiz.readiness === 'number' ? quiz.readiness : null;
 
-    // Opened directly without taking the quiz — send them to it.
-    if (pct === null) {
-      document.getElementById('scorePct').textContent = '—';
-      document.getElementById('scoreLabel').textContent = 'No assessment found';
-      document.getElementById('scoreCopy').textContent =
-        'Take the two-minute assessment and your readiness score will appear here.';
-      var head = document.getElementById('ctaHead');
-      var copy = document.getElementById('ctaCopy');
-      var btn  = document.getElementById('ctaBtn');
-      if (head) head.textContent = 'Start With The Assessment';
-      if (copy) copy.textContent = 'Answer eight quick questions and we’ll tell you the best next step for your situation.';
-      if (btn) { btn.textContent = 'Take the quiz'; btn.setAttribute('href', 'quiz.html'); }
+    /* Qualifiers must never see a score. The quiz already routes them to
+       booking, but this page is still reachable by Back from Calendly, a
+       bookmark or a shared link — so it guards itself.
+
+       replace() rather than href on purpose: it keeps result.html out of
+       history, so Back from booking lands on the quiz instead of bouncing
+       through a redirect loop. */
+    if (quiz && quiz.qualified) {
+      window.location.replace('booking.html?outcome=' + encodeURIComponent(quiz.outcome || ''));
       return;
     }
 
-    var qualified = pct >= QUALIFY;
+    var pct = quiz && typeof quiz.readiness === 'number' ? quiz.readiness : null;
 
-    var band = qualified
-      ? { label: 'Investment Ready',
-          badge: 'Qualified for Strategy Call',
-          copy: 'Your solid capitalisation, combined with clear long-term objectives and a balanced risk profile, qualifies you to request a tailored strategy call directly with our team.' }
-      : pct >= 45
-      ? { label: 'Nearly There',
-          badge: null,
-          copy: 'You have real foundations in place, but there are one or two gaps to close before committing capital. The training covers most of them.' }
-      : { label: 'Early Stage',
-          badge: null,
-          copy: 'You’re early in the journey, which is exactly the right time to get the finance side straight before you commit any capital.' };
+    /* Opened directly, with no assessment behind it. */
+    if (pct === null) {
+      document.getElementById('scoreLabel').textContent = 'No assessment found';
+      document.getElementById('scoreCopy').innerHTML =
+        'Take the two-minute assessment and your score will appear here. ' +
+        '<a href="quiz.html" style="text-decoration:underline">Start the assessment</a>.';
+      return;
+    }
+
+    /* Copy varies by outcome. C is the capital-present, finance-question case —
+       those people get a callback offer rather than a product waitlist. */
+    var outcome = quiz.outcome;
+    var band;
+    if (outcome === 'C') {
+      band = {
+        label: quiz.creditVariant ? 'Worth A Conversation' : 'Nearly There',
+        copy: quiz.creditVariant
+          ? 'You have the capital. What decides this is whether a lender will refinance on your credit profile — which is a conversation, not a calculation.'
+          : 'You have the capital and a deal worth looking at. The next step is a view on the specific numbers.',
+        head: 'Let’s look at your situation properly',
+        sub: 'Leave your details and Sebastian’s team will come back to you about your finance position — no obligation, no pitch.',
+        cta: 'Request a callback'
+      };
+    } else if (outcome === 'D') {
+      band = {
+        label: 'Sourcing Route',
+        copy: 'You package deals for other investors, which is a different conversation from investing your own capital.',
+        head: 'Stay on the sourcing list',
+        sub: 'We’ll let you know when Sebastian is taking packaged deals, and what he needs to see in one.',
+        cta: 'Join the sourcing list'
+      };
+    } else if (outcome === 'E') {
+      band = {
+        label: 'Building Position',
+        copy: 'The capital isn’t there yet, and that is the right time to get the finance side straight rather than late.',
+        head: 'Get early access to the tools',
+        sub: 'We’re building the toolkit, calculator and roadmap for exactly this stage. Join the waitlist for first access.',
+        cta: 'Join the waitlist'
+      };
+    } else if (outcome === 'A' || outcome === 'B') {
+      /* Unreachable while the guard above is in place — kept so that if the
+         guard is ever bypassed, a qualifier is not insulted by the fallback. */
+      band = {
+        label: 'You Qualify',
+        copy: 'Your capital, finance position and timeline line up. The next step is a strategy call.',
+        head: 'Book your strategy call',
+        sub: 'You qualify for a direct session with Sebastian’s team.',
+        cta: 'Go to booking'
+      };
+    } else {
+      band = {
+        label: 'Early Stage',
+        copy: 'You’re early in the journey. Worth learning how the finance actually works before committing any capital.',
+        head: 'Get your custom strategy report',
+        sub: 'We’ll send the breakdown of your result, plus the steps that close the gap between here and a financeable deal.',
+        cta: 'Get my custom strategy report'
+      };
+    }
 
     document.getElementById('scorePct').textContent = pct + '%';
     document.getElementById('scoreLabel').textContent = band.label;
     document.getElementById('scoreCopy').textContent = band.copy;
+    document.getElementById('captureHead').textContent = band.head;
+    document.getElementById('captureSub').textContent = band.sub;
+    var btn = document.getElementById('nurtureBtn');
+    if (btn) btn.textContent = band.cta;
 
-    var badge = document.getElementById('scoreBadge');
-    if (badge && band.badge) { badge.textContent = band.badge; badge.hidden = false; }
-
-    // Animate the dial from empty to the score.
-    var R = 84, C = 2 * Math.PI * R;
+    /* Animate the dial to the score. */
+    var C = 2 * Math.PI * 84;
     var arc = document.getElementById('dialArc');
     if (arc) {
       arc.setAttribute('stroke-dasharray', C.toFixed(1));
@@ -114,253 +169,246 @@
       });
     }
 
-    // Route the CTA to booking or waitlist.
-    if (!qualified) {
-      var h = document.getElementById('ctaHead');
-      var c = document.getElementById('ctaCopy');
-      var b = document.getElementById('ctaBtn');
-      if (h) h.textContent = 'We’re Building Something For Investors Like You';
-      if (c) c.textContent = 'A strategy call isn’t the right next step just yet. Join the waitlist and we’ll let you know when the tools that fit your stage are ready.';
-      if (b) { b.textContent = 'Join the priority waitlist'; b.setAttribute('href', 'waitlist.html'); }
-    }
-  })();
-
-  /* ============================================================
-     BOOKING PAGE — calendar, slots, validation
-     ============================================================ */
-  (function booking() {
-    var form = document.getElementById('bookingForm');
-    if (!form) return;
-
-    var grid  = document.getElementById('calGrid');
-    var title = document.getElementById('calTitle');
-    var prev  = document.getElementById('calPrev');
-    var next  = document.getElementById('calNext');
-    var slotGrid = document.getElementById('slotGrid');
-    var whenErr  = document.getElementById('whenErr');
-
-    var SLOTS = ['9:00 AM', '10:00 AM', '11:00 AM', '2:00 PM', '3:00 PM', '4:00 PM'];
-    var DOW   = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    var MONTH = ['January','February','March','April','May','June',
-                 'July','August','September','October','November','December'];
-
-    var today = new Date(); today.setHours(0, 0, 0, 0);
-    var view  = new Date(today.getFullYear(), today.getMonth(), 1);
-    var picked = null;        // Date
-    var pickedSlot = null;    // string
-
-    function sameDay(a, b) {
-      return a && b && a.getFullYear() === b.getFullYear() &&
-             a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-    }
-    // Weekdays only, and never in the past.
-    function selectable(d) {
-      var wd = d.getDay();
-      return d >= today && wd !== 0 && wd !== 6;
-    }
-
-    function renderCal() {
-      title.textContent = MONTH[view.getMonth()] + ' ' + view.getFullYear();
-      prev.disabled = (view.getFullYear() === today.getFullYear() && view.getMonth() === today.getMonth());
-
-      var html = DOW.map(function (d) { return '<div class="cal__dow">' + d + '</div>'; }).join('');
-
-      // Monday-first offset
-      var first = new Date(view.getFullYear(), view.getMonth(), 1);
-      var lead = (first.getDay() + 6) % 7;
-      for (var i = 0; i < lead; i++) html += '<div class="cal__empty"></div>';
-
-      var days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
-      for (var day = 1; day <= days; day++) {
-        var d = new Date(view.getFullYear(), view.getMonth(), day);
-        var cls = ['cal__day'];
-        var attrs = '';
-        if (!selectable(d)) {
-          cls.push('cal__day--muted');
-          attrs = ' aria-disabled="true"';
-        } else {
-          cls.push('cal__day--pick');
-          attrs = ' role="button" tabindex="0" data-day="' + day + '"' +
-                  ' aria-label="' + DOW[(d.getDay() + 6) % 7] + ' ' + day + ' ' + MONTH[view.getMonth()] + '"';
-        }
-        if (sameDay(d, today)) cls.push('cal__day--today');
-        if (sameDay(d, picked)) cls.push('cal__day--sel');
-        html += '<div class="' + cls.join(' ') + '"' + attrs + '>' + day + '</div>';
-      }
-      grid.innerHTML = html;
-    }
-
-    function renderSlots() {
-      slotGrid.innerHTML = SLOTS.map(function (s) {
-        var sel = s === pickedSlot ? ' slot--sel' : '';
-        return '<button type="button" class="slot' + sel + '" data-slot="' + s + '"' +
-               (s === pickedSlot ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + s + '</button>';
-      }).join('');
-    }
-
-    grid.addEventListener('click', function (e) {
-      var cell = e.target.closest('[data-day]');
-      if (!cell) return;
-      picked = new Date(view.getFullYear(), view.getMonth(), Number(cell.dataset.day));
-      if (whenErr) whenErr.hidden = true;
-      renderCal();
-    });
-    grid.addEventListener('keydown', function (e) {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      var cell = e.target.closest('[data-day]');
-      if (!cell) return;
-      e.preventDefault();
-      cell.click();
-    });
-    slotGrid.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-slot]');
-      if (!b) return;
-      pickedSlot = b.dataset.slot;
-      if (whenErr) whenErr.hidden = true;
-      renderSlots();
-    });
-    prev.addEventListener('click', function () {
-      view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
-      renderCal();
-    });
-    next.addEventListener('click', function () {
-      view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
-      renderCal();
-    });
-
-    renderCal();
-    renderSlots();
-
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
-      var v = function (id) { return (document.getElementById(id).value || '').trim(); };
       var ok = true;
-      ok = check('f-first', v('firstName').length > 0) && ok;
-      ok = check('f-last',  v('lastName').length > 0) && ok;
-      ok = check('f-email', isEmail(v('email'))) && ok;
-      ok = check('f-phone', v('phone').replace(/[^\d]/g, '').length >= 7) && ok;
-      ok = check('f-exp',   v('experience').length > 0) && ok;
-
-      var whenOk = !!(picked && pickedSlot);
-      if (whenErr) whenErr.hidden = whenOk;
-      if (!whenOk) {
-        ok = false;
-        // Bring the calendar into view — a missing date/time is the least
-        // visible omission, since it isn't a field with its own error state.
-        document.querySelector('.booking-card__cal')
-          .scrollIntoView({ behavior: 'smooth', block: 'center' });
+      ok = check('n-first', val('firstName').length > 0) && ok;
+      ok = check('n-email', isEmail(val('email'))) && ok;
+      if (!ok) {
+        var bad = form.querySelector('.field--err input');
+        if (bad) bad.focus();
+        return;
       }
-      if (!ok) { focusFirstError(form); return; }
 
-      var dateLabel = picked.toLocaleDateString('en-GB',
-        { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-
-      var data = {
-        date: picked.toISOString().slice(0, 10),
-        dateLabel: dateLabel,
-        time: pickedSlot,
-        firstName: v('firstName'),
-        lastName: v('lastName'),
-        email: v('email'),
-        phone: v('phone'),
-        experience: v('experience'),
-        goal: v('goal'),
-        readiness: (read('npf_quiz') || {}).readiness || null
+      var lead = {
+        name: val('firstName'),
+        email: val('email'),
+        outcome: quiz.outcome,
+        ruleFired: quiz.ruleFired,
+        readiness: quiz.readiness,
+        qualified: quiz.qualified,
+        sourcingWaitlistOptin: quiz.sourcingWaitlistOptin,
+        answers: quiz.answers
       };
+      write('npf_lead', { name: lead.name, email: lead.email });
 
-      write('npf_booking', data);
+      var submit = document.getElementById('nurtureBtn');
+      if (submit) { submit.disabled = true; submit.textContent = 'Sending…'; }
 
-      var btn = document.getElementById('bookBtn');
-      if (btn) { btn.disabled = true; btn.textContent = 'Confirming…'; }
-
-      send('booking', data).then(function () {
-        window.location.href = 'thank-you.html';
-      });
-    });
-  })();
-
-  /* ============================================================
-     WAITLIST PAGE
-     ============================================================ */
-  (function waitlist() {
-    var form = document.getElementById('waitlistForm');
-    if (!form) return;
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      var v = function (id) { return (document.getElementById(id).value || '').trim(); };
-      var ok = true;
-      ok = check('w-name',  v('wName').length > 0) && ok;
-      ok = check('w-email', isEmail(v('wEmail'))) && ok;
-      ok = check('w-goal',  v('wGoal').length > 0) && ok;
-      if (!ok) { focusFirstError(form); return; }
-
-      var data = {
-        name: v('wName'),
-        email: v('wEmail'),
-        goal: v('wGoal'),
-        readiness: (read('npf_quiz') || {}).readiness || null
-      };
-
-      send('waitlist', data).then(function () {
+      sendLead('nurture', lead).then(function () {
         form.innerHTML =
-          '<div style="text-align:center;padding:14px 0">' +
-            '<span class="tcard__tick" style="width:44px;height:44px;margin:0 auto 16px">' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" ' +
-              'stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px">' +
-              '<path d="M4 12.5l5.2 5.2L20 7"/></svg>' +
-            '</span>' +
-            '<p style="font-family:var(--font-display);font-weight:700;font-size:1.125rem;color:var(--navy)">' +
-              'You’re on the list.' +
-            '</p>' +
-            '<p style="font-size:.875rem;line-height:1.7;color:var(--ink-muted);margin-top:10px">' +
-              'We’ll email ' + data.email.replace(/[<>&]/g, '') +
-              ' as soon as the first tools are ready.' +
-            '</p>' +
+          '<div class="capture-done">' +
+            '<span class="capture-done__tick">' + TICK + '</span>' +
+            '<h3>You’re on the list.</h3>' +
+            '<p>We’ve got your details and will be in touch at ' +
+              lead.email.replace(/[<>&]/g, '') + '.</p>' +
+            '<a class="capture-done__more" href="waitlist.html">See what you just joined →</a>' +
           '</div>';
       });
     });
   })();
 
   /* ============================================================
-     THANK-YOU PAGE — show the booking, build a calendar file
+     BOOKING — the qualification moment, then Calendly
+     ============================================================ */
+
+  /* Plain-English confirmations, each rendered ONLY when the underlying answer
+     supports it. Claiming someone has a deal when they said they haven't would
+     undermine the whole panel. */
+  function qualificationLeadMessage(quiz) {
+    if (quiz.ruleFired === 'R4') {
+      return 'You have the capital and a deal worth looking at. The next step is a view on the specific numbers.';
+    }
+    if (quiz.ruleFired === 'R5') {
+      return 'You have the capital. What you need is the right deal — that’s what the call is for.';
+    }
+    if (quiz.ruleFired === 'R7') {
+      return 'You have the capital and you’re ready to move. The next step is mapping how you find and finance the first one.';
+    }
+    return 'You have the capital and timeline Sebastian needs. The next step is a strategy call.';
+  }
+
+  function qualificationTicks(quiz) {
+    var a = quiz.answers || {};
+    var ticks = [];
+
+    if (a.capital === 'HIGH')          ticks.push('Capital ready to deploy — £50,000+');
+    if (a.income === 'INCOME_OK')      ticks.push('Income supports a BTL refinance');
+    if (a.eligibility === 'ELIG_STRONG' || a.eligibility === 'ELIG_OK')
+                                       ticks.push('Credit profile clear');
+    if (a.timeline === 'T_NOW')        ticks.push('Ready to move now');
+    else if (a.timeline === 'T_SOON')  ticks.push('Moving within the next 1–3 months');
+
+    /* Outcome-specific. R7 gets no deal line at all — those people said they
+       want to learn how to find deals, so there is nothing to claim. */
+    if (quiz.ruleFired === 'R4') {
+      ticks.push(a.deal === 'DEAL_LIVE'
+        ? 'You have a deal with an offer in or agreed'
+        : 'You have found a deal to assess');
+    } else if (quiz.ruleFired === 'R5') {
+      ticks.push('You want deals brought to you — that’s what the call is for');
+    }
+
+    return ticks;
+  }
+
+  (function qualPanel() {
+    var host = document.getElementById('qualPanel');
+    if (!host) return;
+
+    var quiz = read('npf_quiz');
+    if (!quiz || !quiz.qualified) return;   // direct booking link — no panel
+
+    var ticks = qualificationTicks(quiz);
+    var leadMsg = qualificationLeadMessage(quiz);
+
+    host.innerHTML =
+      '<div class="qual-panel">' +
+        '<p class="qual-panel__head">' +
+          '<span class="qual-panel__badge">' + TICK + '</span>' +
+          '<span>' + leadMsg.replace(/[<>&]/g, '') + '</span>' +
+        '</p>' +
+        '<ul class="qual-panel__list">' +
+          ticks.map(function (t) {
+            return '<li>' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" ' +
+              'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M4 12.5l5.2 5.2L20 7"/></svg>' +
+              '<span>' + t.replace(/[<>&]/g, '') + '</span></li>';
+          }).join('') +
+        '</ul>' +
+        '<p class="qual-panel__note">' +
+          'That’s the combination Sebastian needs to assess a deal properly. ' +
+          'Pick a time below.' +
+        '</p>' +
+      '</div>';
+  })();
+
+  (function booking() {
+    var mount = document.getElementById('calendlyMount');
+    if (!mount) return;
+
+    var url = (mount.getAttribute('data-calendly-url') || '').trim();
+
+    if (!url) {
+      mount.innerHTML =
+        '<div class="calendly-setup">' +
+          '<p class="calendly-setup__title">Calendly not connected yet</p>' +
+          '<p class="calendly-setup__body">Put the scheduling link in ' +
+          '<code>data-calendly-url</code> on <code>#calendlyMount</code> in ' +
+          '<code>booking.html</code> — for example ' +
+          '<code>https://calendly.com/sebastian-newby/strategy-call</code>. ' +
+          'The embed and prefill then load automatically.</p>' +
+        '</div>';
+      return;
+    }
+
+    /* Prefill from whatever the funnel already knows, so nobody types their
+       name and email twice. Query params win over stored values, which lets
+       an emailed link carry them. */
+    var q = new URLSearchParams(window.location.search);
+    var lead = read('npf_lead') || {};
+    var quiz = read('npf_quiz') || {};
+
+    var name  = q.get('name')  || lead.name  || '';
+    var email = q.get('email') || lead.email || '';
+    var outcome = q.get('outcome') || quiz.outcome || '';
+
+    var params = [];
+    if (name)  params.push('name=' + encodeURIComponent(name));
+    if (email) params.push('email=' + encodeURIComponent(email));
+    if (outcome) params.push('utm_content=' + encodeURIComponent('outcome-' + outcome));
+    params.push('hide_gdpr_banner=1');
+
+    var full = url + (url.indexOf('?') > -1 ? '&' : '?') + params.join('&');
+
+    var widget = document.createElement('div');
+    widget.className = 'calendly-inline-widget';
+    widget.setAttribute('data-url', full);
+    widget.style.height = (mount.getAttribute('data-calendly-height') || '720') + 'px';
+    mount.appendChild(widget);
+
+    /* Calendly's script is only fetched once a URL exists — nothing
+       third-party loads on a page that isn't configured. */
+    var s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    document.head.appendChild(s);
+
+    /* Calendly posts a message when a booking completes. */
+    window.addEventListener('message', function (e) {
+      if (!e.data || e.data.event !== 'calendly.event_scheduled') return;
+      var payload = {
+        name: name, email: email,
+        outcome: outcome,
+        readiness: quiz.readiness,
+        qualified: true,
+        answers: quiz.answers,
+        calendly: (e.data.payload || {})
+      };
+      write('npf_booking', payload);
+      sendLead('booking', payload).then(function () {
+        window.location.href = 'thank-you.html';
+      });
+    });
+  })();
+
+  /* ============================================================
+     WAITLIST — the form moved inline to result.html, so this page is now
+     the post-submit destination. Nothing to wire beyond greeting the lead.
+     ============================================================ */
+  (function waitlist() {
+    var host = document.getElementById('waitlistGreeting');
+    if (!host) return;
+    var lead = read('npf_lead');
+    if (lead && lead.name) {
+      host.textContent = 'You’re on the list, ' + lead.name + '.';
+    }
+  })();
+
+  /* ============================================================
+     THANK-YOU — booking summary + the video series
      ============================================================ */
   (function thankyou() {
+    /* Video slots: swap the poster for an iframe once a URL is set. */
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.vcard__player[data-video-url]'),
+      function (slot) {
+        var src = (slot.getAttribute('data-video-url') || '').trim();
+        if (!src) return;                       // keep the "recording soon" poster
+        var iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.title = (slot.parentElement.querySelector('h3') || {}).textContent || 'Video';
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        iframe.setAttribute('allowfullscreen', '');
+        slot.innerHTML = '';
+        slot.appendChild(iframe);
+      }
+    );
+
     var dateEl = document.getElementById('bkDate');
     if (!dateEl) return;
 
     var b = read('npf_booking');
-    if (!b) return;   // opened directly — the fallback copy stays
+    if (!b) return;
 
-    dateEl.textContent = b.dateLabel || b.date;
-    var timeEl = document.getElementById('bkTime');
-    if (timeEl) timeEl.textContent = b.time + ' (UK time)';
-
-    /* Build an .ics so "Add to calendar" genuinely works, with no service
-       needed. Times are parsed from the slot label. */
-    var btn = document.getElementById('icsBtn');
-    if (!btn || !b.date) return;
-
-    var m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(b.time || '');
-    if (!m) return;
-    var hh = Number(m[1]) % 12 + (/pm/i.test(m[3]) ? 12 : 0);
-    var stamp = function (h, mi) {
-      return b.date.replace(/-/g, '') + 'T' +
-             ('0' + h).slice(-2) + ('0' + mi).slice(-2) + '00';
-    };
-    var ics = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sebastian Newby//Strategy Session//EN',
-      'BEGIN:VEVENT',
-      'UID:' + b.date + '-' + hh + '@sebastiannewby.com',
-      'SUMMARY:Strategy Session with Sebastian\'s Team',
-      'DTSTART:' + stamp(hh, Number(m[2])),
-      'DTEND:'   + stamp(hh, Number(m[2]) + 30),
-      'DESCRIPTION:30-minute video call. Check your email for the joining link.',
-      'END:VEVENT', 'END:VCALENDAR'
-    ].join('\r\n');
-
-    btn.setAttribute('href', 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics));
+    /* A Calendly booking carries its own start time; a manual payload may
+       carry a prepared label instead. */
+    var start = b.calendly && b.calendly.event && b.calendly.event.start_time;
+    if (start) {
+      var d = new Date(start);
+      dateEl.textContent = d.toLocaleDateString('en-GB',
+        { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      var t = document.getElementById('bkTime');
+      if (t) {
+        t.textContent = d.toLocaleTimeString('en-GB',
+          { hour: 'numeric', minute: '2-digit' }) + ' (UK time)';
+      }
+    } else if (b.dateLabel) {
+      dateEl.textContent = b.dateLabel;
+      var t2 = document.getElementById('bkTime');
+      if (t2 && b.time) t2.textContent = b.time + ' (UK time)';
+    }
   })();
 })();

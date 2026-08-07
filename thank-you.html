@@ -13,12 +13,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=4">
+<link rel="stylesheet" href="assets/styles.css?v=8">
 </head>
 <body class="quiz-page">
 
 <!-- ============================== NAV ============================== -->
-<header class="nav nav--light" id="nav">
+<header class="nav nav--minimal" id="nav">
   <div class="wrap nav__inner">
     <a class="nav__logo" href="index.html" aria-label="Sebastian Newby — home">
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -27,23 +27,6 @@
       </svg>
       <span>Sebastian Newby</span>
     </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="index.html#training">The Training</a>
-      <a href="index.html#cases">Case Studies</a>
-      <a href="quiz.html">Take the Quiz</a>
-    </nav>
-    <a class="btn btn--yellow btn--sm nav__cta" href="index.html#watch">Watch Now</a>
-    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M3 6h18M3 12h18M3 18h18"/>
-      </svg>
-    </button>
-  </div>
-  <div class="nav__drawer" id="navDrawer">
-    <a href="index.html#training">The Training</a>
-    <a href="index.html#cases">Case Studies</a>
-    <a href="quiz.html">Take the Quiz</a>
-    <a class="btn btn--yellow" href="index.html#watch">Watch Now</a>
   </div>
 </header>
 
@@ -131,6 +114,62 @@
     </div>
   </section>
 
+
+  <!-- ==================== POST-BOOKING VIDEO SERIES ==================== -->
+  <!--
+    Each .vcard__player takes a data-video-url. assets/pages.js swaps the poster
+    for an iframe as soon as one is set, so this ships before anything is filmed.
+    Works with Livid, YouTube, Vimeo or Wistia embed URLs.
+  -->
+  <section class="band band-white">
+    <div class="wrap">
+      <div class="band__head band__head--left">
+        <p class="eyebrow" style="color:var(--navy)">Before we speak</p>
+        <h2 class="h3">Watch These First</h2>
+        <p>Three short videos that answer the questions most investors bring to the call —
+           so we can spend our thirty minutes on your deal instead of the basics.</p>
+      </div>
+      <div class="video-series-grid">
+        <article class="vcard">
+          <div class="vcard__player" data-video-url="">
+            <div class="vcard__poster">
+              <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+              <p class="vcard__soon">Recording soon</p>
+            </div>
+          </div>
+          <div class="vcard__body">
+            <h3>What happens on your strategy call</h3>
+            <p>How the thirty minutes runs, what we cover, and what you will leave with.</p>
+          </div>
+        </article>
+        <article class="vcard">
+          <div class="vcard__player" data-video-url="">
+            <div class="vcard__poster">
+              <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+              <p class="vcard__soon">Recording soon</p>
+            </div>
+          </div>
+          <div class="vcard__body">
+            <h3>How we structure BRR deals</h3>
+            <p>The bridge, the refurb and the refinance — and where the capital comes back out.</p>
+          </div>
+        </article>
+        <article class="vcard">
+          <div class="vcard__player" data-video-url="">
+            <div class="vcard__poster">
+              <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+              <p class="vcard__soon">Recording soon</p>
+            </div>
+          </div>
+          <div class="vcard__body">
+            <h3>What lenders actually look at</h3>
+            <p>Income, credit and valuation: the three things that decide whether the exit works.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- explore while you wait -->
   <section class="band band-navy-soft">
     <div class="wrap">
@@ -181,7 +220,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=4"></script>
-<script src="assets/pages.js?v=4"></script>
+<script src="assets/site.js?v=8"></script>
+<script src="assets/pages.js?v=8"></script>
 </body>
 </html>

@@ -1029,3 +1029,183 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .contact-strip{padding:56px 0}
   .contact-strip p{font-size:.9375rem}
 }
+
+/* ============================================================
+   16. FUNNEL CHROME & LAYOUTS
+   Minimal header, split-screen result, Calendly embed, video series.
+   ============================================================ */
+
+/* --- logo-only header used by every page inside the funnel --- */
+.nav--minimal{
+  background:var(--nav-light);
+  border-bottom:1px solid rgba(25,49,83,.07);
+  position:static;                       /* nothing to stick for; frees height */
+}
+.nav--minimal .nav__inner{height:64px;justify-content:flex-start}
+.nav--minimal .nav__logo{color:var(--navy)}
+.nav--minimal .nav__logo svg{width:30px;height:30px}
+
+/* --- split-screen result: score left, capture right --- */
+.split-result{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  max-width:1080px;margin:0 auto;
+  background:var(--white);border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:0 18px 50px rgba(25,49,83,.10);
+  border:1px solid rgba(236,231,223,.9);
+}
+.split-result__score{
+  padding:42px 40px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--cream);
+}
+.split-result__score .dial{margin-bottom:6px}
+.split-result__label{
+  font-family:var(--font-display);font-weight:700;font-size:1.25rem;
+  color:var(--navy);margin-top:18px;
+}
+.split-result__copy{
+  font-size:.875rem;line-height:1.8;color:var(--ink-muted);
+  margin-top:12px;max-width:34ch;
+}
+.split-result__capture{padding:42px 40px;border-left:1px solid var(--line-soft)}
+.split-result__capture h2{font-size:1.375rem;color:var(--navy)}
+.split-result__capture > p{
+  font-size:.875rem;line-height:1.75;color:var(--ink-muted);margin-top:10px;
+}
+
+/* consent line under the inline capture */
+.consent{
+  font-size:.6875rem;line-height:1.6;color:var(--ink-faint);margin-top:14px;
+}
+.consent a{text-decoration:underline}
+
+/* inline success state, replaces the form in place */
+.capture-done{text-align:center;padding:18px 0}
+.capture-done__tick{
+  width:46px;height:46px;border-radius:50%;background:var(--yellow);
+  display:grid;place-items:center;margin:0 auto 16px;
+}
+.capture-done__tick svg{width:22px;height:22px;color:var(--navy)}
+.capture-done h3{font-size:1.125rem;color:var(--navy)}
+.capture-done p{font-size:.875rem;line-height:1.7;color:var(--ink-muted);margin-top:10px}
+.capture-done__more{
+  display:inline-block;margin-top:18px;font-size:.8125rem;font-weight:700;
+  color:var(--navy);text-decoration:underline;
+}
+
+/* --- Calendly inline embed --- */
+.calendly-wrap{
+  max-width:1000px;margin:0 auto;
+  background:var(--white);border-radius:var(--radius-lg);
+  border:1px solid rgba(236,231,223,.9);
+  box-shadow:0 18px 50px rgba(25,49,83,.10);
+  overflow:hidden;
+}
+.calendly-inline-widget{min-width:320px;height:720px}
+/* Shown until a real scheduling URL is configured. */
+.calendly-setup{
+  min-height:420px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;
+  padding:48px 32px;text-align:center;
+  background:repeating-linear-gradient(45deg,#F1EBE1,#F1EBE1 11px,#E9E1D4 11px,#E9E1D4 22px);
+}
+.calendly-setup__title{
+  font-family:var(--font-display);font-weight:700;font-size:1.0625rem;color:var(--navy);
+}
+.calendly-setup__body{font-size:.8125rem;line-height:1.8;color:var(--ink-muted);max-width:48ch}
+.calendly-setup__body code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;
+  background:rgba(25,49,83,.08);padding:2px 6px;border-radius:4px;
+}
+
+/* --- post-booking video series --- */
+.video-series-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vcard{
+  background:var(--white);border:1px solid var(--line-soft);
+  border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 2px 10px rgba(25,49,83,.04);
+}
+.vcard__player{
+  position:relative;aspect-ratio:16/9;background:#0D1A30;
+}
+.vcard__player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcard__poster{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(160deg,#1B3355,#12253F);
+}
+.vcard__poster span{
+  width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);
+  display:grid;place-items:center;
+}
+.vcard__poster svg{width:18px;height:18px;margin-left:3px;color:var(--navy)}
+.vcard__soon{
+  position:absolute;bottom:12px;left:12px;
+  font-size:.5625rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.62);
+}
+.vcard__body{padding:20px 20px 22px}
+.vcard__body h3{font-size:1rem;color:var(--navy);line-height:1.35}
+.vcard__body p{font-size:.8125rem;line-height:1.7;color:var(--ink-muted);margin-top:8px}
+
+@media (max-width:980px){
+  .video-series-grid{grid-template-columns:1fr}
+  .split-result{grid-template-columns:1fr}
+  .split-result__capture{border-left:0;border-top:1px solid var(--line-soft)}
+  .calendly-inline-widget{height:640px}
+}
+@media (max-width:640px){
+  .nav--minimal .nav__inner{height:56px}
+  .split-result__score,.split-result__capture{padding:28px 22px}
+  .calendly-inline-widget{height:600px}
+}
+
+/* --- qualification moment: shown above Calendly to qualifiers only --- */
+.qual-panel{
+  max-width:1000px;margin:0 auto 26px;
+  background:var(--white);border-radius:var(--radius-lg);
+  border:1px solid rgba(236,231,223,.9);
+  border-top:3px solid var(--yellow);
+  box-shadow:0 10px 30px rgba(25,49,83,.08);
+  padding:26px 30px 24px;
+}
+.qual-panel__head{
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--font-display);font-weight:700;font-size:1.25rem;
+  color:var(--navy);
+}
+.qual-panel__badge{
+  width:32px;height:32px;border-radius:50%;background:var(--yellow);
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.qual-panel__badge svg{width:16px;height:16px;color:var(--navy)}
+.qual-panel__list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 26px;margin:18px 0 0;
+}
+.qual-panel__list li{display:flex;gap:10px;align-items:flex-start}
+.qual-panel__list svg{
+  width:15px;height:15px;flex:0 0 auto;margin-top:4px;color:var(--green);
+}
+.qual-panel__list span{font-size:.875rem;line-height:1.5;color:var(--navy)}
+.qual-panel__note{
+  font-size:.8125rem;line-height:1.7;color:var(--ink-muted);
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft);
+}
+
+/* Compact on mobile so the calendar stays within easy reach. */
+@media (max-width:760px){
+  .qual-panel{padding:16px 20px 18px;margin-bottom:18px}
+  .qual-panel__head{font-size:1.0625rem;gap:10px}
+  .qual-panel__badge{width:26px;height:26px}
+  .qual-panel__badge svg{width:13px;height:13px}
+  .qual-panel__list{grid-template-columns:1fr;gap:8px;margin-top:14px}
+  .qual-panel__list span{font-size:.8125rem}
+  .qual-panel__note{margin-top:14px;padding-top:12px;font-size:.75rem}
+}
+
+/* Booking is the one page where getting to the widget fast matters more than
+   breathing room, so its first band is tighter on small screens. */
+@media (max-width:760px){
+  .band--book{padding-top:22px}
+}

@@ -13,12 +13,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=4">
+<link rel="stylesheet" href="assets/styles.css?v=8">
 </head>
 <body class="quiz-page">
 
 <!-- ============================== NAV ============================== -->
-<header class="nav nav--light" id="nav">
+<header class="nav nav--minimal" id="nav">
   <div class="wrap nav__inner">
     <a class="nav__logo" href="index.html" aria-label="Sebastian Newby — home">
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -27,23 +27,6 @@
       </svg>
       <span>Sebastian Newby</span>
     </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="index.html#training">The Training</a>
-      <a href="index.html#cases">Case Studies</a>
-      <a href="quiz.html">Take the Quiz</a>
-    </nav>
-    <a class="btn btn--yellow btn--sm nav__cta" href="index.html#watch">Watch Now</a>
-    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M3 6h18M3 12h18M3 18h18"/>
-      </svg>
-    </button>
-  </div>
-  <div class="nav__drawer" id="navDrawer">
-    <a href="index.html#training">The Training</a>
-    <a href="index.html#cases">Case Studies</a>
-    <a href="quiz.html">Take the Quiz</a>
-    <a class="btn btn--yellow" href="index.html#watch">Watch Now</a>
   </div>
 </header>
 
@@ -51,90 +34,32 @@
   <section class="phero">
     <div class="wrap">
       <span class="pill pill--gold">Book your session</span>
-      <h1 class="h2">Select Your Strategy Call Time</h1>
+      <h1 class="h2">Congratulations, you qualify — let’s book a call.</h1>
       <p class="phero__sub">
-        Choose a date and time that works for you. Your 30-minute session will be with one
-        of Sebastian’s senior investment strategists.
+        Pick a slot below — it takes about thirty seconds.
       </p>
     </div>
   </section>
 
-  <section class="band" style="background:var(--cream)">
+  <section class="band band--book" style="background:var(--cream)">
     <div class="wrap">
-      <form class="booking-card" id="bookingForm" novalidate>
-        <!-- calendar + slots, rendered by assets/pages.js -->
-        <div class="booking-card__cal">
-          <div class="cal__head">
-            <button type="button" class="cal__nav" id="calPrev" aria-label="Previous month">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-            </button>
-            <p class="cal__title" id="calTitle" aria-live="polite">—</p>
-            <button type="button" class="cal__nav" id="calNext" aria-label="Next month">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-            </button>
-          </div>
-          <div class="cal__grid" id="calGrid" role="grid" aria-label="Choose a date"></div>
+      <!-- Qualification moment. Populated by assets/pages.js from the quiz
+           answers — outcome-aware, and each tick only appears when the
+           underlying answer supports it. Empty for direct booking links. -->
+      <div id="qualPanel"></div>
 
-          <div class="slots">
-            <h3>Available Time Slots</h3>
-            <div class="slots__grid" id="slotGrid"></div>
-            <p class="field__err field__err--live" id="whenErr" hidden>Please choose a date and a time.</p>
-          </div>
-        </div>
-
-        <!-- details -->
-        <div class="booking-card__form">
-          <div class="form-head">
-            <h2>Your Details</h2>
-            <p>Please provide your information so we can prepare for your call.</p>
-          </div>
-
-          <div class="field" id="f-first">
-            <label for="firstName">First Name</label>
-            <input id="firstName" name="firstName" type="text" placeholder="John" autocomplete="given-name" required>
-            <p class="field__err">Please enter your first name.</p>
-          </div>
-          <div class="field" id="f-last">
-            <label for="lastName">Last Name</label>
-            <input id="lastName" name="lastName" type="text" placeholder="Smith" autocomplete="family-name" required>
-            <p class="field__err">Please enter your last name.</p>
-          </div>
-          <div class="field" id="f-email">
-            <label for="email">Email Address</label>
-            <input id="email" name="email" type="email" placeholder="john@example.com" autocomplete="email" required>
-            <p class="field__err">Please enter a valid email address.</p>
-          </div>
-          <div class="field" id="f-phone">
-            <label for="phone">Phone Number</label>
-            <input id="phone" name="phone" type="tel" placeholder="+44 7700 900000" autocomplete="tel" required>
-            <p class="field__err">Please enter your phone number.</p>
-          </div>
-          <div class="field" id="f-exp">
-            <label for="experience">Current Investment Experience</label>
-            <select id="experience" name="experience" required>
-              <option value="">Select your experience level</option>
-              <option>This will be my first</option>
-              <option>1-3 completed projects</option>
-              <option>4-10 projects</option>
-              <option>10+ projects</option>
-            </select>
-            <p class="field__err">Please select your experience level.</p>
-          </div>
-          <div class="field">
-            <label for="goal">What’s your primary investment goal?</label>
-            <textarea id="goal" name="goal" placeholder="Tell us briefly about your property investment goals..."></textarea>
-          </div>
-
-          <button type="submit" class="btn btn--yellow btn--block" id="bookBtn">
-            Confirm booking
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-          </button>
-          <p class="form-note">
-            By booking, you agree to our <a href="/terms-of-service">Terms of Service</a>
-            and <a href="/privacy-policy">Privacy Policy</a>.
-          </p>
-        </div>
-      </form>
+      <!--
+        Calendly inline embed. Put the scheduling link in data-calendly-url below,
+        e.g. https://calendly.com/sebastian-newby/strategy-call
+        Until it is set, a setup notice renders instead of an empty frame.
+        assets/pages.js loads Calendly's script only once a URL is present, and
+        appends name/email prefill params when the funnel has them.
+      -->
+      <div class="calendly-wrap">
+        <div id="calendlyMount"
+             data-calendly-url=""
+             data-calendly-height="720"></div>
+      </div>
     </div>
   </section>
 
@@ -233,7 +158,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=4"></script>
-<script src="assets/pages.js?v=4"></script>
+<script src="assets/site.js?v=8"></script>
+<script src="assets/pages.js?v=8"></script>
 </body>
 </html>

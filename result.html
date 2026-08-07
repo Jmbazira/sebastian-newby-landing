@@ -13,12 +13,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=4">
+<link rel="stylesheet" href="assets/styles.css?v=8">
 </head>
 <body class="quiz-page">
 
 <!-- ============================== NAV ============================== -->
-<header class="nav nav--light" id="nav">
+<header class="nav nav--minimal" id="nav">
   <div class="wrap nav__inner">
     <a class="nav__logo" href="index.html" aria-label="Sebastian Newby — home">
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -27,23 +27,6 @@
       </svg>
       <span>Sebastian Newby</span>
     </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="index.html#training">The Training</a>
-      <a href="index.html#cases">Case Studies</a>
-      <a href="quiz.html">Take the Quiz</a>
-    </nav>
-    <a class="btn btn--yellow btn--sm nav__cta" href="index.html#watch">Watch Now</a>
-    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M3 6h18M3 12h18M3 18h18"/>
-      </svg>
-    </button>
-  </div>
-  <div class="nav__drawer" id="navDrawer">
-    <a href="index.html#training">The Training</a>
-    <a href="index.html#cases">Case Studies</a>
-    <a href="quiz.html">Take the Quiz</a>
-    <a class="btn btn--yellow" href="index.html#watch">Watch Now</a>
   </div>
 </header>
 
@@ -51,44 +34,67 @@
   <section class="phero">
     <div class="wrap">
       <span class="pill pill--gold">Assessment complete</span>
-      <h1 class="h2">Your Investment Readiness Score</h1>
-      <p class="phero__sub">
-        Based on your responses, we’ve analysed your goals, investment readiness and
-        strategy alignment. Review your personalised summary report below.
+      <h1 class="h2" id="resHead">Your Investment Readiness Score</h1>
+      <p class="phero__sub" id="resSub">
+        Based on your answers we’ve assessed your capital, your finance position and
+        your timeline. Here’s where you stand — and the fastest way forward.
       </p>
-
-      <!-- Filled in by assets/pages.js from the quiz answers -->
-      <div class="score-card" id="scoreCard">
-        <div class="dial">
-          <svg viewBox="0 0 200 200" aria-hidden="true">
-            <circle class="dial__track" cx="100" cy="100" r="84"/>
-            <circle class="dial__arc" id="dialArc" cx="100" cy="100" r="84"
-                    stroke-dasharray="527.8" stroke-dashoffset="527.8"/>
-          </svg>
-          <div class="dial__num"><b id="scorePct">—</b><span>Readiness</span></div>
-        </div>
-        <p class="score-card__label" id="scoreLabel">Calculating…</p>
-        <p class="score-card__badge" id="scoreBadge" hidden></p>
-        <p class="score-card__copy" id="scoreCopy"></p>
-      </div>
     </div>
   </section>
 
   <section class="band" style="background:var(--cream)">
-    <div class="wrap band__head" style="margin-bottom:0">
-      <h2 class="h2" id="ctaHead">You're Ready To Build Your Property Strategy</h2>
-      <p id="ctaCopy">
-        Based on your assessment, you're a strong fit for Sebastian's investment strategy
-        session. Let's map out your path to your first (or next) investment property.
-      </p>
-      <p style="margin-top:30px">
-        <a class="btn btn--yellow btn--lg" id="ctaBtn" href="booking.html">Book your free strategy call</a>
-      </p>
-      <p style="margin-top:18px">
-        <a href="quiz.html" style="font-size:.8125rem;color:var(--ink-muted);text-decoration:underline">
-          Retake the assessment
-        </a>
-      </p>
+    <div class="wrap">
+      <div class="split-result">
+
+        <!-- LEFT: readiness score. Filled in by assets/pages.js -->
+        <div class="split-result__score">
+          <div class="dial">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="dial__track" cx="100" cy="100" r="84"/>
+              <circle class="dial__arc" id="dialArc" cx="100" cy="100" r="84"
+                      stroke-dasharray="527.8" stroke-dashoffset="527.8"/>
+            </svg>
+            <div class="dial__num"><b id="scorePct">—</b><span>Readiness</span></div>
+          </div>
+          <p class="split-result__label" id="scoreLabel">Calculating…</p>
+          <p class="split-result__copy" id="scoreCopy"></p>
+        </div>
+
+        <!-- RIGHT: inline capture. No extra click to open a form. -->
+        <div class="split-result__capture">
+          <form id="nurtureForm" novalidate>
+            <h2 id="captureHead">Get your custom strategy report</h2>
+            <p id="captureSub">
+              We’ll send the breakdown of your result, plus the steps that close the gap
+              between where you are and a financeable deal.
+            </p>
+
+            <div class="field" id="n-first">
+              <label for="firstName">First Name</label>
+              <input id="firstName" name="firstName" type="text" placeholder="e.g. James"
+                     autocomplete="given-name" required>
+              <p class="field__err">Please enter your first name.</p>
+            </div>
+            <div class="field" id="n-email">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="e.g. james@example.com"
+                     autocomplete="email" required>
+              <p class="field__err">Please enter a valid email address.</p>
+            </div>
+
+            <button type="submit" class="btn btn--yellow btn--block" id="nurtureBtn">
+              Get my custom strategy report
+            </button>
+
+            <p class="consent">
+              By submitting you agree we can email you about your result and related
+              property finance guidance. Unsubscribe any time. See our
+              <a href="/privacy-policy">Privacy Policy</a>.
+            </p>
+          </form>
+        </div>
+
+      </div>
     </div>
   </section>
 </main>
@@ -117,7 +123,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=4"></script>
-<script src="assets/pages.js?v=4"></script>
+<script src="assets/site.js?v=8"></script>
+<script src="assets/pages.js?v=8"></script>
 </body>
 </html>

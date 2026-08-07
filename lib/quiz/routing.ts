@@ -15,7 +15,7 @@ import type {
   DealValue,
   EligibilityValue,
   IncomeValue
-} from './questions.ts';
+} from './questions';
 
 /* ------------------------------------------------------------- thresholds */
 

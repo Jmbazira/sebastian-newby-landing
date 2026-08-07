@@ -13,12 +13,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=4">
+<link rel="stylesheet" href="assets/styles.css?v=8">
 </head>
 <body class="quiz-page">
 
 <!-- ============================== NAV ============================== -->
-<header class="nav nav--light" id="nav">
+<header class="nav nav--minimal" id="nav">
   <div class="wrap nav__inner">
     <a class="nav__logo" href="index.html" aria-label="Sebastian Newby — home">
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -27,23 +27,6 @@
       </svg>
       <span>Sebastian Newby</span>
     </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="index.html#training">The Training</a>
-      <a href="index.html#cases">Case Studies</a>
-      <a href="quiz.html">Take the Quiz</a>
-    </nav>
-    <a class="btn btn--yellow btn--sm nav__cta" href="index.html#watch">Watch Now</a>
-    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M3 6h18M3 12h18M3 18h18"/>
-      </svg>
-    </button>
-  </div>
-  <div class="nav__drawer" id="navDrawer">
-    <a href="index.html#training">The Training</a>
-    <a href="index.html#cases">Case Studies</a>
-    <a href="quiz.html">Take the Quiz</a>
-    <a class="btn btn--yellow" href="index.html#watch">Watch Now</a>
   </div>
 </header>
 
@@ -131,35 +114,9 @@
     <div class="wrap">
       <div class="band__head">
         <span class="pill pill--gold">Exclusive access</span>
-        <h2 class="h3">Reserve Your Place</h2>
-        <p>Join the waitlist today and we'll let you know as soon as new resources, products and opportunities become available.</p>
+        <h2 class="h3" id="waitlistGreeting">You’re on the list.</h2>
+        <p>We’ll email you the moment the first tools are ready. Here’s what you’ve just secured early access to.</p>
       </div>
-
-      <form class="score-card" id="waitlistForm" novalidate style="text-align:left;padding:32px 34px">
-        <div class="field" id="w-name">
-          <label for="wName">Full Name</label>
-          <input id="wName" name="name" type="text" placeholder="e.g. James" autocomplete="name" required>
-          <p class="field__err">Please enter your name.</p>
-        </div>
-        <div class="field" id="w-email">
-          <label for="wEmail">Email Address</label>
-          <input id="wEmail" name="email" type="email" placeholder="e.g. james@example.com" autocomplete="email" required>
-          <p class="field__err">Please enter a valid email address.</p>
-        </div>
-        <div class="field" id="w-goal">
-          <label for="wGoal">Primary Investment Goal</label>
-          <select id="wGoal" name="goal" required>
-            <option value="">Select your primary goal</option>
-            <option>Passive rental income</option>
-            <option>Long-term capital growth</option>
-            <option>Portfolio diversification</option>
-            <option>Financial independence</option>
-          </select>
-          <p class="field__err">Please select a goal.</p>
-        </div>
-        <button type="submit" class="btn btn--yellow btn--block">Join the waitlist</button>
-        <p class="form-note">No spam. No cost. Unsubscribe anytime. We deeply respect your privacy.</p>
-      </form>
     </div>
   </section>
 
@@ -229,7 +186,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=4"></script>
-<script src="assets/pages.js?v=4"></script>
+<script src="assets/site.js?v=8"></script>
+<script src="assets/pages.js?v=8"></script>
 </body>
 </html>

@@ -13,12 +13,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=4">
+<link rel="stylesheet" href="assets/styles.css?v=8">
 </head>
 <body class="quiz-page">
 
-<!-- ============================== NAV (light variant) ============================== -->
-<header class="nav nav--light" id="nav">
+<!-- ============================== NAV (minimal variant) ============================== -->
+<header class="nav nav--minimal" id="nav">
   <div class="wrap nav__inner">
     <a class="nav__logo" href="index.html" aria-label="Sebastian Newby — home">
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -27,27 +27,6 @@
       </svg>
       <span>Sebastian Newby</span>
     </a>
-
-    <nav class="nav__links" aria-label="Primary">
-      <a href="index.html#training">The Training</a>
-      <a href="index.html#cases">Case Studies</a>
-      <a href="quiz.html" aria-current="page">Take the Quiz</a>
-    </nav>
-
-    <a class="btn btn--yellow btn--sm nav__cta" href="index.html#watch">Watch Now</a>
-
-    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M3 6h18M3 12h18M3 18h18"/>
-      </svg>
-    </button>
-  </div>
-
-  <div class="nav__drawer" id="navDrawer">
-    <a href="index.html#training">The Training</a>
-    <a href="index.html#cases">Case Studies</a>
-    <a href="quiz.html">Take the Quiz</a>
-    <a class="btn btn--yellow" href="index.html#watch">Watch Now</a>
   </div>
 </header>
 
@@ -110,7 +89,8 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=4"></script>
-<script src="assets/quiz.js?v=4"></script>
+<script src="assets/quiz-config.js?v=8"></script>
+<script src="assets/site.js?v=8"></script>
+<script src="assets/quiz.js?v=8"></script>
 </body>
 </html>
