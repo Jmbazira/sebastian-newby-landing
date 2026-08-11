@@ -395,6 +395,7 @@
     iframe.src = src;
     iframe.title = 'Book your strategy call';
     iframe.setAttribute('scrolling', 'no');       // GHL resizes rather than scrolls
+    iframe.setAttribute('allow', 'payment');      // per GHL's own embed snippet
     iframe.style.width = '100%';
     iframe.style.border = '0';
     iframe.style.minHeight = (mount.getAttribute('data-booking-height') || '720') + 'px';
