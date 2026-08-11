@@ -317,65 +317,71 @@
   })();
 
   (function booking() {
-    var mount = document.getElementById('calendlyMount');
+    var mount = document.getElementById('bookingMount');
     if (!mount) return;
 
-    var url = (mount.getAttribute('data-calendly-url') || '').trim();
+    var url = (mount.getAttribute('data-booking-url') || '').trim();
+    var loader = document.getElementById('bookingLoader');
 
+    /* Not configured yet — suppress the skeleton so nothing pulses, and say
+       exactly where the calendar link goes. */
     if (!url) {
-      var l = document.getElementById('calendlyLoader');
-      if (l) l.style.display = 'none';       // nothing is loading; don't pulse
+      if (loader) loader.style.display = 'none';
       mount.innerHTML =
-        '<div class="calendly-setup">' +
-          '<p class="calendly-setup__title">Calendly not connected yet</p>' +
-          '<p class="calendly-setup__body">Put the scheduling link in ' +
-          '<code>data-calendly-url</code> on <code>#calendlyMount</code> in ' +
-          '<code>booking.html</code> — for example ' +
-          '<code>https://calendly.com/sebastian-newby/strategy-call</code>. ' +
-          'The embed and prefill then load automatically.</p>' +
+        '<div class="booking-setup">' +
+          '<p class="booking-setup__title">GoHighLevel calendar not connected yet</p>' +
+          '<p class="booking-setup__body">Put the calendar embed link in ' +
+          '<code>data-booking-url</code> on <code>#bookingMount</code> in ' +
+          '<code>booking.html</code> — it looks like ' +
+          '<code>https://api.leadconnectorhq.com/widget/booking/&lt;calendarId&gt;</code>. ' +
+          'Prefill and the quiz context are appended automatically.</p>' +
         '</div>';
       return;
     }
 
-    /* Prefill from whatever the funnel already knows, so nobody types their
-       name and email twice. Query params win over stored values, which lets
-       an emailed link carry them. */
+    /* Context to carry into GoHighLevel. Prefill uses GHL's own parameter
+       names (first_name / last_name / email / phone), which differ from
+       Calendly's. Query params win over stored values so an emailed link can
+       supply them.
+
+       NOTE nothing in the funnel captures a name or email before this point,
+       so those are usually absent today. The plumbing is here for when a
+       capture step exists. */
     var q = new URLSearchParams(window.location.search);
     var lead = read('npf_lead') || {};
     var quiz = read('npf_quiz') || {};
 
-    var name  = q.get('name')  || lead.name  || '';
+    var full  = q.get('name')  || lead.name  || '';
     var email = q.get('email') || lead.email || '';
     var outcome = q.get('outcome') || quiz.outcome || '';
 
     var params = [];
-    if (name)  params.push('name=' + encodeURIComponent(name));
+    if (full) {
+      var bits = full.split(' ');
+      params.push('first_name=' + encodeURIComponent(bits.shift()));
+      if (bits.length) params.push('last_name=' + encodeURIComponent(bits.join(' ')));
+    }
     if (email) params.push('email=' + encodeURIComponent(email));
+
+    /* Routing context. Mapped to GHL custom fields so workflows can branch on
+       it for email/SMS/WhatsApp segmentation — utm_content alone is not enough
+       to segment on reliably.
+
+       The keys below must match the custom field keys in GHL. Adjust to match
+       the account, or drop any that do not exist there. */
+    if (outcome)        params.push('npf_outcome=' + encodeURIComponent(outcome));
+    if (quiz.ruleFired) params.push('npf_rule=' + encodeURIComponent(quiz.ruleFired));
+    if (typeof quiz.readiness === 'number') {
+      params.push('npf_readiness=' + encodeURIComponent(quiz.readiness));
+    }
     if (outcome) params.push('utm_content=' + encodeURIComponent('outcome-' + outcome));
 
-    /* Strip Calendly's own header so the date grid is the first thing inside
-       the frame, and blend it into the NPF palette so it doesn't read as a
-       third-party widget. Colours are the CSS tokens without the leading #. */
-    params.push('hide_event_type_details=1');
-    params.push('hide_landing_page_details=1');
-    params.push('hide_gdpr_banner=1');
-    params.push('primary_color=193153');
-    params.push('text_color=12253F');
-    params.push('background_color=FAF6F3');
+    var src = url + (url.indexOf('?') > -1 ? '&' : '?') + params.join('&');
 
-    var full = url + (url.indexOf('?') > -1 ? '&' : '?') + params.join('&');
-
-    var widget = document.createElement('div');
-    widget.className = 'calendly-inline-widget';
-    widget.setAttribute('data-url', full);
-    widget.style.height = (mount.getAttribute('data-calendly-height') || '720') + 'px';
-    mount.appendChild(widget);
-
-    /* Skeleton stays until the widget is genuinely up. Calendly injects its
-       own iframe, so there is no element of ours to hang onload on — watch for
-       the iframe appearing, listen for Calendly's ready message, and keep a
-       timeout so a failure can never leave a pulsing box on screen forever. */
-    var loader = document.getElementById('calendlyLoader');
+    /* Unlike Calendly, we create the iframe ourselves — so the skeleton can
+       hang off its own load event instead of watching for an injected node.
+       The timeout stays as a failsafe: a slow or blocked embed must never
+       leave a pulsing box on screen forever. */
     var settled = false;
     function hideLoader() {
       if (settled || !loader) return;
@@ -383,44 +389,35 @@
       loader.classList.add('is-gone');
       window.setTimeout(function () { loader.style.display = 'none'; }, 400);
     }
-    if (loader) {
-      var mo = new MutationObserver(function () {
-        var frame = widget.querySelector('iframe');
-        if (!frame) return;
-        mo.disconnect();
-        frame.addEventListener('load', hideLoader);
-        // Some browsers fire load before the listener attaches.
-        if (frame.contentWindow) window.setTimeout(hideLoader, 1200);
-      });
-      mo.observe(widget, { childList: true, subtree: true });
-      window.setTimeout(hideLoader, 8000);   // hard fallback
+
+    var iframe = document.createElement('iframe');
+    iframe.className = 'booking-embed';
+    iframe.src = src;
+    iframe.title = 'Book your strategy call';
+    iframe.setAttribute('scrolling', 'no');       // GHL resizes rather than scrolls
+    iframe.style.width = '100%';
+    iframe.style.border = '0';
+    iframe.style.minHeight = (mount.getAttribute('data-booking-height') || '720') + 'px';
+    iframe.addEventListener('load', hideLoader);
+    mount.appendChild(iframe);
+    window.setTimeout(hideLoader, 8000);
+
+    /* GHL's embed script listens for the iframe's postMessage and resizes it
+       to fit, so the calendar is never internally clipped. Loaded only once a
+       URL exists — nothing third-party loads on an unconfigured page. */
+    if (!document.querySelector('script[data-ghl-embed]')) {
+      var sc = document.createElement('script');
+      sc.src = 'https://link.msgsndr.com/js/form_embed.js';
+      sc.async = true;
+      sc.setAttribute('data-ghl-embed', '1');
+      document.head.appendChild(sc);
     }
 
-    /* Calendly's script is only fetched once a URL exists — nothing
-       third-party loads on a page that isn't configured. */
-    var s = document.createElement('script');
-    s.src = 'https://assets.calendly.com/assets/external/widget.js';
-    s.async = true;
-    document.head.appendChild(s);
-
-    /* Calendly posts a message when a booking completes. */
-    window.addEventListener('message', function (e) {
-      if (!e.data) return;
-      if (e.data.event === 'calendly.event_type_viewed') hideLoader();
-      if (e.data.event !== 'calendly.event_scheduled') return;
-      var payload = {
-        name: name, email: email,
-        outcome: outcome,
-        readiness: quiz.readiness,
-        qualified: true,
-        answers: quiz.answers,
-        calendly: (e.data.payload || {})
-      };
-      write('npf_booking', payload);
-      sendLead('booking', payload).then(function () {
-        window.location.href = 'thank-you.html';
-      });
-    });
+    /* Completion is handled by GoHighLevel, not here: set the calendar's
+       "redirect after booking" to /thank-you.html in the GHL calendar
+       settings. There is no reliable client-side event to hook, which is why
+       the thank-you page falls back to "to be confirmed" for the slot unless
+       GHL appends the details to that redirect. */
   })();
 
   /* ============================================================
@@ -462,9 +459,11 @@
     var b = read('npf_booking');
     if (!b) return;
 
-    /* A Calendly booking carries its own start time; a manual payload may
-       carry a prepared label instead. */
-    var start = b.calendly && b.calendly.event && b.calendly.event.start_time;
+    /* GoHighLevel handles the booking and redirects here, so there is usually
+       no slot to echo — the fallback copy stands. If the GHL redirect is ever
+       configured to append booking details, put an ISO timestamp on b.start
+       (or a prepared string on b.dateLabel) and this renders it. */
+    var start = b.start || null;
     if (start) {
       var d = new Date(start);
       dateEl.textContent = d.toLocaleDateString('en-GB',

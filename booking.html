@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=11">
+<link rel="stylesheet" href="assets/styles.css?v=12">
 </head>
 <body class="quiz-page">
 
@@ -58,12 +58,12 @@
 
     <!-- CALENDAR COLUMN -->
     <section class="booking-calendar-section" aria-label="Choose a time">
-      <div class="calendly-wrap">
+      <div class="booking-embed-wrap">
         <!-- Skeleton stands in until Calendly reports it has rendered, so the
              page never shows a blank white box. -->
-        <div class="calendly-skeleton" id="calendlyLoader" aria-hidden="true">
-          <span class="calendly-skeleton__bar"></span>
-          <div class="calendly-skeleton__grid">
+        <div class="booking-skeleton" id="bookingLoader" aria-hidden="true">
+          <span class="booking-skeleton__bar"></span>
+          <div class="booking-skeleton__grid">
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -71,15 +71,18 @@
           </div>
         </div>
         <!--
-          Put the scheduling link in data-calendly-url,
-          e.g. https://calendly.com/sebastian-newby/strategy-call
+          GoHighLevel calendar. Put the embed link in data-booking-url,
+          e.g. https://api.leadconnectorhq.com/widget/booking/<calendarId>
           Until it is set, a setup notice renders instead of an empty frame.
-          pages.js appends chrome-stripping and brand params, and prefill when
-          the funnel has a name/email.
+          pages.js appends GHL prefill params and the quiz context, and loads
+          GHL's embed script only once a URL is present.
+
+          Completion is configured in GHL: set the calendar's
+          "redirect after booking" to /thank-you.html
         -->
-        <div id="calendlyMount"
-             data-calendly-url=""
-             data-calendly-height="720"></div>
+        <div id="bookingMount"
+             data-booking-url=""
+             data-booking-height="720"></div>
       </div>
     </section>
 
@@ -202,7 +205,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=11"></script>
-<script src="assets/pages.js?v=11"></script>
+<script src="assets/site.js?v=12"></script>
+<script src="assets/pages.js?v=12"></script>
 </body>
 </html>

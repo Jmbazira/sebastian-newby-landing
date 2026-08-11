@@ -1094,26 +1094,26 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 }
 
 /* --- Calendly inline embed --- */
-.calendly-wrap{
+.booking-embed-wrap{
   max-width:1000px;margin:0 auto;
   background:var(--white);border-radius:var(--radius-lg);
   border:1px solid rgba(236,231,223,.9);
   box-shadow:0 18px 50px rgba(25,49,83,.10);
   overflow:hidden;
 }
-.calendly-inline-widget{min-width:320px;height:720px}
+.booking-embed{min-width:320px;min-height:720px}
 /* Shown until a real scheduling URL is configured. */
-.calendly-setup{
+.booking-setup{
   min-height:420px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:12px;
   padding:48px 32px;text-align:center;
   background:repeating-linear-gradient(45deg,#F1EBE1,#F1EBE1 11px,#E9E1D4 11px,#E9E1D4 22px);
 }
-.calendly-setup__title{
+.booking-setup__title{
   font-family:var(--font-display);font-weight:700;font-size:1.0625rem;color:var(--navy);
 }
-.calendly-setup__body{font-size:.8125rem;line-height:1.8;color:var(--ink-muted);max-width:48ch}
-.calendly-setup__body code{
+.booking-setup__body{font-size:.8125rem;line-height:1.8;color:var(--ink-muted);max-width:48ch}
+.booking-setup__body code{
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;
   background:rgba(25,49,83,.08);padding:2px 6px;border-radius:4px;
 }
@@ -1152,12 +1152,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .video-series-grid{grid-template-columns:1fr}
   .split-result{grid-template-columns:1fr}
   .split-result__capture{border-left:0;border-top:1px solid var(--line-soft)}
-  .calendly-inline-widget{height:640px}
+  .booking-embed{min-height:640px}
 }
 @media (max-width:640px){
   .nav--minimal .nav__inner{height:56px}
   .split-result__score,.split-result__capture{padding:28px 22px}
-  .calendly-inline-widget{height:600px}
+  .booking-embed{min-height:600px}
 }
 
 /* --- qualification moment: shown above Calendly to qualifiers only --- */
@@ -1251,7 +1251,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 /* --- calendar column --- */
 .booking-calendar-section{order:2;min-width:0}
-.booking-calendar-section .calendly-wrap{
+.booking-calendar-section .booking-embed-wrap{
   position:relative;margin:0;max-width:none;
 }
 
@@ -1292,33 +1292,33 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 }
 
 /* --- skeleton loader: stands in until Calendly reports it rendered --- */
-.calendly-skeleton{
+.booking-skeleton{
   position:absolute;inset:0;z-index:2;
   background:var(--white);
   padding:22px 20px;
   display:flex;flex-direction:column;gap:16px;
   transition:opacity .35s ease;
 }
-.calendly-skeleton.is-gone{opacity:0;pointer-events:none}
-.calendly-skeleton__bar{
+.booking-skeleton.is-gone{opacity:0;pointer-events:none}
+.booking-skeleton__bar{
   height:16px;width:42%;border-radius:6px;background:#EFEBE4;
   animation:npf-pulse 1.5s ease-in-out infinite;
 }
-.calendly-skeleton__grid{
+.booking-skeleton__grid{
   display:grid;grid-template-columns:repeat(7,1fr);gap:8px;
 }
-.calendly-skeleton__grid i{
+.booking-skeleton__grid i{
   display:block;aspect-ratio:1;border-radius:8px;background:#F2EFE9;
   animation:npf-pulse 1.5s ease-in-out infinite;
 }
-.calendly-skeleton__grid i:nth-child(2n){animation-delay:.12s}
-.calendly-skeleton__grid i:nth-child(3n){animation-delay:.24s}
+.booking-skeleton__grid i:nth-child(2n){animation-delay:.12s}
+.booking-skeleton__grid i:nth-child(3n){animation-delay:.24s}
 @keyframes npf-pulse{
   0%,100%{opacity:1}
   50%{opacity:.45}
 }
 @media (prefers-reduced-motion:reduce){
-  .calendly-skeleton__bar,.calendly-skeleton__grid i{animation:none}
+  .booking-skeleton__bar,.booking-skeleton__grid i{animation:none}
 }
 
 /* --- desktop: asymmetric split, reassurance sticky --- */
@@ -1336,6 +1336,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 /* --- mobile widget height: fits the space the banner leaves behind --- */
 @media (max-width:979px){
-  .calendly-inline-widget{height:520px !important}
+  /* No pinned height: GHL's embed script resizes the iframe to fit its own
+     content, and forcing a height would clip the picker. min-height keeps the
+     skeleton the right size while it loads. */
+  .booking-embed{min-height:520px}
   .booking-reassurance-panel__inner{padding:22px 18px 20px}
 }
