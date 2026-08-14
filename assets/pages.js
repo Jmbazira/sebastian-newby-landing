@@ -58,6 +58,10 @@
     return ok;
   }
   function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  /* Deliberately loose: enough digits to be a real number, without rejecting
+     valid international formats. SMS deliverability is GHL's problem, not a
+     regex's. */
+  function isPhone(v) { return v.replace(/[^\d]/g, '').length >= 10; }
   function val(id) {
     var el = document.getElementById(id);
     return el ? (el.value || '').trim() : '';
@@ -175,6 +179,7 @@
       var ok = true;
       ok = check('n-first', val('firstName').length > 0) && ok;
       ok = check('n-email', isEmail(val('email'))) && ok;
+      ok = check('n-phone', isPhone(val('phone'))) && ok;
       if (!ok) {
         var bad = form.querySelector('.field--err input');
         if (bad) bad.focus();
@@ -184,6 +189,7 @@
       var lead = {
         name: val('firstName'),
         email: val('email'),
+        phone: val('phone'),
         outcome: quiz.outcome,
         ruleFired: quiz.ruleFired,
         readiness: quiz.readiness,
@@ -191,7 +197,7 @@
         sourcingWaitlistOptin: quiz.sourcingWaitlistOptin,
         answers: quiz.answers
       };
-      write('npf_lead', { name: lead.name, email: lead.email });
+      write('npf_lead', { name: lead.name, email: lead.email, phone: lead.phone });
 
       var submit = document.getElementById('nurtureBtn');
       if (submit) { submit.disabled = true; submit.textContent = 'Sending…'; }
@@ -320,6 +326,70 @@
     var mount = document.getElementById('bookingMount');
     if (!mount) return;
 
+    var captureStep  = document.getElementById('captureStep');
+    var captureForm  = document.getElementById('captureForm');
+    var calendarStep = document.getElementById('calendarStep');
+
+    /* Details are taken BEFORE the calendar so the contact exists in GHL even
+       if they never pick a slot, and so GHL's own booking form arrives
+       prefilled. Steps are shown one at a time rather than stacked, so each
+       still fits a phone screen without scrolling. */
+    function showCalendar() {
+      if (captureStep) captureStep.hidden = true;
+      if (calendarStep) calendarStep.hidden = false;
+      initCalendar();
+    }
+
+    if (captureForm) {
+      var known = read('npf_lead');
+      if (known && known.email && known.phone) {
+        showCalendar();                 // already captured — don't ask twice
+      } else {
+        captureForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var ok = true;
+          ok = check('c-name',  val('cName').length > 1) && ok;
+          ok = check('c-email', isEmail(val('cEmail'))) && ok;
+          ok = check('c-phone', isPhone(val('cPhone'))) && ok;
+          if (!ok) {
+            var bad = captureForm.querySelector('.field--err input');
+            if (bad) bad.focus();
+            return;
+          }
+
+          var quiz = read('npf_quiz') || {};
+          var lead = {
+            name: val('cName'),
+            email: val('cEmail'),
+            phone: val('cPhone')
+          };
+          write('npf_lead', lead);
+
+          var btn = document.getElementById('captureBtn');
+          if (btn) { btn.disabled = true; btn.textContent = 'One moment…'; }
+
+          /* Fires before the booking exists, which is the point — this is the
+             record GHL needs in order to chase a lead who drops off at the
+             time-picker. */
+          sendLead('lead.created', {
+            name: lead.name,
+            email: lead.email,
+            phone: lead.phone,
+            outcome: quiz.outcome,
+            ruleFired: quiz.ruleFired,
+            readiness: quiz.readiness,
+            qualified: quiz.qualified,
+            answers: quiz.answers
+          }).then(showCalendar, showCalendar);   // never trap them on a failure
+        });
+      }
+    } else {
+      initCalendar();                   // no capture markup — behave as before
+    }
+
+    function initCalendar() {
+
     var url = (mount.getAttribute('data-booking-url') || '').trim();
     var loader = document.getElementById('bookingLoader');
 
@@ -353,6 +423,7 @@
 
     var full  = q.get('name')  || lead.name  || '';
     var email = q.get('email') || lead.email || '';
+    var phone = q.get('phone') || lead.phone || '';
     var outcome = q.get('outcome') || quiz.outcome || '';
 
     var params = [];
@@ -362,6 +433,8 @@
       if (bits.length) params.push('last_name=' + encodeURIComponent(bits.join(' ')));
     }
     if (email) params.push('email=' + encodeURIComponent(email));
+    /* Captured a step earlier, so GHL should not ask for it again. */
+    if (phone) params.push('phone=' + encodeURIComponent(phone));
 
     /* Routing context. Mapped to GHL custom fields so workflows can branch on
        it for email/SMS/WhatsApp segmentation — utm_content alone is not enough
@@ -419,6 +492,7 @@
        settings. There is no reliable client-side event to hook, which is why
        the thank-you page falls back to "to be confirmed" for the slot unless
        GHL appends the details to that redirect. */
+    }
   })();
 
   /* ============================================================

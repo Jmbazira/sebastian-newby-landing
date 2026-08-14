@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=13">
+<link rel="stylesheet" href="assets/styles.css?v=15">
 </head>
 <body class="quiz-page">
 
@@ -78,8 +78,14 @@
             <div class="field" id="n-email">
               <label for="email">Email Address</label>
               <input id="email" name="email" type="email" placeholder="e.g. james@example.com"
-                     autocomplete="email" required>
+                     autocomplete="email" inputmode="email" required>
               <p class="field__err">Please enter a valid email address.</p>
+            </div>
+            <div class="field" id="n-phone">
+              <label for="phone">Mobile Number</label>
+              <input id="phone" name="phone" type="tel" placeholder="e.g. 07700 900123"
+                     autocomplete="tel" inputmode="tel" required>
+              <p class="field__err">Please enter a valid mobile number.</p>
             </div>
 
             <button type="submit" class="btn btn--yellow btn--block" id="nurtureBtn">
@@ -87,8 +93,8 @@
             </button>
 
             <p class="consent">
-              By submitting you agree we can email you about your result and related
-              property finance guidance. Unsubscribe any time. See our
+              By submitting you agree we can contact you by email and SMS about your
+              result and related property finance guidance. Stop any time. See our
               <a href="/privacy-policy">Privacy Policy</a>.
             </p>
           </form>
@@ -123,7 +129,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=13"></script>
-<script src="assets/pages.js?v=13"></script>
+<script src="assets/site.js?v=15"></script>
+<script src="assets/pages.js?v=15"></script>
 </body>
 </html>

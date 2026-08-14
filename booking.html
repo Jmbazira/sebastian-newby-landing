@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=13">
+<link rel="stylesheet" href="assets/styles.css?v=15">
 </head>
 <body class="quiz-page">
 
@@ -57,8 +57,57 @@
     </div>
 
     <!-- CALENDAR COLUMN -->
-    <section class="booking-calendar-section" aria-label="Choose a time">
-      <div class="booking-embed-wrap">
+    <section class="booking-calendar-section" aria-label="Book your call">
+
+      <!--
+        STEP 1 — details, before the calendar.
+
+        Capturing first means the contact reaches GoHighLevel before they touch
+        the calendar, so a lead who abandons at the time-picker is still
+        reachable. It also prefills GHL's own booking form, so nobody types the
+        same details twice.
+
+        Shown one step at a time rather than stacked above the calendar, so
+        each step still fits a phone screen without scrolling.
+      -->
+      <div class="capture-step" id="captureStep">
+        <form id="captureForm" novalidate>
+          <h2 class="capture-step__head">Where should we send the confirmation?</h2>
+          <p class="capture-step__sub">Then pick your slot on the next screen.</p>
+
+          <div class="field" id="c-name">
+            <label for="cName">Full Name</label>
+            <input id="cName" name="name" type="text" placeholder="e.g. James Whitfield"
+                   autocomplete="name" required>
+            <p class="field__err">Please enter your name.</p>
+          </div>
+          <div class="field" id="c-email">
+            <label for="cEmail">Email Address</label>
+            <input id="cEmail" name="email" type="email" placeholder="e.g. james@example.com"
+                   autocomplete="email" inputmode="email" required>
+            <p class="field__err">Please enter a valid email address.</p>
+          </div>
+          <div class="field" id="c-phone">
+            <label for="cPhone">Mobile Number</label>
+            <input id="cPhone" name="phone" type="tel" placeholder="e.g. 07700 900123"
+                   autocomplete="tel" inputmode="tel" required>
+            <p class="field__err">Please enter a valid mobile number.</p>
+          </div>
+
+          <button type="submit" class="btn btn--yellow btn--block" id="captureBtn">
+            Continue to choose a time
+          </button>
+
+          <p class="consent">
+            We&rsquo;ll use these to confirm your call and send reminders by email and
+            SMS, plus occasional property finance guidance. Stop any time. See our
+            <a href="/privacy-policy">Privacy Policy</a>.
+          </p>
+        </form>
+      </div>
+
+      <!-- STEP 2 — the calendar, prefilled from step 1 -->
+      <div class="booking-embed-wrap" id="calendarStep" hidden>
         <!-- Skeleton stands in until Calendly reports it has rendered, so the
              page never shows a blank white box. -->
         <div class="booking-skeleton" id="bookingLoader" aria-hidden="true">
@@ -205,7 +254,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=13"></script>
-<script src="assets/pages.js?v=13"></script>
+<script src="assets/site.js?v=15"></script>
+<script src="assets/pages.js?v=15"></script>
 </body>
 </html>
