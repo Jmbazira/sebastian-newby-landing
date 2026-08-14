@@ -181,3 +181,44 @@
     io.observe(el);
   });
 })();
+
+/* ============================================================
+   ATTRIBUTION
+   Captured on first arrival and kept for the session, because the quiz and
+   booking pages are several navigations away from the landing page that
+   carried the parameters. First touch wins — a later internal navigation
+   without params must not overwrite it.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var KEYS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content',
+              'gclid','fbclid'];
+
+  try {
+    var stored = JSON.parse(sessionStorage.getItem('npf_utm') || 'null');
+    if (stored && stored.utm_source) return;      // first touch already recorded
+
+    var q = new URLSearchParams(window.location.search);
+    var found = {};
+    KEYS.forEach(function (k) {
+      var v = q.get(k);
+      if (v) found[k] = v;
+    });
+
+    /* No parameters: record the referrer so a bare direct visit is still
+       distinguishable from an organic one. */
+    if (!Object.keys(found).length) {
+      var ref = document.referrer || '';
+      if (ref && ref.indexOf(window.location.host) === -1) {
+        found.utm_source = 'referrer';
+        found.utm_medium = 'referral';
+        found.utm_campaign = ref.slice(0, 200);
+      }
+    }
+
+    if (Object.keys(found).length) {
+      sessionStorage.setItem('npf_utm', JSON.stringify(found));
+    }
+  } catch (e) { /* storage unavailable — attribution is not worth breaking a page over */ }
+})();

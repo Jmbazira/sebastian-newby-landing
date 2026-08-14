@@ -37,16 +37,31 @@
 
      Wire a real destination by replacing the body. It must return a promise. */
   function sendLead(kind, data) {
-    /* eslint-disable no-console */
-    console.log('[NPF lead: ' + kind + ']', data);
-    return Promise.resolve();
+    var payload = { kind: kind };
+    Object.keys(data || {}).forEach(function (k) { payload[k] = data[k]; });
 
-    // Example:
-    // return fetch('/api/lead', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify({ kind: kind, ...data })
-    // });
+    /* Attribution rides along so the serverless function can derive
+       persona_type — it is a traffic-source field, not a quiz answer. */
+    payload.utm = read('npf_utm') || {};
+
+    /* Resolves even on failure. Delivery is our problem to fix, not a reason to
+       trap someone on a form or block them from booking. Failures are logged
+       and surfaced in the response for debugging. */
+    return fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (!r.ok) {
+        return r.json().catch(function () { return {}; }).then(function (info) {
+          /* eslint-disable-next-line no-console */
+          console.error('[NPF] lead not delivered (' + r.status + ')', info);
+        });
+      }
+    }).catch(function (err) {
+      /* eslint-disable-next-line no-console */
+      console.error('[NPF] lead request failed', err && err.message);
+    });
   }
   window.NPF.sendLead = sendLead;
 
