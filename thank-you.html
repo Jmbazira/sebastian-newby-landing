@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=16">
+<link rel="stylesheet" href="assets/styles.css?v=17">
 </head>
 <body class="quiz-page">
 
@@ -44,26 +44,39 @@
 
       <!-- Details come from the booking just made; falls back if opened directly -->
       <div class="confirm-card">
-        <h2>Strategy Session with Sebastian's Team</h2>
+        <h2>Strategy Session with Sebastian&rsquo;s Team</h2>
         <div class="confirm-card__rows">
-          <div>
+          <!--
+            GoHighLevel owns the booking and redirects here without passing the
+            slot, so the date is NOT known to this page. This row stays hidden
+            unless something populates it — showing "date to be confirmed"
+            after someone has just picked a time reads as a failed booking.
+
+            If the GHL redirect is ever configured to append booking details,
+            put an ISO timestamp on npf_booking.start and pages.js will fill
+            this in and unhide it.
+          -->
+          <div id="bkWhen" hidden>
             <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-            <span id="bkDate">Date to be confirmed</span>
+            <span id="bkDate"></span>
+          </div>
+          <div>
+            <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></span>
+            <span>Confirmation and calendar invite sent to your email</span>
           </div>
           <div>
             <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <span id="bkTime">Time to be confirmed</span>
-          </div>
-          <div>
-            <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12M8 2v4l4 4 4-4V2M8 22v-4l4-4 4 4v4"/></svg></span>
-            <span>30 Minutes</span>
+            <span>30 minutes</span>
           </div>
           <div>
             <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>
-            <span>Video Call</span>
+            <span>Video call</span>
           </div>
         </div>
-        <a class="btn btn--yellow btn--block" id="icsBtn" href="#" download="strategy-session.ics">Add to calendar</a>
+        <p class="confirm-card__note">
+          Can&rsquo;t find it? Check your spam folder, or reply to the confirmation
+          email and we&rsquo;ll sort it.
+        </p>
       </div>
     </div>
   </section>
@@ -220,7 +233,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=16"></script>
-<script src="assets/pages.js?v=16"></script>
+<script src="assets/site.js?v=17"></script>
+<script src="assets/pages.js?v=17"></script>
 </body>
 </html>

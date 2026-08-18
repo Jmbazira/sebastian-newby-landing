@@ -553,7 +553,9 @@
        no slot to echo — the fallback copy stands. If the GHL redirect is ever
        configured to append booking details, put an ISO timestamp on b.start
        (or a prepared string on b.dateLabel) and this renders it. */
+    var when = document.getElementById('bkWhen');
     var start = b.start || null;
+    if (start || b.dateLabel) { if (when) when.hidden = false; }
     if (start) {
       var d = new Date(start);
       dateEl.textContent = d.toLocaleDateString('en-GB',

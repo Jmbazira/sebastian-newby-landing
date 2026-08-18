@@ -1367,3 +1367,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .capture-step__sub{font-size:.8125rem}
   .capture-step .field{margin-top:14px}
 }
+
+/* Reassurance line under the booking summary. */
+.confirm-card__note{
+  font-size:.75rem;line-height:1.7;color:var(--ink-faint);
+  margin-top:4px;
+}
