@@ -13,4 +13,4 @@ Thumbs.db
 .env*
 
 # Design source files (Figma exports, zips) — not part of the site
-quiz/
+/quiz/
