@@ -4,26 +4,40 @@
 /* ============================================================
    1. DESIGN TOKENS
    ============================================================ */
-/* Colours sampled directly from the approved design (For Review.png):
-   navy #193153, accent #DCD232, page cream #FAF6F3. */
+/* Colours taken from the Figma "Blue version" selection-colour list.
+   Marked (derived) where the design supplied no value for a role the
+   stylesheet needs — hover states and tints. Those are the only four
+   colours here that were not sampled; correct them if the design has
+   real values.
+
+   Previous palette, kept for reference / revert:
+   navy #193153, navy-deep #12253F, navy-soft #24406A, navy-pill #304665,
+   yellow #DCD232, yellow-hover #CDC32A, yellow-soft #FBFAE8,
+   cream #FAF6F3, cream-alt #F3EEE8, nav-light #F7F7F5, ink #193153,
+   ink-muted #6E7A90, ink-faint #9AA4B5, amber #C79A16,
+   line #E6DFD3, line-soft #ECE7DF                                     */
 :root{
-  --navy:            #193153;
-  --navy-deep:       #12253F;
-  --navy-soft:       #24406A;
-  --navy-pill:       #304665;   /* lighter fill used by the hero pill */
-  --yellow:          #DCD232;
-  --yellow-hover:    #CDC32A;
-  --yellow-soft:     #FBFAE8;   /* selected-card tint */
-  --cream:           #FAF6F3;
-  --cream-alt:       #F3EEE8;
-  --nav-light:       #F7F7F5;
+  /* The design contains three near-identical blues — 0066B2, 0063A8 and
+     0168B0 — which is eyedropper drift rather than three intended
+     colours. 0066B2 is treated as the primary and the other two are
+     given the deeper/softer roles so nothing is invented. */
+  --navy:            #0066B2;   /* primary blue — hero, dark bands   */
+  --navy-deep:       #0063A8;   /* footer legal bar                  */
+  --navy-soft:       #0168B0;   /* secondary blue surfaces           */
+  --navy-pill:       #1478C0;   /* (derived) lighter fill, hero pill */
+  --yellow:          #10B981;   /* accent — buttons, ticks           */
+  --yellow-hover:    #0EA372;   /* (derived) accent hover            */
+  --yellow-soft:     #E7F8F1;   /* (derived) selected-card tint      */
+  --cream:           #F0F7FB;   /* light section background (cool)   */
+  --cream-alt:       #F8F6F2;   /* warm alternate, used sparingly    */
+  --nav-light:       #F9F9F9;
   --white:           #FFFFFF;
-  --ink:             #193153;
-  --ink-muted:       #6E7A90;
-  --ink-faint:       #9AA4B5;
-  --amber:           #C79A16;
-  --line:            #E6DFD3;
-  --line-soft:       #ECE7DF;
+  --ink:             #1A1C1C;   /* body text is near-black now, not navy */
+  --ink-muted:       #8C8C94;
+  --ink-faint:       #A8A8B0;   /* (derived) lighter than ink-muted  */
+  --amber:           #FF8000;   /* stat highlights                   */
+  --line:            #E5E7EB;
+  --line-soft:       #E8E8E8;
   --line-navy:       rgba(255,255,255,.14);
 
   --font-display: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -33,9 +47,11 @@
   --max-narrow: 900px;
   --radius:   14px;
   --radius-lg:20px;
-  --shadow-sm: 0 2px 8px rgba(22,41,74,.06);
-  --shadow:    0 10px 30px rgba(22,41,74,.10);
-  --shadow-lg: 0 24px 60px rgba(22,41,74,.16);
+  /* Retinted from navy to the new blue so shadows sit in the same
+     hue family as the palette rather than reading purple against it. */
+  --shadow-sm: 0 2px 8px rgba(0,74,128,.07);
+  --shadow:    0 10px 30px rgba(0,74,128,.12);
+  --shadow-lg: 0 24px 60px rgba(0,74,128,.18);
   --nav-h:    72px;
 }
 
@@ -88,7 +104,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   color:var(--ink-faint);
 }
 .bg-navy .eyebrow{color:var(--yellow)}
-.hl{color:var(--yellow)}
+.hl{color:inherit;font-weight:700}
 /* Controlled line break — only on wide screens, so small screens reflow naturally */
 .lg-break{display:none}
 @media (min-width:900px){.lg-break{display:block}}
@@ -125,9 +141,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .pill--navy{background:var(--navy);color:#fff}
 .pill--outline{border:1px solid var(--line-navy);color:rgba(255,255,255,.82)}
 .pill--hero{
-  border:1px solid rgba(255,255,255,.22);
-  color:rgba(255,255,255,.86);
-  background:rgba(255,255,255,.04);
+  border:1px solid var(--yellow);
+  color:#08321F;
+  background:var(--yellow);
   border-radius:6px;
   letter-spacing:.09em;
   font-size:.625rem;
@@ -257,12 +273,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .case__media img{
   width:100%;height:100%;object-fit:cover;
   object-position:50% 38%;
-  filter:grayscale(1);
 }
 .case__body{padding:22px 24px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
 .case__tag{
   font-size:.625rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--amber);
+  color:var(--yellow);
 }
 .case__title{font-size:1.0625rem;font-weight:700;font-family:var(--font-display);letter-spacing:-.01em}
 .case__stats{
@@ -275,7 +290,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   color:var(--ink-faint);margin-bottom:5px;
 }
 .case__stat dd{margin:0;font-size:.9375rem;font-weight:700;font-family:var(--font-display)}
-.case__stat dd.is-amber{color:var(--amber)}
+.case__stat dd.is-amber{color:var(--yellow)}
 .case__quote{font-size:.8125rem;line-height:1.75;font-style:italic;color:var(--ink-muted)}
 .case__by{
   font-size:.625rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
@@ -309,7 +324,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
    "This is for you if" is portrait. */
 .split__media .frame{aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:var(--cream-alt)}
 .split--flip .split__media .frame{aspect-ratio:2/3}
-.split__media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.split__media img{width:100%;height:100%;object-fit:cover}
 .split__text h2{margin-bottom:26px}
 
 /* Check lists */
@@ -484,7 +499,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .quiz-meta__step{color:var(--ink-faint)}
 .quiz-meta__pct{color:var(--navy)}
 .quiz-track{
-  height:5px;border-radius:999px;background:#EDEAE4;
+  height:5px;border-radius:999px;background:var(--line);
   margin:12px 0 30px;overflow:hidden;
 }
 .quiz-progress{background:var(--white)}
@@ -520,7 +535,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   transition:border-color .18s ease, background-color .18s ease,
              box-shadow .18s ease, transform .18s ease;
 }
-.opt__box:hover{border-color:#D6CFC3;box-shadow:0 8px 22px rgba(25,49,83,.07);transform:translateY(-2px)}
+.opt__box:hover{border-color:var(--line);box-shadow:0 8px 22px rgba(0,74,128,.09);transform:translateY(-2px)}
 /* Tick sits inline at the head of the row. */
 .opt__tick{
   width:24px;height:24px;flex:0 0 auto;border-radius:50%;
@@ -540,7 +555,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .opt input:checked + .opt__box{
   border-color:var(--yellow);
   background:var(--yellow-soft);
-  box-shadow:0 10px 26px rgba(220,210,50,.18);
+  box-shadow:0 10px 26px rgba(16,185,129,.20);
 }
 .opt input:checked + .opt__box .opt__tick{
   background:var(--yellow);border-color:var(--yellow);
@@ -1132,7 +1147,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .vcard__player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vcard__poster{
   position:absolute;inset:0;display:grid;place-items:center;
-  background:linear-gradient(160deg,#1B3355,#12253F);
+  background:linear-gradient(160deg,var(--navy-soft),var(--navy-deep));
 }
 .vcard__poster span{
   width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);
@@ -1372,4 +1387,127 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .confirm-card__note{
   font-size:.75rem;line-height:1.7;color:var(--ink-faint);
   margin-top:4px;
+}
+
+/* ============================================================
+   14. NEW-DESIGN ADDITIONS
+   Roles the redesign introduced that had no equivalent before.
+   Kept in one block so the change is easy to review or revert.
+   ============================================================ */
+
+/* Nav CTA — the quiz link became a solid accent button. Overrides the
+   uppercase link styling it would otherwise inherit from .nav__links a. */
+.nav__links .nav__cta{
+  color:#08321F;
+  letter-spacing:.06em;
+}
+.nav__links .nav__cta:hover{color:#08321F}
+.nav--light .nav__links .nav__cta{color:#08321F}
+
+/* Sits under the accent button in the quiz-pitch section, matching the
+   "Takes less than 60 seconds" line in the design. */
+.solution__note{
+  margin-top:14px;
+  font-size:.75rem;
+  color:rgba(255,255,255,.62);
+}
+
+/* The footer wordmark is set in caps with wider tracking in the redesign. */
+.foot-brand--caps{
+  text-transform:uppercase;
+  letter-spacing:.02em;
+}
+
+/* Video poster — the design shows a still with a play button rather than the
+   embed's own thumbnail. Overlays the iframe; site.js removes it on click. */
+.player__poster{
+  position:absolute;inset:0;z-index:2;
+  display:block;width:100%;height:100%;
+  padding:0;border:0;background:none;cursor:pointer;
+  transition:opacity .3s ease;
+}
+.player__poster img{display:block;width:100%;height:100%;object-fit:cover}
+.player__poster.is-gone{opacity:0;pointer-events:none}
+.player__play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:84px;height:84px;border-radius:50%;
+  background:rgba(255,255,255,.82);
+  display:grid;place-items:center;
+  color:var(--amber);
+  transition:transform .18s ease, background .18s ease;
+}
+.player__poster:hover .player__play,
+.player__poster:focus-visible .player__play{
+  transform:translate(-50%,-50%) scale(1.06);
+  background:#fff;
+}
+.player__play svg{width:34px;height:34px;margin-left:5px}
+@media (max-width:600px){
+  .player__play{width:64px;height:64px}
+  .player__play svg{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .player__poster,.player__play{transition:none}
+}
+
+/* ============================================================
+   15. QUIZ IMAGE CARDS
+   Questions whose options carry photographs render as a 2x2 grid of
+   cards. Text-only questions keep the row layout above untouched, so
+   both live side by side in the same quiz.
+   ============================================================ */
+.quiz-options--cards{gap:18px}
+
+.opt--card .opt__box{
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  padding:0;
+  overflow:hidden;
+  min-height:0;
+}
+.opt--card .opt__media{
+  display:block;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:var(--line);
+}
+.opt--card .opt__media img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  transition:transform .4s cubic-bezier(.22,.8,.3,1);
+}
+.opt--card .opt__box:hover .opt__media img{transform:scale(1.04)}
+
+.opt--card .opt__label{
+  padding:16px 18px 18px;
+  font-size:.9375rem;font-weight:600;color:var(--navy);
+}
+
+/* On a card the tick becomes a badge over the image rather than an inline
+   marker, matching the design. */
+.opt--card .opt__tick{
+  position:absolute;
+  right:12px;
+  bottom:auto;
+  top:calc(56.25% - 34px);          /* just inside the image's lower edge */
+  width:26px;height:26px;
+  background:var(--white);
+  border-color:rgba(0,0,0,.12);
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+  z-index:2;
+}
+.opt--card input:checked + .opt__box .opt__tick{
+  background:var(--yellow);
+  border-color:var(--yellow);
+}
+.opt--card input:checked + .opt__box .opt__tick svg{color:#fff}
+
+@media (max-width:640px){
+  .quiz-options--cards{grid-template-columns:1fr}
+  .opt--card .opt__media{aspect-ratio:16/9}
+  .opt--card .opt__tick{top:calc(50% - 30px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .opt--card .opt__media img{transition:none}
+  .opt--card .opt__box:hover .opt__media img{transform:none}
 }

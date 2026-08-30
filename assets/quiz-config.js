@@ -7,10 +7,10 @@
       id: "persona",
       prompt: "What best describes where you're at right now?",
       options: [
-        { label: "I've got capital ready to invest in a BRR deal", value: "INVESTOR_FUNDED" },
-        { label: "I want to invest but the capital isn't there yet", value: "INVESTOR_UNFUNDED" },
-        { label: "I find and package deals for other investors", value: "SOURCER" },
-        { label: "I'm still learning how BRR works", value: "LEARNER" }
+        { label: "I've got capital ready to invest in a BRR deal", value: "INVESTOR_FUNDED", img: "assets/quiz/q1-1.jpg" },
+        { label: "I want to invest but the capital isn't there yet", value: "INVESTOR_UNFUNDED", img: "assets/quiz/q1-2.jpg" },
+        { label: "I find and package deals for other investors", value: "SOURCER", img: "assets/quiz/q1-3.jpg" },
+        { label: "I'm still learning how BRR works", value: "LEARNER", img: "assets/quiz/q1-4.jpg" }
       ]
     },
     {
@@ -19,20 +19,20 @@
       helper: "Deployable \u2014 not tied up in equity you can't release in time.",
       skipIf: isSourcer,
       options: [
-        { label: "\xA350,000+", value: "HIGH" },
-        { label: "\xA330,000 \u2013 \xA349,999", value: "MID" },
-        { label: "\xA310,000 \u2013 \xA329,999", value: "LOW" },
-        { label: "Under \xA310,000 / not sure yet", value: "NONE" }
+        { label: "\xA350,000+", value: "HIGH", img: "assets/quiz/q2-1.jpg" },
+        { label: "\xA330,000 \u2013 \xA349,999", value: "MID", img: "assets/quiz/q2-2.jpg" },
+        { label: "\xA310,000 \u2013 \xA329,999", value: "LOW", img: "assets/quiz/q2-3.jpg" },
+        { label: "Under \xA310,000 / not sure yet", value: "NONE", img: "assets/quiz/q2-4.jpg" }
       ]
     },
     {
       id: "deal",
       prompt: "Have you got a deal in mind?",
       options: [
-        { label: "Yes \u2014 offer in or agreed", value: "DEAL_LIVE" },
-        { label: "Yes \u2014 found one, not offered yet", value: "DEAL_SOFT" },
-        { label: "No \u2014 I'd want deals brought to me", value: "DEAL_NONE_DIFY" },
-        { label: "No \u2014 and I want to learn how to find them", value: "DEAL_NONE_DIWY" }
+        { label: "Yes \u2014 offer in or agreed", value: "DEAL_LIVE", img: "assets/quiz/q3-1.jpg" },
+        { label: "Yes \u2014 found one, not offered yet", value: "DEAL_SOFT", img: "assets/quiz/q3-2.jpg" },
+        { label: "No \u2014 I'd want deals brought to me", value: "DEAL_NONE_DIFY", img: "assets/quiz/q3-3.jpg" },
+        { label: "No \u2014 and I want to learn how to find them", value: "DEAL_NONE_DIWY", img: "assets/quiz/q3-4.jpg" }
       ]
     },
     {
@@ -55,30 +55,30 @@
       prompt: "Where are you with property and credit?",
       skipIf: isSourcer,
       options: [
-        { label: "I own a home or a BTL, no adverse credit", value: "ELIG_STRONG" },
-        { label: "I rent, no adverse credit", value: "ELIG_OK" },
-        { label: "Some adverse credit (defaults, CCJs, missed payments)", value: "ELIG_FLAG" },
-        { label: "Not sure", value: "ELIG_UNKNOWN" }
+        { label: "I own a home or a BTL, no adverse credit", value: "ELIG_STRONG", img: "assets/quiz/q5-1.jpg" },
+        { label: "I rent, no adverse credit", value: "ELIG_OK", img: "assets/quiz/q5-2.jpg" },
+        { label: "Some adverse credit (defaults, CCJs, missed payments)", value: "ELIG_FLAG", img: "assets/quiz/q5-3.jpg" },
+        { label: "Not sure", value: "ELIG_UNKNOWN", img: "assets/quiz/q5-4.jpg" }
       ]
     },
     {
       id: "timeline",
       prompt: "When are you looking to move?",
       options: [
-        { label: "Ready now", value: "T_NOW" },
-        { label: "Next 1\u20133 months", value: "T_SOON" },
-        { label: "3\u20136 months", value: "T_LATER" },
-        { label: "Just researching", value: "T_COLD" }
+        { label: "Ready now", value: "T_NOW", img: "assets/quiz/q6-1.jpg" },
+        { label: "Next 1\u20133 months", value: "T_SOON", img: "assets/quiz/q6-2.jpg" },
+        { label: "3\u20136 months", value: "T_LATER", img: "assets/quiz/q6-3.jpg" },
+        { label: "Just researching", value: "T_COLD", img: "assets/quiz/q6-4.jpg" }
       ]
     },
     {
       id: "want",
       prompt: "What would help you most right now?",
       options: [
-        { label: "Someone to structure and finance a deal I bring", value: "WANT_EXEC" },
-        { label: "Deals brought to me, pre-assessed", value: "WANT_PIPELINE" },
-        { label: "A verdict on one specific deal", value: "WANT_REVIEW" },
-        { label: "Learning to find and package deals", value: "WANT_SOURCING" }
+        { label: "Someone to structure and finance a deal I bring", value: "WANT_EXEC", img: "assets/quiz/q7-1.jpg" },
+        { label: "Deals brought to me, pre-assessed", value: "WANT_PIPELINE", img: "assets/quiz/q7-2.jpg" },
+        { label: "A verdict on one specific deal", value: "WANT_REVIEW", img: "assets/quiz/q7-3.jpg" },
+        { label: "Learning to find and package deals", value: "WANT_SOURCING", img: "assets/quiz/q7-4.jpg" }
       ]
     }
   ];

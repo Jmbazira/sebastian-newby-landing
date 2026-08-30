@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sebastian Newby — Before You Commit Capital to a BRR Deal, Watch This First</title>
 <meta name="description" content="Sebastian Newby has arranged over half a billion pounds in UK property lending. In 22 minutes he breaks down a real BRR deal from assessment to completed refinance. Watch the free training and take the quiz.">
-<meta name="theme-color" content="#16294A">
+<meta name="theme-color" content="#0066B2">
 
 <!-- Open Graph / social -->
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=17">
+<link rel="stylesheet" href="assets/styles.css?v=24">
 </head>
 <body>
 
@@ -34,9 +34,8 @@
     </a>
 
     <nav class="nav__links" aria-label="Primary">
-      <a href="#training">The Training</a>
       <a href="#cases">Case Studies</a>
-      <a href="quiz.html">Take the Quiz</a>
+      <a class="btn btn--yellow btn--sm nav__cta" href="quiz.html">Take the quiz</a>
     </nav>
 
 
@@ -48,7 +47,6 @@
   </div>
 
   <div class="nav__drawer" id="navDrawer">
-    <a href="#training">The Training</a>
     <a href="#cases">Case Studies</a>
     <a href="quiz.html">Take the Quiz</a>
   </div>
@@ -82,8 +80,21 @@
         </div>
       </div>
 
-      <!-- VSL. To swap the video later, change the iframe src only. -->
+      <!-- VSL. To swap the video later, change the iframe src only.
+
+           The poster sits over the iframe rather than replacing it: site.js
+           listens to the player for the events that reveal the quiz CTA, so
+           the frame has to exist from load. Clicking the poster hides it and
+           sends Player.js a play message. -->
       <div class="player">
+        <button class="player__poster" id="vslPoster" type="button"
+                aria-label="Play the training video">
+          <img src="assets/sebastian-seated.jpg"
+               data-ph="assets/sebastian-seated.jpg — video poster" alt="">
+          <span class="player__play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
         <iframe id="vsl"
           src="https://livid.com/embed/c-ZS2FRM2j_q"
           title="Free training: a real BRR deal from assessment to completed refinance"
@@ -182,7 +193,7 @@
   <section class="section bg-cream" id="training">
     <div class="wrap split">
       <div class="split__text reveal">
-        <h2 class="h3">In 22 minutes<br>you will know.</h2>
+        <h2 class="h3">In 10 minutes<br>you will know.</h2>
         <ul class="checks">
           <li>
             <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg></span>
@@ -201,6 +212,9 @@
             <span>What it looks like when one firm handles assessment, bridging, and refinance end to end</span>
           </li>
         </ul>
+        <div class="center" style="margin-top:34px">
+        <a class="btn btn--navy btn--lg" href="quiz.html">Take the quiz</a>
+      </div>
       </div>
 
       <div class="split__media reveal">
@@ -240,6 +254,9 @@
             <span>You want one person who handles assessment, finance, and the team — not something you piece together yourself</span>
           </li>
         </ul>
+        <div class="center" style="margin-top:34px">
+        <a class="btn btn--navy btn--lg" href="quiz.html">Take the quiz</a>
+      </div>
       </div>
     </div>
   </section>
@@ -248,18 +265,14 @@
   <section class="section bg-navy" id="quiz">
     <div class="wrap solution">
       <div class="reveal">
-        <p class="eyebrow">Exclusive training access</p>
-        <h2 class="h3">Solution<br>for every type<br>of investor</h2>
+        <h2 class="h3">Take the quiz to<br>find out if BRR<br>will work for you</h2>
         <p class="lead">
-          It tells Sebastian’s team where you are in your property journey. Based on your answers,
-          either the team gets in touch about working together or you receive the best next step
-          based on your situation.
+          The property game is not one size fits all — we understand everyone’s situation is
+          unique. Based on your answers, either the team gets in touch about working together
+          or you receive the best next step for where you are.
         </p>
-        <div class="pill-row">
-          <span class="pill pill--outline">Find your next step</span>
-          <span class="pill pill--outline">Save time</span>
-          <span class="pill pill--outline">Personalised advice</span>
-        </div>
+        <a class="btn btn--yellow btn--lg" href="quiz.html">Take the quiz</a>
+        <p class="solution__note">Takes less than 60 seconds</p>
       </div>
 
       <!-- Decorative product mockups -->
@@ -316,7 +329,11 @@
   <!-- ==================== FINAL CTA ==================== -->
   <section class="final bg-navy">
     <div class="wrap reveal">
-      <h2 class="h2">Twenty-two minutes now, or the same lesson later at your own expense.</h2>
+      <h2 class="h2">Watch the training. Take the quiz.<br class="lg-break">
+        Find out if BRR will work for you</h2>
+      <div class="center" style="margin-top:30px">
+        <a class="btn btn--yellow btn--lg" href="quiz.html">Take the quiz</a>
+      </div>
     </div>
   </section>
 
@@ -326,7 +343,7 @@
 <footer>
   <div class="foot-top">
     <div class="wrap foot-top__inner">
-      <p class="foot-brand">Sebastian Newby</p>
+      <p class="foot-brand foot-brand--caps">Sebastian Newby</p>
       <nav class="foot-links" aria-label="Footer">
         <a href="/privacy-policy">Privacy Policy</a>
         <a href="/terms-of-service">Terms of Service</a>
@@ -345,6 +362,10 @@
         circumstances vary. Your property may be repossessed if you do not keep up repayments on a mortgage
         or any other debt secured on it.
       </p>
+      <p>
+        This site is not part of the Facebook website or Facebook, Inc. Additionally, this site
+        is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc.
+      </p>
       <div class="foot-legal__bottom">
         <span>© 2026 Sebastian Newby &amp; NPF. All rights reserved.</span>
         <span>UK</span>
@@ -353,6 +374,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=17"></script>
+<script src="assets/site.js?v=24"></script>
 </body>
 </html>

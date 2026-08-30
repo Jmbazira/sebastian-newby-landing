@@ -71,6 +71,18 @@ export interface QuizOption {
   label: string;
   helper?: string;
   value: string;
+  /**
+   * Optional card image, e.g. 'assets/quiz/q1-1.jpg'.
+   *
+   * Questions whose options carry images render as a 2x2 card grid; those
+   * without stay as the plain text rows. Q4 (income) is deliberately
+   * text-only — money bands are clearer as words than as photographs.
+   *
+   * A missing FILE is not the same as a missing field: the file shows a
+   * striped placeholder printing its own name, so a half-supplied set is
+   * obvious rather than broken.
+   */
+  img?: string;
 }
 
 export interface QuizQuestion {
@@ -90,10 +102,10 @@ export const QUESTIONS: QuizQuestion[] = [
     id: 'persona',
     prompt: "What best describes where you're at right now?",
     options: [
-      { label: "I've got capital ready to invest in a BRR deal", value: 'INVESTOR_FUNDED' },
-      { label: "I want to invest but the capital isn't there yet", value: 'INVESTOR_UNFUNDED' },
-      { label: 'I find and package deals for other investors',    value: 'SOURCER' },
-      { label: "I'm still learning how BRR works",                value: 'LEARNER' }
+      { label: "I've got capital ready to invest in a BRR deal", value: 'INVESTOR_FUNDED', img: 'assets/quiz/q1-1.jpg' },
+      { label: "I want to invest but the capital isn't there yet", value: 'INVESTOR_UNFUNDED', img: 'assets/quiz/q1-2.jpg' },
+      { label: 'I find and package deals for other investors',    value: 'SOURCER', img: 'assets/quiz/q1-3.jpg' },
+      { label: "I'm still learning how BRR works",                value: 'LEARNER', img: 'assets/quiz/q1-4.jpg' }
     ]
   },
 
@@ -103,10 +115,10 @@ export const QUESTIONS: QuizQuestion[] = [
     helper: "Deployable — not tied up in equity you can't release in time.",
     skipIf: isSourcer,
     options: [
-      { label: '£50,000+',                     value: 'HIGH' },
-      { label: '£30,000 – £49,999',            value: 'MID' },
-      { label: '£10,000 – £29,999',            value: 'LOW' },
-      { label: 'Under £10,000 / not sure yet', value: 'NONE' }
+      { label: '£50,000+',                     value: 'HIGH', img: 'assets/quiz/q2-1.jpg' },
+      { label: '£30,000 – £49,999',            value: 'MID', img: 'assets/quiz/q2-2.jpg' },
+      { label: '£10,000 – £29,999',            value: 'LOW', img: 'assets/quiz/q2-3.jpg' },
+      { label: 'Under £10,000 / not sure yet', value: 'NONE', img: 'assets/quiz/q2-4.jpg' }
     ]
   },
 
@@ -114,10 +126,10 @@ export const QUESTIONS: QuizQuestion[] = [
     id: 'deal',
     prompt: 'Have you got a deal in mind?',
     options: [
-      { label: 'Yes — offer in or agreed',                  value: 'DEAL_LIVE' },
-      { label: 'Yes — found one, not offered yet',          value: 'DEAL_SOFT' },
-      { label: "No — I'd want deals brought to me",         value: 'DEAL_NONE_DIFY' },
-      { label: 'No — and I want to learn how to find them', value: 'DEAL_NONE_DIWY' }
+      { label: 'Yes — offer in or agreed',                  value: 'DEAL_LIVE', img: 'assets/quiz/q3-1.jpg' },
+      { label: 'Yes — found one, not offered yet',          value: 'DEAL_SOFT', img: 'assets/quiz/q3-2.jpg' },
+      { label: "No — I'd want deals brought to me",         value: 'DEAL_NONE_DIFY', img: 'assets/quiz/q3-3.jpg' },
+      { label: 'No — and I want to learn how to find them', value: 'DEAL_NONE_DIWY', img: 'assets/quiz/q3-4.jpg' }
     ]
   },
 
@@ -142,10 +154,10 @@ export const QUESTIONS: QuizQuestion[] = [
     prompt: 'Where are you with property and credit?',
     skipIf: isSourcer,
     options: [
-      { label: 'I own a home or a BTL, no adverse credit',          value: 'ELIG_STRONG' },
-      { label: 'I rent, no adverse credit',                        value: 'ELIG_OK' },
-      { label: 'Some adverse credit (defaults, CCJs, missed payments)', value: 'ELIG_FLAG' },
-      { label: 'Not sure',                                         value: 'ELIG_UNKNOWN' }
+      { label: 'I own a home or a BTL, no adverse credit',          value: 'ELIG_STRONG', img: 'assets/quiz/q5-1.jpg' },
+      { label: 'I rent, no adverse credit',                        value: 'ELIG_OK', img: 'assets/quiz/q5-2.jpg' },
+      { label: 'Some adverse credit (defaults, CCJs, missed payments)', value: 'ELIG_FLAG', img: 'assets/quiz/q5-3.jpg' },
+      { label: 'Not sure',                                         value: 'ELIG_UNKNOWN', img: 'assets/quiz/q5-4.jpg' }
     ]
   },
 
@@ -153,10 +165,10 @@ export const QUESTIONS: QuizQuestion[] = [
     id: 'timeline',
     prompt: 'When are you looking to move?',
     options: [
-      { label: 'Ready now',        value: 'T_NOW' },
-      { label: 'Next 1–3 months',  value: 'T_SOON' },
-      { label: '3–6 months',       value: 'T_LATER' },
-      { label: 'Just researching', value: 'T_COLD' }
+      { label: 'Ready now',        value: 'T_NOW', img: 'assets/quiz/q6-1.jpg' },
+      { label: 'Next 1–3 months',  value: 'T_SOON', img: 'assets/quiz/q6-2.jpg' },
+      { label: '3–6 months',       value: 'T_LATER', img: 'assets/quiz/q6-3.jpg' },
+      { label: 'Just researching', value: 'T_COLD', img: 'assets/quiz/q6-4.jpg' }
     ]
   },
 
@@ -164,10 +176,10 @@ export const QUESTIONS: QuizQuestion[] = [
     id: 'want',
     prompt: 'What would help you most right now?',
     options: [
-      { label: 'Someone to structure and finance a deal I bring', value: 'WANT_EXEC' },
-      { label: 'Deals brought to me, pre-assessed',               value: 'WANT_PIPELINE' },
-      { label: 'A verdict on one specific deal',                  value: 'WANT_REVIEW' },
-      { label: 'Learning to find and package deals',              value: 'WANT_SOURCING' }
+      { label: 'Someone to structure and finance a deal I bring', value: 'WANT_EXEC', img: 'assets/quiz/q7-1.jpg' },
+      { label: 'Deals brought to me, pre-assessed',               value: 'WANT_PIPELINE', img: 'assets/quiz/q7-2.jpg' },
+      { label: 'A verdict on one specific deal',                  value: 'WANT_REVIEW', img: 'assets/quiz/q7-3.jpg' },
+      { label: 'Learning to find and package deals',              value: 'WANT_SOURCING', img: 'assets/quiz/q7-4.jpg' }
     ]
   }
 ];

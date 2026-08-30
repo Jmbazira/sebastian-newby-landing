@@ -121,13 +121,26 @@
     var sel = picked[q.id];
     var pct = Math.round(((step + 1) / total) * 100);
 
+    /* A question renders as image cards when its options carry images, and
+       as the plain text rows otherwise. Q4 (income) is text-only by design,
+       so both paths have to stay working. */
+    var hasCards = q.options.some(function (o) { return !!o.img; });
+
     var opts = q.options.map(function (o, i) {
       var id = 'q-' + q.id + '-' + i;
+      /* alt is empty on purpose: the label beneath already names the option,
+         so describing the photo would only repeat it to a screen reader. */
+      var media = o.img
+        ? '<span class="opt__media">' +
+            '<img src="' + esc(o.img) + '" data-ph="' + esc(o.img) + '" alt="" loading="lazy">' +
+          '</span>'
+        : '';
       return '' +
-        '<div class="opt">' +
+        '<div class="opt' + (o.img ? ' opt--card' : '') + '">' +
           '<input type="radio" name="q-' + q.id + '" id="' + id + '" value="' + i + '"' +
             (sel === i ? ' checked' : '') + '>' +
           '<label class="opt__box" for="' + id + '">' +
+            media +
             '<span class="opt__tick">' + TICK + '</span>' +
             '<span class="opt__label">' + esc(o.label) + '</span>' +
           '</label>' +
@@ -143,7 +156,7 @@
         '<div class="quiz-track"><div class="quiz-track__fill" id="quizFill"></div></div>' +
       '</div>' +
       '<h2 class="quiz-question">' + esc(q.prompt) + '</h2>' +
-      '<fieldset class="quiz-options">' +
+      '<fieldset class="quiz-options' + (hasCards ? ' quiz-options--cards' : '') + '">' +
         '<legend class="sr-only">' + esc(q.prompt) + '</legend>' +
         opts +
       '</fieldset>' +

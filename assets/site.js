@@ -222,3 +222,28 @@
     }
   } catch (e) { /* storage unavailable — attribution is not worth breaking a page over */ }
 })();
+
+
+/* ============================================================
+   VIDEO POSTER
+   The design fronts the VSL with a still rather than the embed's own
+   thumbnail. The iframe stays in the DOM from load so the Player.js
+   listener above keeps working — this only removes the overlay and
+   asks the player to start.
+   ============================================================ */
+(function vslPoster(){
+  var poster = document.getElementById('vslPoster');
+  var frame  = document.getElementById('vsl');
+  if (!poster || !frame) return;
+
+  poster.addEventListener('click', function () {
+    poster.classList.add('is-gone');
+    /* Removed from the layer stack after the fade so it can never
+       intercept a click on the player's own controls. */
+    window.setTimeout(function () { poster.style.display = 'none'; }, 320);
+    try {
+      frame.contentWindow.postMessage(
+        JSON.stringify({ context: 'player.js', version: '2.0', method: 'play' }), '*');
+    } catch (e) { /* frame not ready — the viewer can press play itself */ }
+  });
+})();
