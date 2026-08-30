@@ -732,9 +732,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 /* --- tokens added for these pages --- */
 :root{
-  --gold:       #E8C840;   /* the warmer yellow used for the full-bleed block */
-  --green:      #2E9E6B;
-  --green-soft: #E6F4EC;
+  --gold:       #E8C840;   /* NOT YET IN THE NEW PALETTE — see note below */
+  /* There should be one green, not two. These now point at the accent so
+     the success ticks and icon tiles match the buttons. */
+  --green:      var(--yellow);
+  --green-soft: #E7F8F1;
   --soft:       #EDEFF4;   /* grey pill / icon tint */
 }
 
