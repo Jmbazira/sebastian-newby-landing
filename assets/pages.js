@@ -295,6 +295,52 @@
     return out.slice(0, 2);
   }
 
+  /* ============================================================
+     REBOOK — copy variants for rebook.html.
+
+     The calendar itself needs nothing here: booking() below finds
+     #bookingMount, sees no #captureForm, and goes straight to
+     initCalendar(), which already reads name/email/phone from the query
+     string. This block only swaps the headline so the page acknowledges
+     WHY they are rebooking.
+
+     ?reason=cancelled | noshow | anything else. Absent or unrecognised
+     falls through to the neutral copy already in the HTML, so a
+     hand-typed /rebook.html still reads correctly.
+     ============================================================ */
+  (function rebook() {
+    var head = document.getElementById('rebookHead');
+    if (!head) return;                       // not the rebook page
+
+    var COPY = {
+      cancelled: {
+        pill: 'Rebook your session',
+        head: 'Let’s get you back in the diary.',
+        sub:  'Pick whichever slot suits — it takes about thirty seconds.',
+        lead: 'Nothing’s been lost — you just need a new time.'
+      },
+      noshow: {
+        pill: 'Find a better time',
+        head: 'Let’s find a time that works better.',
+        sub:  'No problem at all — pick a slot you’re confident about.',
+        lead: 'These things happen. The call is still worth having.'
+      }
+    };
+
+    var reason = new URLSearchParams(window.location.search).get('reason');
+    var copy = COPY[String(reason || '').toLowerCase()];
+    if (!copy) return;                       // keep the neutral HTML copy
+
+    var set = function (id, text) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+    set('rebookPill', copy.pill);
+    set('rebookHead', copy.head);
+    set('rebookSub', copy.sub);
+    set('rebookLead', copy.lead);
+  })();
+
   (function mobileBadges() {
     var host = document.getElementById('mobileQualificationPills');
     if (!host) return;
