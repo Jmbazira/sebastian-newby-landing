@@ -36,6 +36,7 @@
   --ink-muted:       #8C8C94;
   --ink-faint:       #A8A8B0;   /* (derived) lighter than ink-muted  */
   --amber:           #FF8000;   /* stat highlights                   */
+  --olive:           #7B7862;   /* the CREDENTIALS label above the pills */
   --line:            #E5E7EB;
   --line-soft:       #E8E8E8;
   --line-navy:       rgba(255,255,255,.14);
@@ -138,7 +139,16 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   letter-spacing:.11em;text-transform:uppercase;
   padding:9px 18px;border-radius:999px;
 }
-.pill--navy{background:var(--navy);color:#fff}
+/* Credentials pills. Larger, in the display face, barely tracked and with a
+   modest corner radius rather than a full capsule — matching the design. */
+.pill--navy{
+  background:var(--navy);color:#fff;
+  font-family:var(--font-display);
+  font-size:.875rem;font-weight:600;
+  letter-spacing:.01em;
+  padding:11px 20px;
+  border-radius:7px;
+}
 .pill--outline{border:1px solid var(--line-navy);color:rgba(255,255,255,.82)}
 .pill--hero{
   border:1px solid var(--yellow);
@@ -250,7 +260,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
    7. CREDENTIALS + CASE STUDIES
    ============================================================ */
 .creds{text-align:center}
-.creds .pill-row{margin-top:16px}
+.creds .eyebrow{color:var(--olive);letter-spacing:.16em}
+.creds .pill-row{margin-top:18px;gap:18px}
 .cases{
   display:grid;grid-template-columns:repeat(2,1fr);
   gap:26px;margin-top:44px;
@@ -1555,6 +1566,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   min-height:0;
 }
 .opt--card .opt__media{
+  position:relative;
   display:block;
   aspect-ratio:16/10;
   overflow:hidden;
@@ -1571,29 +1583,41 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   font-size:.9375rem;font-weight:600;color:var(--navy);
 }
 
-/* On a card the tick becomes a badge over the image rather than an inline
-   marker, matching the design. */
+/* On a card the tick is a badge in the photo's bottom-right corner rather
+   than an inline marker. It lives inside .opt__media so the offsets are
+   against the image, not the card. */
 .opt--card .opt__tick{
   position:absolute;
   right:12px;
-  bottom:auto;
-  top:calc(56.25% - 34px);          /* just inside the image's lower edge */
+  bottom:12px;
   width:26px;height:26px;
-  background:var(--white);
-  border-color:rgba(0,0,0,.12);
+  border:0;
+  background:var(--yellow);
   box-shadow:0 2px 8px rgba(0,0,0,.18);
   z-index:2;
+  /* Only the chosen card carries a badge in the design; the others show a
+     clean photo. */
+  opacity:0;
+  transform:scale(.7);
+  transition:opacity .18s ease, transform .18s cubic-bezier(.22,.8,.3,1);
+}
+/* The mark inside is a plain white dot, not a tick. The shared TICK svg is
+   still in the markup for the text-only questions, so it is hidden here
+   rather than removed. */
+.opt--card .opt__tick svg{display:none}
+.opt--card .opt__tick::after{
+  content:"";
+  width:9px;height:9px;border-radius:50%;
+  background:#fff;
 }
 .opt--card input:checked + .opt__box .opt__tick{
-  background:var(--yellow);
-  border-color:var(--yellow);
+  opacity:1;
+  transform:scale(1);
 }
-.opt--card input:checked + .opt__box .opt__tick svg{color:#fff}
 
 @media (max-width:640px){
   .quiz-options--cards{grid-template-columns:1fr}
   .opt--card .opt__media{aspect-ratio:16/9}
-  .opt--card .opt__tick{top:calc(50% - 30px)}
 }
 @media (prefers-reduced-motion:reduce){
   .opt--card .opt__media img{transition:none}
@@ -1613,3 +1637,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   letter-spacing:.14em;text-transform:uppercase;
 }
 .foot-top .foot-links a:hover{color:#fff}
+
+@media (prefers-reduced-motion:reduce){
+  .opt--card .opt__tick{transition:none}
+}

@@ -130,9 +130,14 @@
       var id = 'q-' + q.id + '-' + i;
       /* alt is empty on purpose: the label beneath already names the option,
          so describing the photo would only repeat it to a screen reader. */
+      /* On card options the tick sits inside the media wrapper, bottom-right
+         of the photo as in the design. Positioning it against the whole card
+         instead puts it halfway down, because a percentage offset resolves
+         against the card's height, not the image's. */
       var media = o.img
         ? '<span class="opt__media">' +
             '<img src="' + esc(o.img) + '" data-ph="' + esc(o.img) + '" alt="" loading="lazy">' +
+            '<span class="opt__tick">' + TICK + '</span>' +
           '</span>'
         : '';
       return '' +
@@ -141,7 +146,7 @@
             (sel === i ? ' checked' : '') + '>' +
           '<label class="opt__box" for="' + id + '">' +
             media +
-            '<span class="opt__tick">' + TICK + '</span>' +
+            (o.img ? '' : '<span class="opt__tick">' + TICK + '</span>') +
             '<span class="opt__label">' + esc(o.label) + '</span>' +
           '</label>' +
         '</div>';
