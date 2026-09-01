@@ -9,14 +9,35 @@ that serves static files). No build step.
 
 ## Deploying changes
 
-The Vercel project is connected to the GitHub repo, so **pushing to `main` deploys to
-production automatically** — usually live within ~10 seconds:
+`git push` writes to **two** repositories at once. `origin` carries two push URLs, so
+one command keeps both in sync:
+
+| Repo | Role |
+|---|---|
+| `Devliamwiseo/sebastian-newby-landing` | Canonical. **Vercel deploys from this one.** |
+| `Jmbazira/sebastian-newby-landing` | Personal mirror. Same commits, not the deploy source. |
+
+Fetch comes from `Devliamwiseo` only — that is the source of truth. `personal` also
+exists as a separate remote if you ever need to push there alone.
+
+Vercel is connected to the canonical repo, so **pushing to `main` deploys to production
+automatically** — usually live within ~10 seconds:
 
 ```bash
 git add -A
 git commit -m "your message"
 git push
 ```
+
+Two things that fail quietly here, both worth knowing:
+
+- **Pushing does not prove deploying.** If Vercel's git connection is ever pointed at
+  the wrong repo, pushes succeed and the site simply stops updating, with nothing
+  reporting a problem. After any change to the Vercel/GitHub link, push something
+  trivial and confirm a deployment appears with a current timestamp.
+- **The mirror needs access.** `Devliamwiseo` is a collaborator on the personal repo.
+  Revoke that and pushes to the mirror fail while the canonical one succeeds, so the
+  two drift apart silently.
 
 To deploy without going through git, run `npx vercel deploy --prod` from this directory.
 
