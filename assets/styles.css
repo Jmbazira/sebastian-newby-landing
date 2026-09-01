@@ -332,9 +332,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .checks li{display:flex;gap:14px;align-items:flex-start}
 .checks .tick{
   flex:0 0 auto;width:20px;height:20px;border-radius:50%;
-  background:var(--navy);display:grid;place-items:center;margin-top:2px;
+  background:var(--yellow);display:grid;place-items:center;margin-top:2px;
 }
-.checks .tick svg{width:11px;height:11px;color:#fff}   /* white on navy, per the design */
+.checks .tick svg{width:11px;height:11px;color:#fff}   /* white on green, per the design */
 .checks span{font-size:.875rem;line-height:1.65;color:var(--ink-muted)}
 .checks--lg li{gap:16px}
 .checks--lg .tick{width:26px;height:26px}
@@ -359,46 +359,134 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 }
 
 /* Floating mockup collage */
-.collage{position:relative;aspect-ratio:1/.88;min-height:360px}
+/* ============================================================
+   COLLAGE — the product mockups beside the quiz pitch.
+
+   Everything inside scales from one font-size on .collage, so the whole
+   composition grows and shrinks as a unit rather than the cards keeping a
+   fixed type size and drifting apart from each other. Tune the clamp to
+   resize the lot.
+   ============================================================ */
+.collage{
+  position:relative;
+  aspect-ratio:1/.888;
+  min-height:360px;
+  /* Sized from the collage's OWN width, not the viewport. The element sits
+     in a grid column roughly a third of the viewport, so vw units made the
+     cards far too large for the space they actually occupy. */
+  container-type:inline-size;
+  overflow:visible;          /* cards deliberately bleed past the edges */
+}
 .card{
-  position:absolute;background:#fff;border-radius:10px;
-  box-shadow:0 18px 44px rgba(5,14,30,.34);
-  padding:13px 15px;color:var(--navy);
+  position:absolute;
+  background:#fff;
+  border-radius:.9em;
+  box-shadow:0 1.4em 3.2em rgba(5,14,30,.28);
+  padding:2.9em 2.3em;
+  color:var(--navy);
+  overflow:hidden;
+  /* Sized from the collage's width, not the viewport. Set here rather than
+     on .collage because an element cannot container-query itself. */
+  font-size:clamp(5px,1.3cqw,10px);
 }
-.card__kicker{font-size:.5rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
-.card__title{font-family:var(--font-display);font-weight:700;font-size:.8125rem;margin-top:5px}
-.card__line{height:1px;background:var(--line);margin:11px 0}
-.card__field{
-  border:1px solid var(--line);border-radius:5px;height:22px;margin-top:9px;
-  background:var(--cream);
+.card__kicker{
+  font-size:.86em;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--navy);
+  white-space:nowrap;
 }
-.card__q{font-size:.5rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-faint);margin-top:11px}
+.card__title{
+  font-family:var(--font-display);font-weight:700;
+  font-size:1.6em;line-height:1.2;margin-top:.9em;
+  color:var(--ink);white-space:nowrap;
+}
+.card__body{font-size:.95em;line-height:1.75;color:var(--ink-muted);margin-top:1.5em}
+.card--navy .card__body{color:rgba(255,255,255,.85)}
+
+.card__q{
+  white-space:nowrap;
+  font-size:.92em;font-weight:500;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-muted);margin-top:2em;
+}
+
+/* Progress bar on the qualification card. */
+.card__bar{height:.5em;border-radius:999px;background:var(--line);margin-top:1.9em;overflow:hidden}
+.card__bar i{display:block;height:100%;width:84%;background:var(--navy);border-radius:999px}
+
+/* Answer rows. The selected one takes a blue outline and a ringed check. */
+.card__opt{
+  display:flex;align-items:center;justify-content:space-between;gap:.8em;
+  border:1px solid var(--line);border-radius:.6em;
+  padding:1.25em 1.15em;margin-top:.9em;
+  font-size:1.15em;font-weight:600;color:var(--navy);
+  white-space:nowrap;
+}
+.card__opt--on{border:1.5px solid var(--navy);background:#F4F7FA}
+.card__opt i{
+  flex:0 0 auto;width:1.35em;height:1.35em;border-radius:50%;
+  border:1.5px solid #C9CFD6;
+}
+.card__opt--on i{
+  border-color:var(--navy);
+  background:var(--navy);
+  position:relative;
+}
+.card__opt--on i::after{
+  content:"";position:absolute;left:31%;top:16%;
+  width:26%;height:52%;
+  border:solid #fff;border-width:0 .14em .14em 0;
+  transform:rotate(42deg);
+}
+
 .card__btn{
-  margin-top:11px;border-radius:5px;padding:7px 0;text-align:center;
-  font-size:.5rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  margin-top:2.6em;border-radius:.5em;padding:1.6em 0;text-align:center;
+  font-size:.86em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
 }
-.card__btn--yellow{background:var(--yellow);color:var(--navy)}
-.card__btn--outline{border:1px solid var(--navy);color:var(--navy)}
-.card__row{display:flex;align-items:center;gap:9px;font-size:.6875rem;font-weight:600}
-.card__check{
-  flex:0 0 auto;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--navy);
-  display:grid;place-items:center;
-}
-.card__check svg{width:8px;height:8px;color:var(--navy)}
-.card--navy{background:var(--navy-soft);color:#fff;border:1px solid rgba(255,255,255,.1)}
-.card--navy .card__kicker{color:rgba(255,255,255,.5)}
-.card--dots{display:flex;gap:6px;padding:11px 13px;align-items:center}
+.card__btn--yellow{background:var(--yellow);color:#fff}
+.card__btn--outline{border:1.5px solid var(--navy);color:var(--navy)}
+
+/* Footer strip of the qualification card. */
+.card__foot{display:flex;align-items:center;justify-content:space-between;margin-top:3.2em}
+.card__dots{display:flex;gap:.45em}
+.card__dots span{width:1.5em;height:1.5em;border-radius:50%}
+.card__dots span:nth-child(1){background:var(--yellow)}
+.card__dots span:nth-child(2){background:var(--navy)}
+.card__dots span:nth-child(3){background:#E2E2E2}
+.card__count{font-size:.95em;color:var(--ink-muted)}
+
+.card--navy{background:var(--navy);color:#fff;border:0}
+.card--navy .card__kicker{color:rgba(255,255,255,.75)}
+.card--navy .card__title{color:#fff}
 .dot{width:11px;height:11px;border-radius:50%}
 .dot--y{background:var(--yellow)}
 .dot--n{background:var(--navy)}
 
 /* Collage positions (percentages so it scales) */
-.card-a{left:0;   top:17%; width:46%}
-.card-b{right:1%; top:0;   width:32%}
-.card-c{left:36%; top:39%; width:50%}
-.card-d{left:2%;  top:62%; width:36%}
-.card-e{right:0;  top:66%; width:38%}
-.card-f{left:42%; top:88%}
+/* Positions measured off the isolated collage export (2166x1924), so the
+   three small cards overlap the qualification card rather than sitting
+   clear of it. */
+/* Measured off the isolated export (2166x1924). Height is pinned rather than
+   left to the content, so the card keeps the design's proportions and its
+   footer strip clears the Pipeline card overlapping its left edge. */
+.card-a{
+  left:16%; top:10%; width:58%; min-height:75%;
+  transform:rotate(-2deg); padding:2.1em 2.2em;
+  display:flex; flex-direction:column;
+}
+.card-a .card__foot{
+  margin-top:auto; padding-top:1.6em;
+  border-top:1px solid var(--line);
+}
+/* The qualification card's heading is lighter than the three smaller cards'
+   in the design — it reads as a form label rather than a card title. */
+.card-a .card__title{font-weight:500; font-size:1.7em}
+
+.card-b{left:59%; top:2%;   width:30.5%}
+.card-d{left:2%;   top:39%; width:30%}
+.card-e{left:66%;  top:63%; width:32%}
+
+/* The qualification card sits behind the three that overlap it. */
+.card-a{z-index:1}
+.card-b,.card-d,.card-e{z-index:2}
 
 /* ============================================================
    10. FINAL CTA + FOOTER
@@ -407,11 +495,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .final h2{color:#fff;max-width:42ch;margin-inline:auto}
 .final .btn{margin-top:34px}
 
-.foot-top{background:var(--cream);padding:44px 0}
+.foot-top{background:var(--navy);padding:40px 0 34px}
 .foot-top__inner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
 .foot-brand{
-  font-family:var(--font-display);font-weight:700;font-size:1.5rem;
-  letter-spacing:.04em;text-transform:uppercase;color:var(--navy);
+  font-family:var(--font-display);font-weight:700;font-size:1.75rem;
+  letter-spacing:.04em;text-transform:uppercase;color:#fff;
 }
 .foot-links{display:flex;gap:30px;flex-wrap:wrap}
 .foot-links a{
@@ -420,8 +508,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 }
 .foot-links a:hover{color:var(--navy)}
 
-.foot-legal{background:var(--navy-deep);color:rgba(255,255,255,.42);padding:34px 0 30px}
-.foot-legal p{font-size:.625rem;line-height:1.95;max-width:96ch}
+.foot-legal{background:var(--navy);color:rgba(255,255,255,.52);padding:30px 0 28px}
+.foot-legal p{font-size:.625rem;line-height:1.95;max-width:none}
 .foot-legal__bottom{
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);
@@ -703,7 +791,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .final{padding:76px 0}
   .foot-top__inner{flex-direction:column;align-items:flex-start;gap:20px}
   .collage{aspect-ratio:1/1.02}
-  .card__kicker,.card__q,.card__btn{font-size:.4375rem}
 }
 @media (max-width:560px){
   /* Overlapping absolute cards don't survive this width — lay them out as a
@@ -715,7 +802,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .card{position:static;width:auto;padding:14px 16px}
   .card-c,.card-f{display:none}
   .card-a,.card-e{grid-column:1 / -1}
-  .card__kicker,.card__q,.card__btn{font-size:.5rem}
   .card__title{font-size:.8125rem}
   .card__field{height:26px}
 }
@@ -1513,3 +1599,17 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .opt--card .opt__media img{transition:none}
   .opt--card .opt__box:hover .opt__media img{transform:none}
 }
+
+
+/* Footer sits on the same blue as the final CTA above it, so the two are
+   separated by a hairline rather than a change of background. */
+.foot-top__inner{
+  border-top:1px solid rgba(255,255,255,.16);
+  padding-top:34px;
+}
+.foot-top .foot-links a{
+  color:rgba(255,255,255,.82);
+  font-size:.625rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.foot-top .foot-links a:hover{color:#fff}
