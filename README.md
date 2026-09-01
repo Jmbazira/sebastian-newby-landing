@@ -14,8 +14,14 @@ one command keeps both in sync:
 
 | Repo | Role |
 |---|---|
-| `Devliamwiseo/sebastian-newby-landing` | Canonical. **Vercel deploys from this one.** |
-| `Jmbazira/sebastian-newby-landing` | Personal mirror. Same commits, not the deploy source. |
+| `Devliamwiseo/sebastian-newby-landing` | Canonical — work account, the one to treat as the source. |
+| `Jmbazira/sebastian-newby-landing` | Personal mirror. **Vercel currently deploys from this one.** |
+
+Note the mismatch: the canonical repo is not yet the deploy source. It does not matter
+day to day, because one push writes to both and they always hold the same commit — but
+it means **the personal repo must not be archived or deleted** while Vercel points at
+it, or deploys stop while pushes keep succeeding. Rebinding Vercel to the canonical repo
+(Settings → Git → Disconnect, then Connect) removes that dependency when convenient.
 
 Fetch comes from `Devliamwiseo` only — that is the source of truth. `personal` also
 exists as a separate remote if you ever need to push there alone.
@@ -36,8 +42,9 @@ Two things that fail quietly here, both worth knowing:
   reporting a problem. After any change to the Vercel/GitHub link, push something
   trivial and confirm a deployment appears with a current timestamp.
 - **The mirror needs access.** `Devliamwiseo` is a collaborator on the personal repo.
-  Revoke that and pushes to the mirror fail while the canonical one succeeds, so the
-  two drift apart silently.
+  Revoke that and the push to the mirror errors while the canonical one succeeds — git
+  does report it, but it is easy to miss in the output and the two then drift apart.
+  While Vercel deploys from the mirror, that also stops deployments.
 
 To deploy without going through git, run `npx vercel deploy --prod` from this directory.
 
