@@ -607,8 +607,10 @@
         answers: goal ? { want: goal } : {}
       }).then(done, done);
 
+      /* Resolves even on a delivery failure, by design — the lead is our
+         problem to chase, not a reason to strand someone on the form. */
       function done() {
-        if (btn) { btn.textContent = 'You’re on the list'; btn.classList.add('is-done'); }
+        window.location.href = 'waitlist-confirmed.html';
       }
     });
   })();
