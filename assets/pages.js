@@ -553,37 +553,59 @@
     mount.appendChild(iframe);
     window.setTimeout(hideLoader, 8000);
 
-    /* --- TEMPORARY: what does the widget tell the parent? ----------------
-       GHL's redirect after booking carries no query string, so thank-you.html
-       has no way to know the slot and falls back to its email row. The widget
-       does post to the parent — it is iframe-resizer underneath, which is how
-       GHL's own script resizes it — but whether a booking-completed message
-       comes through that channel, and in what shape, is undocumented.
+    /* --- the slot, off the widget's own channel -------------------------
+       GHL's redirect to thank-you.html carries no query string, so the only
+       route to the appointment is the widget itself. It posts to the parent —
+       iframe-resizer underneath, which is how GHL's own script resizes it —
+       and of those messages two matter:
 
-       So: record everything it sends, minus the resize chatter, and read it
-       back on the confirmation page with ?debug=msg. One test booking then
-       says whether the slot is available to us and under which key.
+         ["msgsndr-booking-complete", {…}]      the booking landed
+         ["set-sticky-contacts","_ud","{…}"]    carries the appointment
 
-       Nothing here changes what the page shows. Remove this listener once the
-       real reader is written — or once it is settled that nothing arrives. */
+       Only the slot is kept. That same payload holds the lead's name, email,
+       phone and every quiz custom field, and none of that needs to cross
+       pages. Times arrive as the calendar's own wall clock — "Fri, Sep 11,
+       2026 9:00 AM", timezone "BST" — rather than as an instant, so they are
+       stored as sent and resolved on the confirmation page.
+
+       Event names are kept too, so thank-you.html?debug=msg can say what the
+       widget sent if a booking ever fails to come through. Names only, no
+       payloads. */
     window.addEventListener('message', function (e) {
       if (!GHL_ORIGIN.test(e.origin)) return;
 
-      var body = e.data;
-      if (typeof body === 'string') {
-        if (body.indexOf('[iFrame') === 0) return;        // resize chatter
-      } else {
-        try { body = JSON.stringify(body); } catch (x) { body = '[unserialisable]'; }
-      }
+      var seen = read('npf_ghl_events') || [];
+      seen.push(Array.isArray(e.data) ? String(e.data[0]) : typeof e.data);
+      write('npf_ghl_events', seen.slice(-60));
 
-      var seen = read('npf_ghl_messages') || [];
-      seen.push({
-        at: new Date().toISOString(),
-        origin: e.origin,
-        body: String(body).slice(0, 2000)
+      var appt = appointmentFrom(e.data);
+      if (!appt) return;
+
+      write('npf_booking', {
+        start_time: appt.start_time || '',
+        end_time:   appt.end_time || '',
+        timezone:   appt.timezone || '',
+        /* Fallbacks, used only if the wall clock will not parse. */
+        dateLabel:  appt.only_start_date || '',
+        time:       appt.only_start_time || ''
       });
-      write('npf_ghl_messages', seen.slice(-40));
     });
+
+    /* The contact blob rides as a JSON string inside the message array. */
+    function appointmentFrom(data) {
+      if (!Array.isArray(data) || data[0] !== 'set-sticky-contacts') return null;
+
+      for (var i = 1; i < data.length; i++) {
+        if (typeof data[i] !== 'string' || data[i].charAt(0) !== '{') continue;
+
+        var contact = null;
+        try { contact = JSON.parse(data[i]); } catch (x) { continue; }
+        if (contact && contact.appointment && contact.appointment.start_time) {
+          return contact.appointment;
+        }
+      }
+      return null;
+    }
 
     /* GHL's embed script listens for the iframe's postMessage and resizes it
        to fit, so the calendar is never internally clipped. Loaded only once a
@@ -664,9 +686,10 @@
 
   /* ============================================================
      TEMPORARY — thank-you.html?debug=msg
-     Prints whatever the booking widget posted to the parent during the
-     booking, so the slot can be read out of it. Pairs with the recorder in
-     the booking block above; both come out together.
+     Names the messages the widget posted during the booking, and shows the
+     slot that was read out of them. For diagnosing a booking that arrives
+     here without its details. Pairs with the recorder in the booking block
+     above; both come out together.
      ============================================================ */
   (function ghlMessageLog() {
     if (!/(^|[?&])debug=msg(&|$)/.test(window.location.search)) return;
@@ -674,15 +697,14 @@
     var host = document.querySelector('main');
     if (!host) return;
 
-    var seen = read('npf_ghl_messages') || [];
+    var seen = read('npf_ghl_events') || [];
     var box = document.createElement('pre');
     box.style.cssText =
       'margin:0;padding:18px 24px;background:#0E0E0E;color:#8FE3C0;' +
       'font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all';
-    box.textContent = seen.length
-      ? seen.map(function (m) { return m.at + '  ' + m.origin + '\n' + m.body; }).join('\n\n')
-      : 'Nothing recorded. Either the widget posted no message beyond the resize\n' +
-        'chatter, or the booking was made in a different tab from this one.';
+    box.textContent =
+      'widget messages\n  ' + (seen.length ? seen.join('\n  ') : '(none — was the booking made in this tab?)') +
+      '\n\nslot read\n  ' + JSON.stringify(read('npf_booking'), null, 2);
     host.insertBefore(box, host.firstChild);
   })();
 
@@ -696,18 +718,23 @@
     var b = read('npf_booking');
     if (!b) return;
 
-    /* GoHighLevel handles the booking and redirects here, so there is usually
-       no slot to echo: the date, time and calendar button stay hidden and the
-       email row stands in for them. If the GHL redirect is ever configured to
-       append booking details, put an ISO timestamp on b.start (or a prepared
-       string on b.dateLabel + b.time) and the rows below fill in. */
-    var start = b.start ? new Date(b.start) : null;
-    if (start && isNaN(start.getTime())) start = null;
-
     /* Everything is stated in UK time, as the design does: a slot read in the
        visitor's own zone is the wrong answer for a UK call, and near midnight
-       it would print the wrong day too. */
+       it would print the wrong day too. Declared before the first call below,
+       not after it — instantFrom reads both. */
     var UK = 'Europe/London';
+    var MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+
+    /* Two shapes reach this. booking.html stores the calendar's own wall clock
+       as the widget sent it, which has to be resolved against UK time before
+       it names an instant; b.start is an ISO timestamp, which is what a GHL
+       redirect would give us if it ever carried one. Someone can also land
+       here without having booked in this tab, and then neither is present and
+       the email row stands in. */
+    var start = b.start_time ? instantFrom(b.start_time)
+              : b.start      ? new Date(b.start)
+              : null;
+    if (start && isNaN(start.getTime())) start = null;
 
     var dateText = start
       ? start.toLocaleDateString('en-GB',
@@ -729,7 +756,41 @@
 
     /* Only a real start time can produce an invite, so a bare date label
        leaves the button hidden rather than downloading an empty event. */
-    if (start) addToCalendar(start);
+    if (start) addToCalendar(start, b.end_time ? instantFrom(b.end_time) : null);
+
+    /* "Fri, Sep 11, 2026 9:00 AM" — the calendar's wall clock — to the instant
+       it names. The visitor's browser could be in any zone, so the UK offset
+       for that date is looked up rather than assumed. */
+    function instantFrom(text) {
+      var m = /([a-z]{3})[a-z]*\s+(\d{1,2}),?\s+(\d{4})[,\s]+(\d{1,2}):(\d{2})\s*(am|pm)?/i
+        .exec(text || '');
+      if (!m) return null;
+
+      var month = MONTHS.indexOf(m[1].toLowerCase());
+      if (month < 0) return null;
+
+      var hour = Number(m[4]);
+      if (m[6]) {
+        hour = hour % 12;
+        if (/pm/i.test(m[6])) hour += 12;
+      }
+
+      var wall = Date.UTC(Number(m[3]), month, Number(m[2]), hour, Number(m[5]));
+      return new Date(wall - ukOffset(wall));
+    }
+
+    /* How far Europe/London sits from UTC at that moment: read the instant
+       back as London states it and take the difference. */
+    function ukOffset(ms) {
+      var got = {};
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone: UK, hour12: false,
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit'
+      }).formatToParts(new Date(ms)).forEach(function (part) { got[part.type] = part.value; });
+
+      return Date.UTC(+got.year, +got.month - 1, +got.day, +got.hour % 24, +got.minute) - ms;
+    }
 
     /* "2:30 PM (BST)" — 12-hour with the live zone abbreviation. */
     function clockTime(when) {
@@ -749,9 +810,13 @@
 
     /* Hands over a 30-minute .ics rather than linking one provider's
        calendar, so it works wherever the invite is opened. */
-    function addToCalendar(when) {
+    function addToCalendar(when, until) {
       var link = document.getElementById('bkCal');
       if (!link) return;
+
+      var finish = until && !isNaN(until.getTime())
+        ? until
+        : new Date(when.getTime() + 30 * 60000);
 
       var ics = [
         'BEGIN:VCALENDAR',
@@ -761,7 +826,7 @@
         'UID:' + when.getTime() + '@sebastiannewby',
         'DTSTAMP:' + utc(new Date()),
         'DTSTART:' + utc(when),
-        'DTEND:' + utc(new Date(when.getTime() + 30 * 60000)),
+        'DTEND:' + utc(finish),
         'SUMMARY:' + esc('Strategy Session with Sebastian\'s Team'),
         'DESCRIPTION:' + esc('30-minute video call. Joining details are in your confirmation email.'),
         'END:VEVENT',
