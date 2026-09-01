@@ -459,8 +459,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .nav--light{background:var(--nav-light);border-bottom:1px solid var(--line-soft)}
 .nav--light.is-stuck{box-shadow:0 4px 18px rgba(25,49,83,.09)}
 .nav--light .nav__logo{color:var(--navy)}
-.nav--light .nav__links a{color:var(--navy)}
-.nav--light .nav__links a:hover{color:#000}
+.nav--light .nav__links a{color:var(--ink)}
+.nav--light .nav__links a:hover{color:var(--navy)}
 .nav--light .nav__toggle{color:var(--navy)}
 .nav--light .nav__drawer{background:var(--white);border-top-color:var(--line-soft)}
 .nav--light .nav__drawer a{color:var(--navy);border-bottom-color:var(--line-soft)}
