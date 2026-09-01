@@ -572,7 +572,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 /* Navy intro band */
 .quiz-hero,.phero{background:var(--navy);padding:60px 0 66px;text-align:center}
 .quiz-hero .pill--hero,.phero .pill--hero{
-  background:var(--navy-pill);border-color:rgba(255,255,255,.2);
+  background:var(--navy-pill);border-color:rgba(255,255,255,.55);
   color:#fff;letter-spacing:.14em;
 }
 .quiz-hero h1,.phero h1{color:#fff;max-width:34ch;margin:26px auto 0;line-height:1.14}
@@ -1640,4 +1640,28 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 @media (prefers-reduced-motion:reduce){
   .opt--card .opt__tick{transition:none}
+}
+
+/* ============================================================
+   QUIZ HERO — no nav bar in the design; the mark sits centred in
+   the blue band, and the eyebrow is a fixed-width box rather than
+   one that hugs its text.
+   ============================================================ */
+.quiz-hero{padding-top:46px}
+.quiz-hero__mark{
+  display:block;
+  width:46px;
+  margin:0 auto 30px;
+  color:#fff;
+}
+.quiz-hero__mark svg{display:block;width:100%;height:auto}
+.quiz-hero .pill--hero{
+  display:flex;
+  justify-content:center;
+  width:100%;
+  max-width:528px;
+  margin-inline:auto;
+}
+@media (max-width:560px){
+  .quiz-hero__mark{width:38px;margin-bottom:22px}
 }
