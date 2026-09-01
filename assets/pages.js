@@ -566,17 +566,9 @@
        phone and every quiz custom field, and none of that needs to cross
        pages. Times arrive as the calendar's own wall clock — "Fri, Sep 11,
        2026 9:00 AM", timezone "BST" — rather than as an instant, so they are
-       stored as sent and resolved on the confirmation page.
-
-       Event names are kept too, so thank-you.html?debug=msg can say what the
-       widget sent if a booking ever fails to come through. Names only, no
-       payloads. */
+       stored as sent and resolved on the confirmation page. */
     window.addEventListener('message', function (e) {
       if (!GHL_ORIGIN.test(e.origin)) return;
-
-      var seen = read('npf_ghl_events') || [];
-      seen.push(Array.isArray(e.data) ? String(e.data[0]) : typeof e.data);
-      write('npf_ghl_events', seen.slice(-60));
 
       var appt = appointmentFrom(e.data);
       if (!appt) return;
@@ -682,30 +674,6 @@
     if (lead && lead.name) {
       host.textContent = 'You’re on the list, ' + lead.name + '.';
     }
-  })();
-
-  /* ============================================================
-     TEMPORARY — thank-you.html?debug=msg
-     Names the messages the widget posted during the booking, and shows the
-     slot that was read out of them. For diagnosing a booking that arrives
-     here without its details. Pairs with the recorder in the booking block
-     above; both come out together.
-     ============================================================ */
-  (function ghlMessageLog() {
-    if (!/(^|[?&])debug=msg(&|$)/.test(window.location.search)) return;
-
-    var host = document.querySelector('main');
-    if (!host) return;
-
-    var seen = read('npf_ghl_events') || [];
-    var box = document.createElement('pre');
-    box.style.cssText =
-      'margin:0;padding:18px 24px;background:#0E0E0E;color:#8FE3C0;' +
-      'font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all';
-    box.textContent =
-      'widget messages\n  ' + (seen.length ? seen.join('\n  ') : '(none — was the booking made in this tab?)') +
-      '\n\nslot read\n  ' + JSON.stringify(read('npf_booking'), null, 2);
-    host.insertBefore(box, host.firstChild);
   })();
 
   /* ============================================================
