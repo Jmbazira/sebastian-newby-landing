@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=57">
+<link rel="stylesheet" href="assets/styles.css?v=63">
 </head>
 <body class="quiz-page">
 
@@ -110,56 +110,56 @@
   </section>
 
   <!-- reserve your place -->
-  <section class="band band-navy-soft" id="reserve">
+  <section class="reserve" id="reserve">
     <div class="wrap">
-      <div class="band__head">
-        <span class="pill pill--gold">Exclusive access</span>
-        <h2 class="h3" id="waitlistGreeting">You’re on the list.</h2>
-        <p>We’ll email you the moment the first tools are ready. Here’s what you’ve just secured early access to.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- what's coming next -->
-  <section class="band band-white">
-    <div class="wrap">
-      <div class="band__head">
-        <h2 class="h3">What's Coming Next</h2>
-        <p>A clear path from waitlist to launch.</p>
-      </div>
-      <ol class="timeline">
-        <li class="tl tl--done">
-          <span class="tl__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 7"/></svg></span>
-          <div class="tl__body"><h3>Waitlist</h3><p>Join now to secure your place in line.</p></div>
-        </li>
-        <li class="tl">
-          <span class="tl__dot">2</span>
-          <div class="tl__body"><h3>Early Access</h3><p>Get invited to try new products before the public launch.</p></div>
-        </li>
-        <li class="tl">
-          <span class="tl__dot">3</span>
-          <div class="tl__body"><h3>Exclusive Resources</h3><p>Unlock premium guides, templates, and calculators.</p></div>
-        </li>
-        <li class="tl">
-          <span class="tl__dot">4</span>
-          <div class="tl__body"><h3>Strategy Session Eligibility</h3><p>We'll notify you when you're ready for a strategy call.</p></div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- gold closing block -->
-  <section class="band band-gold">
-    <div class="wrap">
-      <h2 class="h3">Be First In Line</h2>
-      <p style="max-width:60ch;margin:16px auto 0;font-size:.9375rem;line-height:1.8">
-        We're building new products to help investors like you move forward with confidence.
-        Join the waitlist and we'll let you know the moment they're available.
+      <span class="pill pill--amber"><i aria-hidden="true"></i>Limited spaces available</span>
+      <h2 class="h2" id="waitlistGreeting">Reserve Your Place</h2>
+      <p class="reserve__sub">
+        Join the waitlist today and we&rsquo;ll let you know as soon as new resources,
+        products and opportunities become available.
       </p>
-      <p style="margin-top:30px"><a class="btn btn--navy" href="#reserve">Join the priority waitlist</a></p>
-      <a class="gold-link" href="index.html#training">Browse Free Resources →</a>
+
+      <div class="reserve__card">
+        <form id="reserveForm" novalidate>
+          <div class="field" id="r-name">
+            <label for="rName">Full Name</label>
+            <input id="rName" name="name" type="text" placeholder="e.g. James"
+                   autocomplete="name" required>
+            <p class="field__err">Please enter your name.</p>
+          </div>
+
+          <div class="field" id="r-email">
+            <label for="rEmail">Email Address</label>
+            <input id="rEmail" name="email" type="email" placeholder="e.g. james@example.com"
+                   autocomplete="email" inputmode="email" required>
+            <p class="field__err">Please enter a valid email address.</p>
+          </div>
+
+
+          <div class="field" id="r-goal">
+            <label for="rGoal">Primary Investment Goal</label>
+            <select id="rGoal" name="goal">
+              <option value="">Select your primary goal</option>
+              <option value="WANT_EXEC">Someone to structure and finance a deal I bring</option>
+              <option value="WANT_PIPELINE">Deals brought to me, pre-assessed</option>
+              <option value="WANT_REVIEW">A verdict on one specific deal</option>
+              <option value="WANT_SOURCING">Learning to find and package deals</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn--yellow btn--block" id="reserveBtn">
+            Join the waitlist
+          </button>
+
+          <p class="reserve__note">
+            No spam. No cost. Unsubscribe anytime. We deeply respect your privacy.
+          </p>
+        </form>
+      </div>
     </div>
   </section>
+
+
 </main>
 
 <!-- ============================== FOOTER ============================== -->
@@ -186,7 +186,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=57"></script>
-<script src="assets/pages.js?v=57"></script>
+<script src="assets/site.js?v=63"></script>
+<script src="assets/pages.js?v=63"></script>
 </body>
 </html>

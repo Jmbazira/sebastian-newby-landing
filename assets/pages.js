@@ -571,8 +571,51 @@
   })();
 
   /* ============================================================
-     WAITLIST — the form moved inline to result.html, so this page is now
-     the post-submit destination. Nothing to wire beyond greeting the lead.
+     WAITLIST — "Reserve Your Place". Goes through the same sendLead hook
+     as every other capture, so nothing bypasses /api/lead.
+     ============================================================ */
+  (function reserve() {
+    var form = document.getElementById('reserveForm');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var ok = true;
+      ok = check('r-name',  val('rName').length > 1) && ok;
+      ok = check('r-email', isEmail(val('rEmail'))) && ok;
+      if (!ok) {
+        var bad = form.querySelector('.field--err input');
+        if (bad) bad.focus();
+        return;
+      }
+
+      var btn = document.getElementById('reserveBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'One moment…'; }
+
+      var goal = val('rGoal');
+      write('npf_lead', { name: val('rName'), email: val('rEmail') });
+
+      /* qualified:false — anyone reaching the waitlist is Not Ready by
+         definition, and the field is required by the webhook. */
+      /* No phone on this form, by design. validate() treats it as optional
+         so the lead still reaches GHL — email alone is enough to dedupe on. */
+      sendLead('waitlist', {
+        name: val('rName'),
+        email: val('rEmail'),
+        qualified: false,
+        answers: goal ? { want: goal } : {}
+      }).then(done, done);
+
+      function done() {
+        if (btn) { btn.textContent = 'You’re on the list'; btn.classList.add('is-done'); }
+      }
+    });
+  })();
+
+  /* ============================================================
+     WAITLIST GREETING — kept for links that still land here after a
+     capture elsewhere in the funnel.
      ============================================================ */
   (function waitlist() {
     var host = document.getElementById('waitlistGreeting');

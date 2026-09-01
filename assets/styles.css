@@ -506,7 +506,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .final h2{color:#fff;max-width:42ch;margin-inline:auto}
 .final .btn{margin-top:34px}
 
-.foot-top{background:var(--navy);padding:40px 0 34px}
+.foot-top{background:var(--navy);padding:0}
 .foot-top__inner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
 .foot-brand{
   font-family:var(--font-display);font-weight:700;font-size:1.75rem;
@@ -519,11 +519,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 }
 .foot-links a:hover{color:var(--navy)}
 
-.foot-legal{background:var(--navy);color:rgba(255,255,255,.52);padding:30px 0 28px}
+.foot-legal{background:var(--navy);color:rgba(255,255,255,.52);padding:0 0 48px}
 .foot-legal p{font-size:.625rem;line-height:1.95;max-width:none}
 .foot-legal__bottom{
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);
+  margin-top:26px;
   font-size:.5625rem;letter-spacing:.1em;text-transform:uppercase;
 }
 
@@ -1629,7 +1629,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
    separated by a hairline rather than a change of background. */
 .foot-top__inner{
   border-top:1px solid rgba(255,255,255,.16);
-  padding-top:34px;
+  padding-top:56px;
+  padding-bottom:66px;
 }
 .foot-top .foot-links a{
   color:rgba(255,255,255,.82);
@@ -1734,4 +1735,57 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .cards--2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 @media (max-width:760px){
   .cards--2{grid-template-columns:1fr}
+}
+
+/* ============================================================
+   WAITLIST — "Reserve Your Place" block
+   ============================================================ */
+.reserve{background:var(--navy);padding:88px 0 96px;text-align:center}
+.reserve .h2{color:#fff;margin:22px 0 0}
+.reserve__sub{
+  color:rgba(255,255,255,.78);
+  font-size:1rem;line-height:1.8;
+  max-width:58ch;margin:18px auto 0;
+}
+.reserve__card{
+  background:var(--white);
+  border-radius:18px;
+  padding:44px 46px 38px;
+  max-width:640px;
+  margin:44px auto 0;
+  text-align:left;
+  box-shadow:0 26px 60px rgba(0,40,70,.22);
+}
+.reserve__card .field + .field{margin-top:22px}
+.reserve__card .btn{margin-top:30px}
+.reserve__note{
+  margin-top:18px;text-align:center;
+  font-size:.8125rem;color:var(--ink-muted);
+}
+/* Amber eyebrow with the leading dot, per the design. */
+.pill--amber{
+  border:1.5px solid var(--amber);
+  color:var(--amber);
+  background:transparent;
+  border-radius:999px;
+  gap:.6em;
+}
+.pill--amber i{
+  width:5px;height:5px;border-radius:50%;
+  background:currentColor;display:inline-block;
+}
+
+/* The ghost button's outline was near-invisible at .14 alpha. */
+.btn--ghost{border-color:rgba(255,255,255,.55)}
+.btn--ghost:hover{border-color:#fff;color:#fff}
+
+@media (max-width:600px){
+  .reserve{padding:64px 0 70px}
+  .reserve__card{padding:30px 24px 28px;margin-top:32px;border-radius:14px}
+}
+
+/* Divider between the wordmark row and the legal block, per the design. */
+.foot-legal > .wrap{
+  border-top:1px solid rgba(255,255,255,.16);
+  padding-top:44px;
 }
