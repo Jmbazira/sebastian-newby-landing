@@ -1665,3 +1665,73 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media (max-width:560px){
   .quiz-hero__mark{width:38px;margin-bottom:22px}
 }
+
+/* ============================================================
+   BOOKING PAGE — design leads with a blue hero and a single white
+   card, rather than a navy panel beside the calendar.
+   ============================================================ */
+/* One white card holding two columns: the GoHighLevel calendar on the left,
+   the details form on the right, as in the design. */
+.booking-layout--single{
+  display:block;
+  padding-top:38px;
+  padding-bottom:16px;
+}
+.booking-layout--single .booking-calendar-section{
+  order:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:34px;
+  align-items:start;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:30px;
+  box-shadow:var(--shadow-sm);
+}
+.booking-layout--single .booking-embed-wrap{margin:0;order:1}
+.booking-layout--single .capture-step{order:2;margin:0}
+.booking-layout--single .capture-step__head{margin-top:0}
+
+/* Details saved — the form stays beside the calendar rather than vanishing,
+   so the button reports the result instead. */
+.capture-step.is-done{opacity:.72}
+.btn.is-done{background:var(--line);color:var(--ink-muted);cursor:default}
+
+@media (max-width:900px){
+  .booking-layout--single .booking-calendar-section{
+    grid-template-columns:1fr;
+    gap:26px;
+    padding:20px;
+  }
+  /* Form first on a phone: the embed is tall, and details are the quicker win. */
+  .booking-layout--single .capture-step{order:1}
+  .booking-layout--single .booking-embed-wrap{order:2}
+}
+
+/* Smaller variant of the hero eyebrow — the booking page's is a compact
+   capsule rather than the quiz's full-width box. */
+.pill--hero-sm{
+  display:inline-flex;
+  max-width:none;
+  width:auto;
+  border-radius:999px;
+  padding:7px 16px;
+  font-size:.5625rem;
+}
+.quiz-hero .pill--hero-sm{display:inline-flex;max-width:none;width:auto}
+
+/* Outlined blue eyebrow used on the light bands. */
+.pill--outline-blue{
+  border:1px solid var(--navy);
+  color:var(--navy);
+  background:transparent;
+  border-radius:999px;
+  font-size:.5625rem;
+}
+
+/* Two-up process cards. */
+.cards--2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media (max-width:760px){
+  .cards--2{grid-template-columns:1fr}
+}

@@ -391,20 +391,24 @@
     var captureForm  = document.getElementById('captureForm');
     var calendarStep = document.getElementById('calendarStep');
 
-    /* Details are taken BEFORE the calendar so the contact exists in GHL even
-       if they never pick a slot, and so GHL's own booking form arrives
-       prefilled. Steps are shown one at a time rather than stacked, so each
-       still fits a phone screen without scrolling. */
+    /* Calendar and details sit side by side, per the design, rather than as
+       two sequential steps. Consequence worth knowing: the order is no longer
+       enforced, so someone can book without ever submitting the details form.
+       They are still captured by GHL's own form inside the embed — what is
+       lost is the contact existing BEFORE they touch the calendar, which is
+       what let Sequence B chase people who abandon at the time-picker. */
     function showCalendar() {
-      if (captureStep) captureStep.hidden = true;
       if (calendarStep) calendarStep.hidden = false;
       initCalendar();
     }
 
+    /* Both columns are visible from the start. */
+    showCalendar();
+
     if (captureForm) {
       var known = read('npf_lead');
       if (known && known.email && known.phone) {
-        showCalendar();                 // already captured — don't ask twice
+        markCaptured();                 // already captured — don't ask twice
       } else {
         captureForm.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -442,11 +446,21 @@
             readiness: quiz.readiness,
             qualified: quiz.qualified,
             answers: quiz.answers
-          }).then(showCalendar, showCalendar);   // never trap them on a failure
+          }).then(markCaptured, markCaptured);   // never trap them on a failure
         });
       }
-    } else {
-      initCalendar();                   // no capture markup — behave as before
+    }
+
+    /* Details saved. The form stays visible — it sits beside the calendar
+       now — so the button reports the result instead of the step vanishing. */
+    function markCaptured() {
+      var btn = document.getElementById('captureBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Details saved';
+        btn.classList.add('is-done');
+      }
+      if (captureStep) captureStep.classList.add('is-done');
     }
 
     function initCalendar() {

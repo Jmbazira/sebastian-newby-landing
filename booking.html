@@ -13,23 +13,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=52">
+<link rel="stylesheet" href="assets/styles.css?v=56">
 </head>
 <body class="quiz-page">
 
 <!-- ============================== NAV ============================== -->
-<header class="nav nav--minimal" id="nav">
-  <div class="wrap nav__inner">
-    <a class="nav__logo" href="index.html" aria-label="Sebastian Newby — home">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M27 4H13.5C10.4 4 8 6.2 8 9s2.4 5 5.5 5H19L5 28h13.5c3.1 0 5.5-2.2 5.5-5s-2.4-5-5.5-5H13L27 4z"
-              fill="currentColor"/>
-      </svg>
-      <span>Sebastian Newby</span>
-    </a>
-  </div>
-</header>
-
 <main>
   <!--
     Booking layout.
@@ -42,19 +30,23 @@
     calendar in its own column on the right. Nothing is demoted where there
     is room for both.
   -->
-  <div class="booking-layout wrap">
-
-    <!-- MOBILE ONLY — dynamic qualification banner (~88px) -->
-    <div class="booking-mobile-banner">
-      <h2>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 7"/></svg>
-        You qualify &mdash; pick a time below
-      </h2>
-      <!-- Badges injected by assets/pages.js from the same answers that drive
-           the full tick list. Empty for direct booking links. -->
+  <!-- BLUE HERO — the design leads with the instruction rather than a
+       congratulations panel beside the calendar. -->
+  <section class="quiz-hero">
+    <div class="wrap">
+      <span class="pill pill--hero pill--hero-sm">Book your session</span>
+      <h1 class="h1">Select Your Strategy Call Time</h1>
+      <p class="quiz-hero__sub">
+        Choose a date and time that works for you. Your 30-minute session will be with
+        one of Sebastian&rsquo;s senior investment strategists.
+      </p>
+      <!-- Badges injected by assets/pages.js from the quiz answers. Empty for
+           direct booking links. -->
       <div class="booking-pills" id="mobileQualificationPills"></div>
     </div>
+  </section>
+
+  <div class="booking-layout booking-layout--single wrap">
 
     <!-- CALENDAR COLUMN -->
     <section class="booking-calendar-section" aria-label="Book your call">
@@ -72,8 +64,8 @@
       -->
       <div class="capture-step" id="captureStep">
         <form id="captureForm" novalidate>
-          <h2 class="capture-step__head">Where should we send the confirmation?</h2>
-          <p class="capture-step__sub">Then pick your slot on the next screen.</p>
+          <h2 class="capture-step__head">Your Details</h2>
+          <p class="capture-step__sub">Please provide your information so we can prepare for your call.</p>
 
           <div class="field" id="c-name">
             <label for="cName">Full Name</label>
@@ -95,7 +87,7 @@
           </div>
 
           <button type="submit" class="btn btn--yellow btn--block" id="captureBtn">
-            Continue to choose a time
+            Save my details
           </button>
 
           <p class="consent">
@@ -107,7 +99,7 @@
       </div>
 
       <!-- STEP 2 — the calendar, prefilled from step 1 -->
-      <div class="booking-embed-wrap" id="calendarStep" hidden>
+      <div class="booking-embed-wrap" id="calendarStep">
         <!-- Skeleton stands in until Calendly reports it has rendered, so the
              page never shows a blank white box. -->
         <div class="booking-skeleton" id="bookingLoader" aria-hidden="true">
@@ -135,27 +127,6 @@
       </div>
     </section>
 
-    <!-- DESKTOP LEFT / MOBILE BELOW THE CALENDAR — full reassurance -->
-    <aside class="booking-reassurance-panel">
-      <div class="booking-reassurance-panel__inner">
-        <span class="pill pill--gold">Book your session</span>
-        <h1 class="h3">Congratulations, you qualify &mdash; let&rsquo;s book a call.</h1>
-        <p class="booking-reassurance-panel__sub">
-          Pick a slot &mdash; it takes about thirty seconds.
-        </p>
-
-        <!-- Qualification moment. Populated by assets/pages.js from the quiz
-             answers — outcome-aware, and each tick only appears when the
-             underlying answer supports it. -->
-        <div id="qualPanel"></div>
-
-        <p class="booking-credentials">
-          <span>22 years in property finance</span>
-          <span>FCA authorised</span>
-          <span>&pound;500m+ arranged</span>
-        </p>
-      </div>
-    </aside>
 
   </div>
 
@@ -163,23 +134,16 @@
   <section class="band band--tight" style="background:var(--cream)">
     <div class="wrap">
       <div class="band__head">
-        <span class="pill pill--soft">Process</span>
+        <span class="pill pill--outline-blue">Process</span>
         <h2 class="h3">What Happens After You Book</h2>
       </div>
-      <div class="cards cards--3">
+      <div class="cards cards--2">
         <article class="fcard">
           <span class="isq isq--yellow">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
           </span>
           <h3>Confirmation Email</h3>
           <p>You'll receive an email with your call details and calendar invite within minutes.</p>
-        </article>
-        <article class="fcard">
-          <span class="isq isq--yellow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6a1 1 0 011 1v1H8V4a1 1 0 011-1z"/><path d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-2"/></svg>
-          </span>
-          <h3>Pre-Call Brief</h3>
-          <p>We'll send a short questionnaire to help us prepare your personalised strategy.</p>
         </article>
         <article class="fcard">
           <span class="isq isq--yellow">
@@ -254,7 +218,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=52"></script>
-<script src="assets/pages.js?v=52"></script>
+<script src="assets/site.js?v=56"></script>
+<script src="assets/pages.js?v=56"></script>
 </body>
 </html>
