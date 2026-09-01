@@ -457,7 +457,7 @@
       var btn = document.getElementById('captureBtn');
       if (btn) {
         btn.disabled = true;
-        btn.textContent = 'Details saved';
+        btn.textContent = 'Details saved — now pick your time';
         btn.classList.add('is-done');
       }
       if (captureStep) captureStep.classList.add('is-done');
