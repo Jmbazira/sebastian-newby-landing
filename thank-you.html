@@ -13,94 +13,94 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=64">
+<link rel="stylesheet" href="assets/styles.css?v=66">
 </head>
-<body class="quiz-page">
-
-<!-- ============================== NAV ============================== -->
-<header class="nav nav--minimal" id="nav">
-  <div class="wrap nav__inner">
-    <a class="nav__logo" href="index.html" aria-label="Sebastian Newby — home">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M27 4H13.5C10.4 4 8 6.2 8 9s2.4 5 5.5 5H19L5 28h13.5c3.1 0 5.5-2.2 5.5-5s-2.4-5-5.5-5H13L27 4z"
-              fill="currentColor"/>
-      </svg>
-      <span>Sebastian Newby</span>
-    </a>
-  </div>
-</header>
+<!--
+  BOOKING CONFIRMATION. The design runs a roomier rhythm than the rest of the
+  funnel — 120px bands, one heading size throughout — so `booked` scopes those
+  overrides to this page instead of moving the shared components.
+-->
+<body class="quiz-page booked">
 
 <main>
-  <section class="phero">
+  <!-- ============================== HERO ============================== -->
+  <!-- No nav here, as on the other post-quiz pages: nothing should pull
+       someone off the page between booking and reading the prep notes. -->
+  <section class="phero phero--booked">
     <div class="wrap">
-      <span class="hero-tick">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 7"/></svg>
+      <span class="hero-tick" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg>
       </span>
-      <h1 class="h2">You're Booked.</h1>
+      <h1 class="h2">You&rsquo;re Booked.</h1>
       <p class="phero__sub">
         Your strategy session has been confirmed. Check your inbox for a calendar invite
         and preparation details.
       </p>
 
-      <!-- Details come from the booking just made; falls back if opened directly -->
       <div class="confirm-card">
         <h2>Strategy Session with Sebastian&rsquo;s Team</h2>
         <div class="confirm-card__rows">
           <!--
             GoHighLevel owns the booking and redirects here without passing the
-            slot, so the date is NOT known to this page. This row stays hidden
-            unless something populates it — showing "date to be confirmed"
-            after someone has just picked a time reads as a failed booking.
+            slot, so the date and time are NOT known to this page. Those two
+            rows and the calendar button stay hidden unless something populates
+            them — a date placeholder after someone has just picked a time
+            reads as a failed booking — and the email row below stands in.
 
             If the GHL redirect is ever configured to append booking details,
-            put an ISO timestamp on npf_booking.start and pages.js will fill
-            this in and unhide it.
+            put an ISO timestamp on npf_booking.start and pages.js fills all
+            three in and hides the fallback.
           -->
           <div id="bkWhen" hidden>
-            <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <span class="isq isq--cream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
             <span id="bkDate"></span>
           </div>
-          <div>
-            <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></span>
+          <div id="bkWhenTime" hidden>
+            <span class="isq isq--cream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span id="bkTime"></span>
+          </div>
+          <div id="bkFallback">
+            <span class="isq isq--cream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></span>
             <span>Confirmation and calendar invite sent to your email</span>
           </div>
           <div>
-            <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <span>30 minutes</span>
+            <span class="isq isq--cream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M8 3v3.2a2 2 0 0 0 .6 1.4L12 11l3.4-3.4a2 2 0 0 0 .6-1.4V3M8 21v-3.2a2 2 0 0 1 .6-1.4L12 13l3.4 3.4a2 2 0 0 1 .6 1.4V21"/></svg></span>
+            <span>30 Minutes</span>
           </div>
           <div>
-            <span class="isq isq--soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>
-            <span>Video call</span>
+            <span class="isq isq--cream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>
+            <span>Video Call</span>
           </div>
         </div>
-        <p class="confirm-card__note">
-          Can&rsquo;t find it? Check your spam folder, or reply to the confirmation
-          email and we&rsquo;ll sort it.
-        </p>
+
+        <!-- href is written by pages.js as an .ics data URL once the slot is
+             known. Hidden until then: a calendar button that cannot say when
+             the call is would download an empty invite. -->
+        <a class="btn btn--yellow btn--block" id="bkCal" href="#" download="strategy-session.ics" hidden>Add to calendar</a>
       </div>
     </div>
   </section>
 
-  <!-- how to prepare -->
+  <!-- ============================ HOW TO PREPARE ============================ -->
   <section class="band" style="background:var(--cream)">
     <div class="wrap">
       <div class="band__head band__head--left">
-        <p class="eyebrow" style="color:var(--navy)">Before your call</p>
-        <h2 class="h3">How To Prepare</h2>
+        <p class="eyebrow">Before your call</p>
+        <h2 class="h2">How To Prepare</h2>
       </div>
       <div class="cards cards--3">
         <article class="fcard">
-          <span class="isq isq--soft isq--num">1</span>
+          <span class="isq isq--cream isq--num">1</span>
           <h3>Review Your Goals</h3>
           <p>Think about your investment objectives, target returns, and preferred property types.</p>
         </article>
         <article class="fcard">
-          <span class="isq isq--soft isq--num">2</span>
+          <span class="isq isq--cream isq--num">2</span>
           <h3>Gather Your Numbers</h3>
           <p>Have your available capital, current portfolio details, and any deal specifics ready.</p>
         </article>
         <article class="fcard">
-          <span class="isq isq--soft isq--num">3</span>
+          <span class="isq isq--cream isq--num">3</span>
           <h3>Prepare Questions</h3>
           <p>Write down any questions about financing, deal structure, or next steps.</p>
         </article>
@@ -108,101 +108,38 @@
     </div>
   </section>
 
-  <!-- what happens next -->
+  <!-- ============================= NEXT STEPS ============================= -->
   <section class="band band-white">
     <div class="wrap duo">
       <div>
-        <h2 class="h3">What Happens Next</h2>
+        <h2 class="h2">The <br class="lg-break">Next Steps</h2>
         <p>
-          We want to ensure you get the absolute most out of your 30-minute session. Here is
-          what to expect in the coming hours as we lead up to our call.
+          We want your 30 minutes with us to actually count, so here&rsquo;s everything
+          that happens between now and then.
         </p>
       </div>
       <ol class="numbered">
-        <li><b>1</b><span>Check your email for the calendar invite and questionnaire link</span></li>
-        <li><b>2</b><span>Complete the short pre-call questionnaire so we can prepare</span></li>
-        <li><b>3</b><span>Join the video call at your scheduled time</span></li>
-        <li><b>4</b><span>Receive your personalised strategy and action plan</span></li>
+        <li><b>1</b><span>Check your email (and spam folder, just in case) for the calendar invite.</span></li>
+        <li><b>2</b><span>Join the video call at your scheduled time</span></li>
+        <li><b>3</b><span>Receive your personalised strategy and action plan</span></li>
       </ol>
     </div>
   </section>
 
-
-  <!-- ==================== POST-BOOKING VIDEO SERIES ==================== -->
-  <!--
-    Each .vcard__player takes a data-video-url. assets/pages.js swaps the poster
-    for an iframe as soon as one is set, so this ships before anything is filmed.
-    Works with Livid, YouTube, Vimeo or Wistia embed URLs.
-  -->
-  <section class="band band-white">
-    <div class="wrap">
-      <div class="band__head band__head--left">
-        <p class="eyebrow" style="color:var(--navy)">Before we speak</p>
-        <h2 class="h3">Watch These First</h2>
-        <p>Three short videos that answer the questions most investors bring to the call —
-           so we can spend our thirty minutes on your deal instead of the basics.</p>
-      </div>
-      <div class="video-series-grid">
-        <article class="vcard">
-          <div class="vcard__player" data-video-url="">
-            <div class="vcard__poster">
-              <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-              <p class="vcard__soon">Recording soon</p>
-            </div>
-          </div>
-          <div class="vcard__body">
-            <h3>What happens on your strategy call</h3>
-            <p>How the thirty minutes runs, what we cover, and what you will leave with.</p>
-          </div>
-        </article>
-        <article class="vcard">
-          <div class="vcard__player" data-video-url="">
-            <div class="vcard__poster">
-              <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-              <p class="vcard__soon">Recording soon</p>
-            </div>
-          </div>
-          <div class="vcard__body">
-            <h3>How we structure BRR deals</h3>
-            <p>The bridge, the refurb and the refinance — and where the capital comes back out.</p>
-          </div>
-        </article>
-        <article class="vcard">
-          <div class="vcard__player" data-video-url="">
-            <div class="vcard__poster">
-              <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-              <p class="vcard__soon">Recording soon</p>
-            </div>
-          </div>
-          <div class="vcard__body">
-            <h3>What lenders actually look at</h3>
-            <p>Income, credit and valuation: the three things that decide whether the exit works.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- explore while you wait -->
+  <!-- ========================= EXPLORE WHILE YOU WAIT ========================= -->
   <section class="band band-navy-soft">
     <div class="wrap">
-      <p class="eyebrow" style="color:var(--yellow)">Make the most of your time</p>
-      <h2 class="h3" style="color:#fff;margin:14px 0 38px">Explore While You Wait</h2>
-      <div class="cards cards--3">
+      <h2 class="h2 explore__head">Explore While You Wait</h2>
+      <div class="cards cards--2">
         <article class="ecard">
-          <h3>Watch the Free Training</h3>
+          <h3>Re-watch the Free Training</h3>
           <p>Learn how BRR deals are structured and financed.</p>
-          <a class="btn btn--yellow btn--sm" href="index.html#watch">Watch now</a>
+          <a class="btn btn--yellow btn--sm" href="index.html#watch">Re-watch now</a>
         </article>
         <article class="ecard">
           <h3>Read Case Studies</h3>
           <p>See real investor success stories and completed deals.</p>
           <a class="btn btn--yellow btn--sm" href="index.html#cases">View cases</a>
-        </article>
-        <article class="ecard">
-          <h3>Take the Quiz</h3>
-          <p>Discover your investor profile and recommended strategy.</p>
-          <a class="btn btn--yellow btn--sm" href="quiz.html">Start quiz</a>
         </article>
       </div>
     </div>
@@ -210,30 +147,37 @@
 </main>
 
 <!-- ============================== FOOTER ============================== -->
-<footer class="foot-legal">
-  <div class="wrap">
-    <p class="foot-legal__brand">Sebastian Newby</p>
-    <nav class="foot-links" aria-label="Footer">
-      <a href="/privacy-policy">Privacy Policy</a>
-      <a href="/terms-of-service">Terms of Service</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <p>
-      New Property Finance (NPF) is FCA-authorised. NPF arranges bridging and BTL finance as a
-      regulated activity. Sebastian’s deal analysis and strategy services are separate from NPF’s
-      regulated finance activities. Deals shown are real client examples used for educational
-      purposes only. Property investment involves risk. Past results are not indicative of future
-      performance. Individual circumstances vary. Your property may be repossessed if you do not
-      keep up repayments on a mortgage or any other debt secured on it.
-    </p>
-    <div class="foot-legal__bottom">
-      <span>© 2026 Sebastian Newby / NPF. All rights reserved.</span>
-      <a href="index.html">Back to home</a>
+<footer>
+  <div class="foot-top">
+    <div class="wrap foot-top__inner">
+      <p class="foot-brand foot-brand--caps">Sebastian Newby</p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms-of-service">Terms of Service</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="foot-legal">
+    <div class="wrap">
+      <p>
+        Sebastian Newby provides property deal analysis and strategy services. Deals shown are real
+        client examples used for educational purposes only. Property investment involves risk. Past
+        results are not indicative of future performance. Individual circumstances vary.
+      </p>
+      <p>
+        This site is not part of the Facebook website or Facebook, Inc. Additionally, this site
+        is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc.
+      </p>
+      <div class="foot-legal__bottom">
+        <span>© 2026 Sebastian Newby / All rights reserved.</span>
+      </div>
     </div>
   </div>
 </footer>
 
-<script src="assets/site.js?v=64"></script>
-<script src="assets/pages.js?v=64"></script>
+<script src="assets/site.js?v=66"></script>
+<script src="assets/pages.js?v=66"></script>
 </body>
 </html>

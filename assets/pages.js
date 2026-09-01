@@ -383,6 +383,8 @@
       '</div>';
   })();
 
+  var GHL_ORIGIN = /^https:\/\/([a-z0-9-]+\.)*(leadconnectorhq\.com|msgsndr\.com)$/;
+
   (function booking() {
     var mount = document.getElementById('bookingMount');
     if (!mount) return;
@@ -551,6 +553,38 @@
     mount.appendChild(iframe);
     window.setTimeout(hideLoader, 8000);
 
+    /* --- TEMPORARY: what does the widget tell the parent? ----------------
+       GHL's redirect after booking carries no query string, so thank-you.html
+       has no way to know the slot and falls back to its email row. The widget
+       does post to the parent — it is iframe-resizer underneath, which is how
+       GHL's own script resizes it — but whether a booking-completed message
+       comes through that channel, and in what shape, is undocumented.
+
+       So: record everything it sends, minus the resize chatter, and read it
+       back on the confirmation page with ?debug=msg. One test booking then
+       says whether the slot is available to us and under which key.
+
+       Nothing here changes what the page shows. Remove this listener once the
+       real reader is written — or once it is settled that nothing arrives. */
+    window.addEventListener('message', function (e) {
+      if (!GHL_ORIGIN.test(e.origin)) return;
+
+      var body = e.data;
+      if (typeof body === 'string') {
+        if (body.indexOf('[iFrame') === 0) return;        // resize chatter
+      } else {
+        try { body = JSON.stringify(body); } catch (x) { body = '[unserialisable]'; }
+      }
+
+      var seen = read('npf_ghl_messages') || [];
+      seen.push({
+        at: new Date().toISOString(),
+        origin: e.origin,
+        body: String(body).slice(0, 2000)
+      });
+      write('npf_ghl_messages', seen.slice(-40));
+    });
+
     /* GHL's embed script listens for the iframe's postMessage and resizes it
        to fit, so the calendar is never internally clipped. Loaded only once a
        URL exists — nothing third-party loads on an unconfigured page. */
@@ -629,25 +663,33 @@
   })();
 
   /* ============================================================
-     THANK-YOU — booking summary + the video series
+     TEMPORARY — thank-you.html?debug=msg
+     Prints whatever the booking widget posted to the parent during the
+     booking, so the slot can be read out of it. Pairs with the recorder in
+     the booking block above; both come out together.
+     ============================================================ */
+  (function ghlMessageLog() {
+    if (!/(^|[?&])debug=msg(&|$)/.test(window.location.search)) return;
+
+    var host = document.querySelector('main');
+    if (!host) return;
+
+    var seen = read('npf_ghl_messages') || [];
+    var box = document.createElement('pre');
+    box.style.cssText =
+      'margin:0;padding:18px 24px;background:#0E0E0E;color:#8FE3C0;' +
+      'font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all';
+    box.textContent = seen.length
+      ? seen.map(function (m) { return m.at + '  ' + m.origin + '\n' + m.body; }).join('\n\n')
+      : 'Nothing recorded. Either the widget posted no message beyond the resize\n' +
+        'chatter, or the booking was made in a different tab from this one.';
+    host.insertBefore(box, host.firstChild);
+  })();
+
+  /* ============================================================
+     THANK-YOU — the booking summary card
      ============================================================ */
   (function thankyou() {
-    /* Video slots: swap the poster for an iframe once a URL is set. */
-    Array.prototype.forEach.call(
-      document.querySelectorAll('.vcard__player[data-video-url]'),
-      function (slot) {
-        var src = (slot.getAttribute('data-video-url') || '').trim();
-        if (!src) return;                       // keep the "recording soon" poster
-        var iframe = document.createElement('iframe');
-        iframe.src = src;
-        iframe.title = (slot.parentElement.querySelector('h3') || {}).textContent || 'Video';
-        iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
-        iframe.setAttribute('allowfullscreen', '');
-        slot.innerHTML = '';
-        slot.appendChild(iframe);
-      }
-    );
-
     var dateEl = document.getElementById('bkDate');
     if (!dateEl) return;
 
@@ -655,25 +697,86 @@
     if (!b) return;
 
     /* GoHighLevel handles the booking and redirects here, so there is usually
-       no slot to echo — the fallback copy stands. If the GHL redirect is ever
-       configured to append booking details, put an ISO timestamp on b.start
-       (or a prepared string on b.dateLabel) and this renders it. */
-    var when = document.getElementById('bkWhen');
-    var start = b.start || null;
-    if (start || b.dateLabel) { if (when) when.hidden = false; }
-    if (start) {
-      var d = new Date(start);
-      dateEl.textContent = d.toLocaleDateString('en-GB',
-        { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      var t = document.getElementById('bkTime');
-      if (t) {
-        t.textContent = d.toLocaleTimeString('en-GB',
-          { hour: 'numeric', minute: '2-digit' }) + ' (UK time)';
+       no slot to echo: the date, time and calendar button stay hidden and the
+       email row stands in for them. If the GHL redirect is ever configured to
+       append booking details, put an ISO timestamp on b.start (or a prepared
+       string on b.dateLabel + b.time) and the rows below fill in. */
+    var start = b.start ? new Date(b.start) : null;
+    if (start && isNaN(start.getTime())) start = null;
+
+    /* Everything is stated in UK time, as the design does: a slot read in the
+       visitor's own zone is the wrong answer for a UK call, and near midnight
+       it would print the wrong day too. */
+    var UK = 'Europe/London';
+
+    var dateText = start
+      ? start.toLocaleDateString('en-GB',
+          { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: UK })
+      : (b.dateLabel || '');
+    if (!dateText) return;
+
+    dateEl.textContent = dateText;
+    reveal('bkWhen', true);
+    reveal('bkFallback', false);
+
+    var timeText = start
+      ? clockTime(start)
+      : (b.time ? b.time + ' (UK time)' : '');
+    if (timeText) {
+      document.getElementById('bkTime').textContent = timeText;
+      reveal('bkWhenTime', true);
+    }
+
+    /* Only a real start time can produce an invite, so a bare date label
+       leaves the button hidden rather than downloading an empty event. */
+    if (start) addToCalendar(start);
+
+    /* "2:30 PM (BST)" — 12-hour with the live zone abbreviation. */
+    function clockTime(when) {
+      var clock = when.toLocaleTimeString('en-GB',
+        { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: UK });
+      var zone = when.toLocaleTimeString('en-GB',
+        { timeZone: UK, timeZoneName: 'short' }).split(' ').pop();
+      return clock.replace(/\s*(am|pm)$/i, function (m, meridiem) {
+        return ' ' + meridiem.toUpperCase();
+      }) + ' (' + zone + ')';
+    }
+
+    function reveal(id, on) {
+      var node = document.getElementById(id);
+      if (node) node.hidden = !on;
+    }
+
+    /* Hands over a 30-minute .ics rather than linking one provider's
+       calendar, so it works wherever the invite is opened. */
+    function addToCalendar(when) {
+      var link = document.getElementById('bkCal');
+      if (!link) return;
+
+      var ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Sebastian Newby//Strategy Session//EN',
+        'BEGIN:VEVENT',
+        'UID:' + when.getTime() + '@sebastiannewby',
+        'DTSTAMP:' + utc(new Date()),
+        'DTSTART:' + utc(when),
+        'DTEND:' + utc(new Date(when.getTime() + 30 * 60000)),
+        'SUMMARY:' + esc('Strategy Session with Sebastian\'s Team'),
+        'DESCRIPTION:' + esc('30-minute video call. Joining details are in your confirmation email.'),
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      link.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+      link.hidden = false;
+
+      function utc(d) {
+        return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
       }
-    } else if (b.dateLabel) {
-      dateEl.textContent = b.dateLabel;
-      var t2 = document.getElementById('bkTime');
-      if (t2 && b.time) t2.textContent = b.time + ' (UK time)';
+      function esc(text) {
+        return text.replace(/([,;\\])/g, '\\$1');
+      }
     }
   })();
 })();

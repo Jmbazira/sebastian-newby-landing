@@ -71,6 +71,9 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 img,svg,video{display:block;max-width:100%}
+/* A class selector outranks the UA's [hidden] rule, so any component that
+   sets its own display would otherwise ignore the attribute. */
+[hidden]{display:none!important}
 img{height:auto}
 h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:0}
 p{margin:0}
@@ -521,6 +524,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 .foot-legal{background:var(--navy);color:rgba(255,255,255,.52);padding:0 0 48px}
 .foot-legal p{font-size:.625rem;line-height:1.95;max-width:none}
+/* The rule that used to sit above the legal copy carried the gap between
+   the two paragraphs with it; this replaces it in the newer footer. */
+.foot-legal p + p{margin-top:22px}
 .foot-legal__bottom{
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   margin-top:26px;
@@ -726,7 +732,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media (min-width:761px){
   .foot-legal__brand{float:left}
   .foot-legal .foot-links{justify-content:flex-end;padding-top:8px}
-  .foot-legal > .wrap > p:not(.foot-legal__brand){clear:both;padding-top:26px;border-top:1px solid rgba(255,255,255,.1)}
+  /* Only the older footer, the one with the wordmark inside the legal block,
+     takes a rule above its copy — the .foot-top footer draws its own. */
+  .foot-legal__brand ~ p{clear:both;padding-top:26px;border-top:1px solid rgba(255,255,255,.1)}
 }
 
 @media (max-width:760px){
@@ -835,6 +843,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   --green:      var(--yellow);
   --green-soft: #E7F8F1;
   --soft:       #EDEFF4;   /* grey pill / icon tint */
+  /* The design still sets some copy in the old dark navy rather than in
+     --ink (#1A1C1C): the confirmation rows and the "Next Steps" block. */
+  --ink-navy:   #193153;
 }
 
 /* --- section bands --- */
@@ -869,6 +880,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .isq svg{width:20px;height:20px}
 .isq--yellow{background:var(--yellow-soft);color:var(--navy)}
 .isq--soft{background:var(--soft);color:var(--navy)}
+/* Warm tile behind the confirmation and prep icons. The design samples
+   #FAF6F3; --cream-alt is a point off it, so no near-duplicate token. */
+.isq--cream{background:var(--cream-alt);color:var(--navy)}
 .isq--green{background:var(--green-soft);color:var(--green)}
 .isq--num{font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--navy)}
 
@@ -1068,54 +1082,64 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .tl__body p{font-size:.875rem;color:var(--ink-muted)}
 
 /* --- numbered list (thank-you) --- */
-.numbered{display:flex;flex-direction:column;gap:22px}
-.numbered li{display:flex;gap:16px;align-items:flex-start}
+.numbered{display:flex;flex-direction:column;gap:24px}
+.numbered li{display:flex;gap:25px;align-items:center}
 .numbered b{
-  width:36px;height:36px;border-radius:50%;background:var(--yellow);
-  color:var(--navy);flex:0 0 auto;
+  width:48px;height:48px;border-radius:50%;background:var(--yellow);
+  color:#fff;flex:0 0 auto;
   display:grid;place-items:center;
-  font-family:var(--font-display);font-weight:700;font-size:.875rem;
+  font-family:var(--font-display);font-weight:700;font-size:1rem;
 }
-.numbered span{font-size:.9375rem;line-height:1.65;color:var(--navy);padding-top:7px}
+.numbered span{font-size:1.0625rem;line-height:1.5;color:var(--ink-navy)}
 
 /* --- two-column head + content --- */
-.duo{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
-.duo h2{color:var(--navy);margin-bottom:16px}
-.duo p{font-size:.9375rem;line-height:1.8;color:var(--ink-muted)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.duo h2{color:var(--ink-navy);margin-bottom:22px}
+.duo p{font-size:1.0625rem;line-height:1.65;color:var(--ink-navy)}
 
 /* --- session detail rows (thank-you) --- */
 .confirm-card{
-  background:var(--white);border-radius:var(--radius-lg);
-  max-width:520px;margin:40px auto 0;padding:32px 34px;
-  box-shadow:0 24px 60px rgba(0,0,0,.28);text-align:left;
+  background:var(--white);border-radius:16px;
+  max-width:612px;margin:64px auto 0;padding:34px 40px 40px;
+  box-shadow:0 24px 60px rgba(0,0,0,.18);text-align:left;
 }
-.confirm-card h2{font-size:1.125rem;color:var(--navy)}
+.confirm-card h2{font-size:1.375rem;color:var(--navy)}
 .confirm-card__rows{
-  margin:20px 0;padding:20px 0;
-  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  margin:26px 0 0;padding:32px 0 0;
+  border-top:1px solid var(--line-soft);
   display:flex;flex-direction:column;gap:16px;
 }
+/* The closing rule belongs to the calendar button. With no slot to add the
+   button is hidden, and the card should end after the last row rather than
+   on a stray line. */
+.confirm-card:has(.btn--block:not([hidden])) .confirm-card__rows{
+  padding-bottom:32px;border-bottom:1px solid var(--line-soft);
+}
 .confirm-card__rows div{display:flex;align-items:center;gap:14px}
-.confirm-card__rows .isq{width:34px;height:34px;border-radius:9px}
+/* Round tiles on the confirmation rows, square ones on the prep cards —
+   that difference is in the design, not an oversight. */
+.confirm-card__rows .isq{width:32px;height:32px;border-radius:50%;color:var(--ink-navy)}
 .confirm-card__rows .isq svg{width:16px;height:16px}
-.confirm-card__rows span{font-size:.9375rem;color:var(--navy)}
+.confirm-card__rows span{font-size:1.0625rem;color:var(--ink-navy)}
+.confirm-card .btn--block{margin-top:32px;border-radius:6px;padding:16px 26px;font-size:.8125rem}
 
-/* big tick in the thank-you hero */
+/* Big tick in the thank-you hero. The glow was still the old yellow; it
+   now follows the accent so the halo sits in the circle's own hue. */
 .hero-tick{
-  width:74px;height:74px;border-radius:50%;background:var(--yellow);
-  display:grid;place-items:center;margin:0 auto 26px;
-  box-shadow:0 0 44px rgba(220,210,50,.34);
+  width:80px;height:80px;border-radius:50%;background:var(--yellow);
+  display:grid;place-items:center;margin:0 auto;
+  box-shadow:0 10px 26px rgba(16,185,129,.30);
 }
-.hero-tick svg{width:34px;height:34px;color:var(--navy)}
+.hero-tick svg{width:36px;height:36px;color:var(--navy)}
 
-/* --- explore cards (navy) --- */
+/* --- explore cards (white, on the blue band) --- */
 .ecard{
-  border:1px solid rgba(255,255,255,.13);border-radius:var(--radius);
-  padding:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;
+  background:var(--white);border-radius:8px;
+  padding:32px;display:flex;flex-direction:column;align-items:flex-start;
 }
-.ecard h3{font-size:1.0625rem;color:var(--yellow)}
-.ecard p{font-size:.875rem;line-height:1.7;color:rgba(255,255,255,.7)}
-.ecard .btn{margin-top:6px}
+.ecard h3{font-size:1.375rem;color:var(--navy)}
+.ecard p{font-size:.9375rem;line-height:1.7;color:var(--ink);margin-top:14px}
+.ecard .btn{margin-top:22px;padding:13px 22px;font-size:.75rem}
 
 /* --- gold block link --- */
 .gold-link{
@@ -1146,7 +1170,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 /* ============================================================
    16. FUNNEL CHROME & LAYOUTS
-   Minimal header, split-screen result, Calendly embed, video series.
+   Minimal header, split-screen result, Calendly embed.
    ============================================================ */
 
 /* --- logo-only header used by every page inside the funnel --- */
@@ -1232,38 +1256,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   background:rgba(25,49,83,.08);padding:2px 6px;border-radius:4px;
 }
 
-/* --- post-booking video series --- */
-.video-series-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.vcard{
-  background:var(--white);border:1px solid var(--line-soft);
-  border-radius:var(--radius);overflow:hidden;
-  display:flex;flex-direction:column;
-  box-shadow:0 2px 10px rgba(25,49,83,.04);
-}
-.vcard__player{
-  position:relative;aspect-ratio:16/9;background:#0D1A30;
-}
-.vcard__player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vcard__poster{
-  position:absolute;inset:0;display:grid;place-items:center;
-  background:linear-gradient(160deg,var(--navy-soft),var(--navy-deep));
-}
-.vcard__poster span{
-  width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);
-  display:grid;place-items:center;
-}
-.vcard__poster svg{width:18px;height:18px;margin-left:3px;color:var(--navy)}
-.vcard__soon{
-  position:absolute;bottom:12px;left:12px;
-  font-size:.5625rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:rgba(255,255,255,.62);
-}
-.vcard__body{padding:20px 20px 22px}
-.vcard__body h3{font-size:1rem;color:var(--navy);line-height:1.35}
-.vcard__body p{font-size:.8125rem;line-height:1.7;color:var(--ink-muted);margin-top:8px}
-
 @media (max-width:980px){
-  .video-series-grid{grid-template-columns:1fr}
   .split-result{grid-template-columns:1fr}
   .split-result__capture{border-left:0;border-top:1px solid var(--line-soft)}
   .booking-embed{min-height:640px}
@@ -1834,4 +1827,46 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media (max-width:860px){
   .ncards{grid-template-columns:1fr}
   .confirm{padding:64px 0 72px}
+}
+
+/* ============================================================
+   BOOKING CONFIRMATION (thank-you.html)
+   This page's design runs a roomier rhythm than the rest of the
+   funnel — 120px bands, and one heading size from the hero down to
+   the last section — so it is scoped to `.booked` rather than
+   pushed into the shared band and type scales.
+   ============================================================ */
+.phero--booked{padding:120px 0}
+.booked .band{padding:120px 0}
+.booked .cards{gap:24px}
+
+/* Hero and section headings are the same size in the design. */
+.booked .h2{font-size:clamp(1.9rem,4.3vw,3.5rem)}
+.booked .phero__sub{font-size:1.1875rem;line-height:1.7;max-width:51ch}
+
+.booked .band__head{margin-bottom:56px}
+.booked .band__head h2{margin:18px 0 0}
+.booked .band__head .eyebrow{color:var(--navy)}
+/* The design sets this paragraph narrow, three lines under the heading. */
+.booked .duo p{max-width:35ch}
+
+/* Left-aligned white heading over the two explore cards. */
+.explore__head{color:#fff;margin:0 0 56px}
+
+.booked .fcard{border-radius:12px;padding:32px;gap:16px}
+.booked .fcard h3{font-size:1.375rem}
+.booked .fcard p{font-size:.9375rem;line-height:1.6;color:var(--ink)}
+.booked .isq--num{width:48px;height:48px;border-radius:8px;font-size:1.0625rem}
+
+@media (max-width:980px){
+  .phero--booked{padding:80px 0}
+  .booked .band{padding:80px 0}
+}
+@media (max-width:640px){
+  .phero--booked{padding:48px 0 56px}
+  .booked .band{padding:56px 0}
+  .booked .band__head{margin-bottom:34px}
+  .booked .explore__head{margin-bottom:34px}
+  .booked .numbered li{gap:18px}
+  .booked .numbered b{width:40px;height:40px}
 }
