@@ -8,27 +8,21 @@
 <meta name="theme-color" content="#0066B2">
 <meta name="robots" content="noindex">
 
-<link rel="icon" href="assets/favicon.svg?v=68" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=69" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/styles.css?v=68">
+<link rel="stylesheet" href="assets/styles.css?v=69">
 </head>
 <body class="quiz-page">
 
 <!-- ============================== NAV ============================== -->
 <main>
   <!--
-    Booking layout.
-
-    Mobile (<=979px): a compact banner then the calendar, so the first thing
-    on screen is the thing they have to do. The full reassurance panel is
-    ordered BELOW the calendar for anyone who hesitates and scrolls.
-
-    Desktop (>=980px): 4fr/6fr split — reassurance sticky on the left, the
-    calendar in its own column on the right. Nothing is demoted where there
-    is room for both.
+    One thing on this page: the calendar. The details form that used to sit
+    beside it has gone — GHL's own booking form collects name, email and
+    phone when a slot is picked, so asking first was asking twice.
   -->
   <!-- BLUE HERO — the design leads with the instruction rather than a
        congratulations panel beside the calendar. -->
@@ -40,66 +34,14 @@
         Choose a date and time that works for you. Your 30-minute session will be with
         one of Sebastian&rsquo;s senior investment strategists.
       </p>
-      <!-- Badges injected by assets/pages.js from the quiz answers. Empty for
-           direct booking links. -->
-      <div class="booking-pills" id="mobileQualificationPills"></div>
     </div>
   </section>
 
   <div class="booking-layout booking-layout--single wrap">
 
-    <!-- CALENDAR COLUMN -->
     <section class="booking-calendar-section" aria-label="Book your call">
 
-      <!--
-        STEP 1 — details, before the calendar.
-
-        Capturing first means the contact reaches GoHighLevel before they touch
-        the calendar, so a lead who abandons at the time-picker is still
-        reachable. It also prefills GHL's own booking form, so nobody types the
-        same details twice.
-
-        Shown one step at a time rather than stacked above the calendar, so
-        each step still fits a phone screen without scrolling.
-      -->
-      <div class="capture-step" id="captureStep">
-        <form id="captureForm" novalidate>
-          <h2 class="capture-step__head">Your Details</h2>
-          <p class="capture-step__sub">Please provide your information so we can prepare for your call.</p>
-
-          <div class="field" id="c-name">
-            <label for="cName">Full Name</label>
-            <input id="cName" name="name" type="text" placeholder="e.g. James Whitfield"
-                   autocomplete="name" required>
-            <p class="field__err">Please enter your name.</p>
-          </div>
-          <div class="field" id="c-email">
-            <label for="cEmail">Email Address</label>
-            <input id="cEmail" name="email" type="email" placeholder="e.g. james@example.com"
-                   autocomplete="email" inputmode="email" required>
-            <p class="field__err">Please enter a valid email address.</p>
-          </div>
-          <div class="field" id="c-phone">
-            <label for="cPhone">Mobile Number</label>
-            <input id="cPhone" name="phone" type="tel" placeholder="e.g. 07700 900123"
-                   autocomplete="tel" inputmode="tel" required>
-            <p class="field__err">Please enter a valid mobile number.</p>
-          </div>
-
-          <button type="submit" class="btn btn--yellow btn--block" id="captureBtn">
-            Confirm my booking
-          </button>
-
-          <p class="consent">
-            We&rsquo;ll use these to confirm your call and send reminders by email and
-            SMS, plus occasional property finance guidance. Stop any time. See our
-            <a href="/privacy-policy">Privacy Policy</a>.
-          </p>
-        </form>
-      </div>
-
-      <!-- STEP 2 — the calendar, prefilled from step 1 -->
-      <div class="booking-embed-wrap" id="calendarStep">
+      <div class="booking-embed-wrap">
         <!-- Skeleton stands in until Calendly reports it has rendered, so the
              page never shows a blank white box. -->
         <div class="booking-skeleton" id="bookingLoader" aria-hidden="true">
@@ -123,7 +65,7 @@
         -->
         <div id="bookingMount"
              data-booking-url="https://api.leadconnectorhq.com/widget/booking/E1gxPVLTuwApV3jQltCE"
-             data-booking-height="720"></div>
+             data-booking-height="860"></div>
       </div>
     </section>
 
@@ -218,7 +160,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=68"></script>
-<script src="assets/pages.js?v=68"></script>
+<script src="assets/site.js?v=69"></script>
+<script src="assets/pages.js?v=69"></script>
 </body>
 </html>

@@ -274,35 +274,13 @@
     return ticks;
   }
 
-  /* Two short badges for the mobile banner. Priority order, capped at two so
-     the banner stays ~88px — capital first because it is the gate, then
-     whichever deal/finance fact is strongest. Each only appears when the
-     answer supports it, same rule as the full tick list. */
-  function qualificationBadges(quiz) {
-    var a = quiz.answers || {};
-    var out = [];
-
-    if (a.capital === 'HIGH') out.push('£50k+ verified');
-
-    if (a.deal === 'DEAL_LIVE')            out.push('Live deal');
-    else if (a.deal === 'DEAL_SOFT')       out.push('Deal found');
-    else if (a.deal === 'DEAL_NONE_DIFY')  out.push('Deal sourcing');
-
-    if (a.income === 'INCOME_OK')          out.push('Finance ready');
-    if (a.timeline === 'T_NOW')            out.push('Ready now');
-    else if (a.timeline === 'T_SOON')      out.push('Moving soon');
-
-    return out.slice(0, 2);
-  }
-
   /* ============================================================
      REBOOK — copy variants for rebook.html.
 
      The calendar itself needs nothing here: booking() below finds
-     #bookingMount, sees no #captureForm, and goes straight to
-     initCalendar(), which already reads name/email/phone from the query
-     string. This block only swaps the headline so the page acknowledges
-     WHY they are rebooking.
+     #bookingMount and mounts the embed, reading any name/email/phone off
+     the query string. This block only swaps the headline so the page
+     acknowledges WHY they are rebooking.
 
      ?reason=cancelled | noshow | anything else. Absent or unrecognised
      falls through to the neutral copy already in the HTML, so a
@@ -339,16 +317,6 @@
     set('rebookHead', copy.head);
     set('rebookSub', copy.sub);
     set('rebookLead', copy.lead);
-  })();
-
-  (function mobileBadges() {
-    var host = document.getElementById('mobileQualificationPills');
-    if (!host) return;
-    var quiz = read('npf_quiz');
-    if (!quiz || !quiz.qualified) return;      // direct booking link — no badges
-    host.innerHTML = qualificationBadges(quiz).map(function (b) {
-      return '<span>' + b.replace(/[<>&]/g, '') + '</span>';
-    }).join('');
   })();
 
   (function qualPanel() {
@@ -389,81 +357,14 @@
     var mount = document.getElementById('bookingMount');
     if (!mount) return;
 
-    var captureStep  = document.getElementById('captureStep');
-    var captureForm  = document.getElementById('captureForm');
-    var calendarStep = document.getElementById('calendarStep');
+    /* The details form that used to run before this has gone: GHL's own
+       booking form asks for name, email and phone when a slot is picked.
 
-    /* Calendar and details sit side by side, per the design, rather than as
-       two sequential steps. Consequence worth knowing: the order is no longer
-       enforced, so someone can book without ever submitting the details form.
-       They are still captured by GHL's own form inside the embed — what is
-       lost is the contact existing BEFORE they touch the calendar, which is
-       what let Sequence B chase people who abandon at the time-picker. */
-    function showCalendar() {
-      if (calendarStep) calendarStep.hidden = false;
-      initCalendar();
-    }
-
-    /* Both columns are visible from the start. */
-    showCalendar();
-
-    if (captureForm) {
-      var known = read('npf_lead');
-      if (known && known.email && known.phone) {
-        markCaptured();                 // already captured — don't ask twice
-      } else {
-        captureForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-
-          var ok = true;
-          ok = check('c-name',  val('cName').length > 1) && ok;
-          ok = check('c-email', isEmail(val('cEmail'))) && ok;
-          ok = check('c-phone', isPhone(val('cPhone'))) && ok;
-          if (!ok) {
-            var bad = captureForm.querySelector('.field--err input');
-            if (bad) bad.focus();
-            return;
-          }
-
-          var quiz = read('npf_quiz') || {};
-          var lead = {
-            name: val('cName'),
-            email: val('cEmail'),
-            phone: val('cPhone')
-          };
-          write('npf_lead', lead);
-
-          var btn = document.getElementById('captureBtn');
-          if (btn) { btn.disabled = true; btn.textContent = 'One moment…'; }
-
-          /* Fires before the booking exists, which is the point — this is the
-             record GHL needs in order to chase a lead who drops off at the
-             time-picker. */
-          sendLead('lead.created', {
-            name: lead.name,
-            email: lead.email,
-            phone: lead.phone,
-            outcome: quiz.outcome,
-            ruleFired: quiz.ruleFired,
-            readiness: quiz.readiness,
-            qualified: quiz.qualified,
-            answers: quiz.answers
-          }).then(markCaptured, markCaptured);   // never trap them on a failure
-        });
-      }
-    }
-
-    /* Details saved. The form stays visible — it sits beside the calendar
-       now — so the button reports the result instead of the step vanishing. */
-    function markCaptured() {
-      var btn = document.getElementById('captureBtn');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Details saved — now pick your time';
-        btn.classList.add('is-done');
-      }
-      if (captureStep) captureStep.classList.add('is-done');
-    }
+       Consequence worth knowing, and the reason the old form existed: no
+       contact now reaches GHL until a booking completes, so a lead who opens
+       the calendar and leaves without picking a slot is not reachable
+       afterwards. Sequence B chased exactly those people. */
+    initCalendar();
 
     function initCalendar() {
 

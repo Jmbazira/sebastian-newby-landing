@@ -1343,19 +1343,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .booking-mobile-banner h2 svg{
   width:14px;height:14px;flex:0 0 auto;color:var(--yellow);
 }
-.booking-pills{display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px;overflow:hidden}
-.booking-pills:empty{display:none}
-.booking-pills span{
-  display:inline-flex;align-items:center;gap:5px;
-  background:rgba(220,210,50,.14);
-  border:1px solid rgba(220,210,50,.42);
-  color:var(--yellow);
-  font-size:.625rem;font-weight:700;
-  letter-spacing:.05em;
-  padding:4px 9px;border-radius:999px;white-space:nowrap;
-}
-.booking-pills span::before{content:'✓';font-size:.625rem;line-height:1}
-
 /* --- calendar column --- */
 .booking-calendar-section{order:2;min-width:0}
 .booking-calendar-section .booking-embed-wrap{
@@ -1451,30 +1438,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 }
 
 /* --- capture step: details before the calendar --- */
-.capture-step{
-  background:var(--white);
-  border:1px solid rgba(236,231,223,.9);
-  border-radius:var(--radius-lg);
-  box-shadow:0 18px 50px rgba(25,49,83,.10);
-  padding:26px 26px 24px;
-}
-.capture-step__head{
-  font-family:var(--font-display);font-weight:700;
-  font-size:1.125rem;line-height:1.3;color:var(--navy);
-}
-.capture-step__sub{
-  font-size:.875rem;line-height:1.6;color:var(--ink-muted);margin-top:6px;
-}
-.capture-step .field:first-of-type{margin-top:16px}
-.capture-step .consent{margin-top:14px;text-align:left}
-
-@media (max-width:979px){
-  .capture-step{padding:20px 18px 18px}
-  .capture-step__head{font-size:1.0625rem}
-  .capture-step__sub{font-size:.8125rem}
-  .capture-step .field{margin-top:14px}
-}
-
 /* Reassurance line under the booking summary. */
 .confirm-card__note{
   font-size:.75rem;line-height:1.7;color:var(--ink-faint);
@@ -1664,43 +1627,42 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
    BOOKING PAGE — design leads with a blue hero and a single white
    card, rather than a navy panel beside the calendar.
    ============================================================ */
-/* One white card holding two columns: the GoHighLevel calendar on the left,
-   the details form on the right, as in the design. */
+/* The details form that used to sit beside the calendar has gone — GHL's own
+   booking form collects those details — so the calendar is the whole card.
+
+   Width is doing real work here. The widget has two layouts and swaps between
+   them at 1000px: above that it puts a near-empty "Qualified calls" panel down
+   the left and squeezes the date picker into what is left; below it, the same
+   details collapse into a slim strip along the top and the calendar and its
+   time slots take the full width. The second is the better use of the space,
+   so the card is held just under the switch rather than opened out to the
+   1180 text column. Wider would not help anyway — the widget caps itself at
+   about 1060 and centres, so the rest is white gutter. */
 .booking-layout--single{
   display:block;
   padding-top:38px;
-  padding-bottom:16px;
+  padding-bottom:56px;
 }
 .booking-layout--single .booking-calendar-section{
-  order:0;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:34px;
-  align-items:start;
-  background:var(--white);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:30px;
-  box-shadow:var(--shadow-sm);
+  max-width:960px;
+  margin-inline:auto;
 }
-.booking-layout--single .booking-embed-wrap{margin:0;order:1}
-.booking-layout--single .capture-step{order:2;margin:0}
-.booking-layout--single .capture-step__head{margin-top:0}
+/* No border of our own: the widget draws its own bordered card inside this
+   one, and two outlines a few pixels apart read as a mistake. The radius and
+   shadow stay, so it still sits on the page like the site's other cards.
 
-/* Details saved — the form stays beside the calendar rather than vanishing,
-   so the button reports the result instead. */
-.capture-step.is-done{opacity:.72}
-.btn.is-done{background:var(--line);color:var(--ink-muted);cursor:default}
+   The min-height is the stacked layout's own height. GHL's script parks the
+   iframe out of flow (position:absolute, left:-9999px) until the widget
+   reports ready, so without it the card collapses to nothing and then jumps
+   the page open. */
+.booking-layout--single .booking-embed-wrap{
+  margin:0;
+  border:0;
+  min-height:860px;
+}
 
 @media (max-width:900px){
-  .booking-layout--single .booking-calendar-section{
-    grid-template-columns:1fr;
-    gap:26px;
-    padding:20px;
-  }
-  /* Form first on a phone: the embed is tall, and details are the quicker win. */
-  .booking-layout--single .capture-step{order:1}
-  .booking-layout--single .booking-embed-wrap{order:2}
+  .booking-layout--single{padding-top:26px;padding-bottom:40px}
 }
 
 /* Smaller variant of the hero eyebrow — the booking page's is a compact
