@@ -86,6 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .wrap--narrow{max-width:var(--max-narrow)}
 .section{padding:96px 0}
 .section--tight{padding:72px 0}
+.section--split{padding:120px 0}
 .bg-navy{background:var(--navy);color:#fff}
 .bg-cream{background:var(--cream)}
 .bg-cream-alt{background:var(--cream-alt)}
@@ -321,40 +322,66 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 /* ============================================================
    8. SPLIT SECTIONS
    ============================================================ */
+/*
+   Measured off the two section exports (2888px wide = 1440 @2x) by matching
+   ink widths and baselines against reference renders of the same strings, so
+   the numbers below are the design's, not eyeballed. The two sections
+   deliberately differ: "This is for you if" has bigger ticks, tighter
+   line-height and real gaps between items; "In 10 minutes" has smaller ticks,
+   looser lines and no gap between items at all.
+*/
 .split{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:72px;align-items:center;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,558px);
+  gap:68px;align-items:center;
+  max-width:1197px;                       /* the design's container, 1149 inside the padding */
 }
+.split--flip{grid-template-columns:minmax(0,558px) minmax(0,1fr);gap:80px}
 .split--flip .split__text{order:2}
 .split--flip .split__media{order:1}
 .split__media{
-  background:var(--white);padding:10px;border-radius:var(--radius);
-  box-shadow:var(--shadow-sm);border:1px solid rgba(230,223,211,.7);
-  width:100%;max-width:540px;
+  background:var(--white);padding:16px;border-radius:8px;
+  box-shadow:var(--shadow-sm);
+  width:100%;max-width:558px;
   margin-left:auto;margin-right:0;        /* image hugs the outer edge */
 }
 .split--flip .split__media{margin-left:0;margin-right:auto}
-/* Two different crops in the design: "In 22 minutes" is square,
-   "This is for you if" is portrait. */
-.split__media .frame{aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:var(--cream-alt)}
-.split--flip .split__media .frame{aspect-ratio:2/3}
+/* Two different crops in the design: "In 10 minutes" is slightly portrait,
+   "This is for you if" slightly landscape. */
+.split__media .frame{aspect-ratio:1056/1170;overflow:hidden;background:var(--cream-alt)}
+.split--flip .split__media .frame{aspect-ratio:1056/1004}
 .split__media img{width:100%;height:100%;object-fit:cover}
-.split__text h2{margin-bottom:26px}
+
+/* 56px at the 1440 the design was drawn at, and navy — not ink. */
+.split__text h2{
+  font-size:clamp(2rem,3.9vw,3.5rem);
+  line-height:1.35;letter-spacing:-.02em;
+  color:var(--navy);
+  margin-bottom:18px;
+}
+.split--flip .split__text h2{margin-bottom:33px}
 
 /* Check lists */
-.checks{display:flex;flex-direction:column;gap:16px}
-.checks li{display:flex;gap:14px;align-items:flex-start}
+.checks{display:flex;flex-direction:column;gap:0}
+.checks li{display:flex;gap:12px;align-items:flex-start}
 .checks .tick{
-  flex:0 0 auto;width:20px;height:20px;border-radius:50%;
-  background:var(--yellow);display:grid;place-items:center;margin-top:2px;
+  flex:0 0 auto;width:21px;height:21px;border-radius:50%;
+  background:var(--yellow);display:grid;place-items:center;
+  margin-top:5px;                         /* sits against the first line, per the design */
 }
 .checks .tick svg{width:11px;height:11px;color:#fff}   /* white on green, per the design */
-.checks span{font-size:.875rem;line-height:1.65;color:var(--ink-muted)}
-.checks--lg li{gap:16px}
-.checks--lg .tick{width:26px;height:26px}
-.checks--lg .tick svg{width:13px;height:13px}
-.checks--lg span{font-size:.9375rem;color:var(--ink)}
-.split__text .btn{margin-top:34px}
+/* Hanken Grotesk 18/32 in #4A4734 — straight off the design's type panel. */
+.checks span{
+  font-family:'Hanken Grotesk',var(--font-body);
+  font-size:18px;line-height:32px;letter-spacing:0;color:#4A4734;
+}
+.checks--lg{gap:33px;max-width:474px}
+.checks--lg li{gap:24px}
+.checks--lg .tick{width:30px;height:30px;margin-top:4.5px}
+.checks--lg .tick svg{width:15px;height:15px}
+.checks--lg span{line-height:28px}
+
+.split__text .btn{margin-top:53px;padding:23.5px 50px;font-size:.8125rem;letter-spacing:.06em}
 
 /* ============================================================
    9. QUIZ / SOLUTION SECTION
@@ -780,6 +807,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .split__media,.split--flip .split__media{margin-inline:auto}
   .split__media .frame{aspect-ratio:1/1}
   .split--flip .split__media .frame{aspect-ratio:3/4}
+  .section--split{padding:76px 0}
+  .split__text .btn{margin-top:34px}
   .solution .pill-row{justify-content:flex-start}
   .collage{min-height:300px;max-width:520px}
   .hero__arrow{display:none}
