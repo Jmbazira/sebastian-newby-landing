@@ -1109,19 +1109,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   border-top:1px solid var(--line-soft);
   display:flex;flex-direction:column;gap:16px;
 }
-/* The closing rule belongs to the calendar button. With no slot to add the
-   button is hidden, and the card should end after the last row rather than
-   on a stray line. */
-.confirm-card:has(.btn--block:not([hidden])) .confirm-card__rows{
-  padding-bottom:32px;border-bottom:1px solid var(--line-soft);
-}
+/* Nothing follows the rows now the calendar button has gone, so the card
+   ends after the last one rather than on a rule with nothing under it. */
 .confirm-card__rows div{display:flex;align-items:center;gap:14px}
 /* Round tiles on the confirmation rows, square ones on the prep cards —
    that difference is in the design, not an oversight. */
 .confirm-card__rows .isq{width:32px;height:32px;border-radius:50%;color:var(--ink-navy)}
 .confirm-card__rows .isq svg{width:16px;height:16px}
 .confirm-card__rows span{font-size:1.0625rem;color:var(--ink-navy)}
-.confirm-card .btn--block{margin-top:32px;border-radius:6px;padding:16px 26px;font-size:.8125rem}
 
 /* Big tick in the thank-you hero. The glow was still the old yellow; it
    now follows the accent so the halo sits in the circle's own hue. */

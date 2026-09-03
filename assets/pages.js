@@ -476,7 +476,6 @@
 
       write('npf_booking', {
         start_time: appt.start_time || '',
-        end_time:   appt.end_time || '',
         timezone:   appt.timezone || '',
         /* Fallbacks, used only if the wall clock will not parse. */
         dateLabel:  appt.only_start_date || '',
@@ -623,10 +622,6 @@
       reveal('bkWhenTime', true);
     }
 
-    /* Only a real start time can produce an invite, so a bare date label
-       leaves the button hidden rather than downloading an empty event. */
-    if (start) addToCalendar(start, b.end_time ? instantFrom(b.end_time) : null);
-
     /* "Fri, Sep 11, 2026 9:00 AM" — the calendar's wall clock — to the instant
        it names. The visitor's browser could be in any zone, so the UK offset
        for that date is looked up rather than assumed. */
@@ -677,40 +672,5 @@
       if (node) node.hidden = !on;
     }
 
-    /* Hands over a 30-minute .ics rather than linking one provider's
-       calendar, so it works wherever the invite is opened. */
-    function addToCalendar(when, until) {
-      var link = document.getElementById('bkCal');
-      if (!link) return;
-
-      var finish = until && !isNaN(until.getTime())
-        ? until
-        : new Date(when.getTime() + 30 * 60000);
-
-      var ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Sebastian Newby//Strategy Session//EN',
-        'BEGIN:VEVENT',
-        'UID:' + when.getTime() + '@sebastiannewby',
-        'DTSTAMP:' + utc(new Date()),
-        'DTSTART:' + utc(when),
-        'DTEND:' + utc(finish),
-        'SUMMARY:' + esc('Strategy Session with Sebastian\'s Team'),
-        'DESCRIPTION:' + esc('30-minute video call. Joining details are in your confirmation email.'),
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      link.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
-      link.hidden = false;
-
-      function utc(d) {
-        return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-      }
-      function esc(text) {
-        return text.replace(/([,;\\])/g, '\\$1');
-      }
-    }
   })();
 })();
