@@ -82,6 +82,12 @@
 
       <!-- VSL. To swap the video later, change the iframe src only.
 
+           ?title=false hides the video's name ("Sebs VSL Draft 1") that Livid
+           otherwise chips over the top-left corner. Livid also takes
+           &livid_logo=false (the LIVID badge) and &share=false — both are
+           still on. Appearance params like these only apply because the
+           account has custom appearance enabled.
+
            The poster sits over the iframe rather than replacing it: site.js
            listens to the player for the events that reveal the quiz CTA, so
            the frame has to exist from load. Clicking the poster hides it and
@@ -96,7 +102,7 @@
           </span>
         </button>
         <iframe id="vsl"
-          src="https://livid.com/embed/c-ZS2FRM2j_q"
+          src="https://livid.com/embed/c-ZS2FRM2j_q?title=false"
           title="Free training: a real BRR deal from assessment to completed refinance"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
