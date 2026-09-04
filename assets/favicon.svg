@@ -1,9 +1,10 @@
 <!-- Sebastian Newby mark, as in the nav. Same path as .nav__logo in the
      pages, set white on the brand blue: on its own the mark is too fine to
-     read at 16px, and it disappears against a dark tab strip. Scaled to .74
-     so the diagonal keeps clear of the tile's corners. -->
+     read at 16px, and it disappears against a dark tab strip. Scaled to .68
+     so the diagonal keeps clear of the tile's corners — the mark is wider
+     than it is tall, so it needs more room than a square one would. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect width="32" height="32" rx="7" fill="#0066B2"/>
-  <path d="M27 4H13.5C10.4 4 8 6.2 8 9s2.4 5 5.5 5H19L5 28h13.5c3.1 0 5.5-2.2 5.5-5s-2.4-5-5.5-5H13L27 4z"
-        transform="translate(16 16) scale(.74) translate(-16 -16)" fill="#FFFFFF"/>
+  <path d="M4.75 1.3H29.25L16 16H27.25A4.75 4.75 0 0 1 32 20.75V25.95A4.75 4.75 0 0 1 27.25 30.7H2.75L16 16H4.75A4.75 4.75 0 0 1 0 11.25V6.05A4.75 4.75 0 0 1 4.75 1.3Z"
+        transform="translate(16 16) scale(.68) translate(-16 -16)" fill="#FFFFFF"/>
 </svg>
