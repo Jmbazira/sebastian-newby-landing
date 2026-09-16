@@ -368,7 +368,20 @@
 
     function initCalendar() {
 
-    var url = (mount.getAttribute('data-booking-url') || '').trim();
+    /* Live and staging book into different GoHighLevel calendars, so a test
+       booking never lands in Sebastian's real availability and never triggers
+       the live appointment workflows. Production is the only host that uses
+       data-booking-url; every other host — the staging deploy, a preview, or
+       localhost — uses data-booking-url-staging.
+
+       Deliberately fails loud: if the staging calendar is not set, the setup
+       notice renders rather than quietly falling back to the live calendar,
+       which would send test bookings to real clients' slots. */
+    var PROD_HOST = 'sebastian-newby-landing.vercel.app';
+    var isProd = window.location.hostname === PROD_HOST;
+    var attr = isProd ? 'data-booking-url' : 'data-booking-url-staging';
+
+    var url = (mount.getAttribute(attr) || '').trim();
     var loader = document.getElementById('bookingLoader');
 
     /* Not configured yet — suppress the skeleton so nothing pulses, and say
@@ -379,7 +392,7 @@
         '<div class="booking-setup">' +
           '<p class="booking-setup__title">GoHighLevel calendar not connected yet</p>' +
           '<p class="booking-setup__body">Put the calendar embed link in ' +
-          '<code>data-booking-url</code> on <code>#bookingMount</code> in ' +
+          '<code>' + attr + '</code> on <code>#bookingMount</code> in ' +
           '<code>booking.html</code> — it looks like ' +
           '<code>https://api.leadconnectorhq.com/widget/booking/&lt;calendarId&gt;</code>. ' +
           'Prefill and the quiz context are appended automatically.</p>' +
