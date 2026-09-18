@@ -32,9 +32,19 @@ export default async function handler(req, res) {
   const allowed = process.env.ALLOWED_ORIGIN || DEFAULT_ORIGIN;
   const origin = req.headers.origin || '';
   const referer = req.headers.referer || '';
+
+  /* A page posting to the /api/lead on its own deployment is same-origin by
+     definition, whatever the hostname happens to be. Checking that directly
+     is what lets staging and preview builds work without pinning
+     ALLOWED_ORIGIN to a hostname that changes on every deploy. */
+  let originHost = '';
+  try { originHost = origin ? new URL(origin).host : ''; } catch { originHost = ''; }
+  const selfHost = req.headers.host || '';
+
   const sameSite =
     !origin ||                                   // same-origin fetches may omit it
     origin === allowed ||
+    (originHost && originHost === selfHost) ||   // staging / preview deployments
     origin.startsWith('http://127.0.0.1') ||     // local development
     origin.startsWith('http://localhost') ||
     referer.startsWith(allowed);
