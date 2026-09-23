@@ -35,7 +35,8 @@
   --ink:             #1A1C1C;   /* body text is near-black now, not navy */
   --ink-muted:       #8C8C94;
   --ink-faint:       #A8A8B0;   /* (derived) lighter than ink-muted  */
-  --amber:           #FF8000;   /* stat highlights                   */
+  --amber:           #FF8000;   /* stat highlights, mid readiness    */
+  --red:             #D92D20;   /* low readiness                     */
   --olive:           #7B7862;   /* the CREDENTIALS label above the pills */
   --line:            #E5E7EB;
   --line-soft:       #E8E8E8;
@@ -940,9 +941,16 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .dial svg{width:100%;height:100%;transform:rotate(-90deg)}
 .dial__track{fill:none;stroke:#F0EDE6;stroke-width:12}
 .dial__arc{
-  fill:none;stroke:var(--yellow);stroke-width:12;stroke-linecap:round;
-  transition:stroke-dashoffset 1.1s cubic-bezier(.22,.8,.3,1);
+  fill:none;stroke:var(--red);stroke-width:12;stroke-linecap:round;
+  transition:stroke-dashoffset 1.1s cubic-bezier(.22,.8,.3,1), stroke .4s ease;
 }
+/* The dial reads as a verdict, so its colour has to agree with the verdict.
+   Green is the progression signal — it is set from quiz.qualified, not from
+   the percentage, so a respectable-looking score that still did not qualify
+   never shows green. Red is the default because everyone who reaches
+   result.html did not qualify; the modifiers lift it from there. */
+.dial--amber .dial__arc{stroke:var(--amber)}
+.dial--green .dial__arc{stroke:var(--yellow)}
 .dial__num{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
 .dial__num b{
   font-family:var(--font-display);font-weight:700;font-size:2.5rem;

@@ -177,6 +177,24 @@
     var btn = document.getElementById('nurtureBtn');
     if (btn) btn.textContent = band.cta;
 
+    /* Colour the dial to match the verdict.
+
+       Green means "ready for the next step", which is a routing decision, not
+       a number — so it is driven by quiz.qualified rather than a percentage.
+       That is deliberate: the score is a weighted 25-100 scale (all-lowest
+       answers still score 25), so a mid-forties result looks unremarkable but
+       a mid-seventies one can still be Not Ready. Tying green to the score
+       would tell someone they are ready when the routing says they are not.
+
+       Below that, the score does the work: under 50 reads red, 50 and over
+       reads amber. A 40% therefore reads red, never green. */
+    var dial = document.querySelector('.dial');
+    if (dial) {
+      dial.classList.remove('dial--amber', 'dial--green');
+      if (quiz.qualified)   dial.classList.add('dial--green');
+      else if (pct >= 50)   dial.classList.add('dial--amber');
+    }
+
     /* Animate the dial to the score. */
     var C = 2 * Math.PI * 84;
     var arc = document.getElementById('dialArc');
